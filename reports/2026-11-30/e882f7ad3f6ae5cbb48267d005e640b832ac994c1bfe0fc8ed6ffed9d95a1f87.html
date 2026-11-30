@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><title>2026-11-30 标讯筛选页</title><style>
+:root{color-scheme:light;--ink:#243343;--muted:#687889;--line:#e3e9ef;--blue:#225bc7;--pale:#edf3ff}
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:var(--ink);font:14px/1.6 "Microsoft YaHei","PingFang SC",Arial,sans-serif}main{max-width:1120px;margin:auto;padding:32px 28px 48px}button,input,select{font:inherit}button,a,input,select{-webkit-tap-highlight-color:transparent}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #80adff;outline-offset:3px}[hidden]{display:none!important}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700}.brand-mark{display:grid;place-items:center;background:var(--blue);color:white;border-radius:9px;width:32px;height:32px}.brand-en{font-size:11px;letter-spacing:2px;color:var(--muted);font-weight:500}.hero{display:flex;justify-content:space-between;align-items:center;gap:20px;margin:26px 0 24px}.eyebrow{margin:0 0 5px;color:var(--muted)}h1{font-size:28px;letter-spacing:.3px;margin:0;line-height:1.5}.total{display:flex;align-items:baseline;gap:8px;white-space:nowrap}.total strong{font-size:32px;font-weight:600}.total span{color:var(--muted)}
+.filters{padding:24px;background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 20px #26385305}fieldset{border:0;padding:0;margin:0 0 20px;min-width:0}legend{font-size:13px;font-weight:600;margin:0 0 10px;padding:0}.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1px solid var(--line);background:white;border-radius:8px;padding:7px 12px;color:#516172;max-width:100%;white-space:normal;text-align:left}.chip:hover{border-color:#a6bce3}.chip[aria-pressed="true"]{background:var(--pale);border-color:#a4bfee;color:var(--blue);font-weight:600}.chip .count{margin-left:6px;font-size:12px;opacity:.8}
+.search-row{display:flex;align-items:end;gap:14px;border-top:1px solid var(--line);padding-top:20px}.search-row label{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--muted);min-width:0}.search-label{flex:1}.search-row input,.search-row select{height:42px;border:1px solid #d4dee8;border-radius:8px;background:#fff;color:var(--ink);padding:8px 12px;min-width:0;width:100%}.search-row select{min-width:160px}.reset{height:42px;background:white;color:var(--blue);border:0;padding:8px 4px;white-space:nowrap}.results-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:24px 0 12px;color:var(--muted);font-size:13px}.results-bar p{margin:0}.results-bar label{display:flex;align-items:center;gap:8px;white-space:nowrap}.results-bar select{border:1px solid var(--line);background:white;border-radius:6px;padding:5px;color:var(--ink)}
+.notices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.notice{min-width:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px;overflow-wrap:anywhere}.notice-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.badge{padding:3px 8px;background:#f0f3f7;color:#516172;border-radius:5px;font-size:11px}.badge.tender,.badge.purchase{background:#edf3ff;color:#225bc7}.badge.results,.badge.candidates{background:#ebf6f0;color:#28704d}.badge.updates{background:#fff2e9;color:#9d5626}.notice time{font-size:12px;color:var(--muted);white-space:nowrap}.notice h2{font-size:16px;line-height:1.7;margin:0 0 9px;font-weight:600}.notice a{color:var(--ink);text-decoration:none}.notice a:hover{color:var(--blue);text-decoration:underline}.source,.metadata,.project-number{font-size:12px;color:var(--muted);margin:4px 0}.source{color:#48617b}.notice dl{border-top:1px solid #edf0f4;margin:16px 0 0;padding-top:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.notice dt{font-size:11px;color:var(--muted)}.notice dd{font-size:13px;margin:2px 0 0;color:var(--ink)}.pagination{display:flex;align-items:center;justify-content:center;gap:20px;margin:28px 0 0;font-size:13px}.pagination button{padding:8px 14px;border:1px solid #d4dee8;border-radius:7px;background:white;color:var(--ink)}.pagination button:disabled{opacity:.4;cursor:default}.empty{text-align:center;padding:60px 16px;background:white;border:1px solid var(--line);border-radius:12px}.empty h2{font-size:18px;margin:0 0 8px}.empty p{color:var(--muted);margin:0}.warning{background:#fff7e7;border-radius:8px;padding:12px 16px;margin-top:20px;color:#80511c;overflow-wrap:anywhere}
+@media(max-width:680px){main{padding:20px 16px 32px}.hero{gap:12px;margin:22px 0}h1{font-size:22px}.total strong{font-size:25px}.total{flex-direction:column;gap:0;align-items:center}.filters{padding:18px 14px}.chips{gap:7px}.chip{font-size:12px;padding:7px 9px}.search-row{flex-wrap:wrap;gap:12px}.search-label{flex-basis:100%}.search-row label:not(.search-label){flex:1}.search-row select{min-width:0}.search-row .reset{padding:8px 10px}.notices{grid-template-columns:minmax(0,1fr)}.notice{padding:18px}.notice h2{font-size:15px}.results-bar{font-size:12px;align-items:start}.results-bar label{gap:4px}.pagination{gap:14px}}
+@media print{body{background:white}main{padding:0;max-width:none}.filters,.pagination,.results-bar label{display:none}.notice{break-inside:avoid;box-shadow:none}.notices{display:block}.notice{margin-bottom:12px}}
+</style></head>
+<body><main><header><div class="brand"><span class="brand-mark">标</span>标讯邮差 <span class="brand-en">BIDFLOW</span></div>
+<div class="hero"><div><p class="eyebrow">2026-11-30</p><h1>找到您关心的标讯</h1></div><div class="total"><strong>126</strong><span>条公告</span></div></div></header>
+<section class="filters" aria-label="公告筛选">
+<fieldset><legend>平台来源</legend><div class="chips"><button type="button" class="chip" data-group="source" data-value="" aria-pressed="true">全部 <span class="count">126</span></button><button type="button" class="chip" data-group="source" data-value="嘉兴公共资源交易平台" aria-pressed="false">嘉兴公共资源交易平台 <span class="count">6</span></button><button type="button" class="chip" data-group="source" data-value="禾采联 HCL" aria-pressed="false">禾采联 HCL <span class="count">61</span></button><button type="button" class="chip" data-group="source" data-value="浙江省统一招采" aria-pressed="false">浙江省统一招采 <span class="count">39</span></button><button type="button" class="chip" data-group="source" data-value="浙江省地市平台" aria-pressed="false">浙江省地市平台 <span class="count">20</span></button></div></fieldset>
+<fieldset><legend>公告类型</legend><div class="chips"><button type="button" class="chip" data-group="category" data-value="" aria-pressed="true">全部 <span class="count">126</span></button><button type="button" class="chip" data-group="category" data-value="tender" aria-pressed="false">招标公告 <span class="count">25</span></button><button type="button" class="chip" data-group="category" data-value="purchase" aria-pressed="false">采购公告 <span class="count">4</span></button><button type="button" class="chip" data-group="category" data-value="candidates" aria-pressed="false">候选人公示 <span class="count">24</span></button><button type="button" class="chip" data-group="category" data-value="results" aria-pressed="false">中标 / 成交结果 <span class="count">44</span></button><button type="button" class="chip" data-group="category" data-value="updates" aria-pressed="false">变更 / 终止 <span class="count">9</span></button><button type="button" class="chip" data-group="category" data-value="consultation" aria-pressed="false">采购预告 / 意见征集 <span class="count">6</span></button><button type="button" class="chip" data-group="category" data-value="disclosure" aria-pressed="false">其他公示 <span class="count">14</span></button></div></fieldset>
+<div class="search-row"><label class="search-label" for="keyword">关键词<input type="search" id="keyword" placeholder="搜索标题、项目编号或单位" autocomplete="off"></label>
+<label for="region">地区<select id="region"><option value="">全部地区</option><option value="南湖区">南湖区</option><option value="嘉兴市">嘉兴市</option><option value="嘉善县">嘉善县</option><option value="平湖市">平湖市</option><option value="桐乡市">桐乡市</option><option value="海宁市">海宁市</option><option value="海盐县">海盐县</option><option value="秀洲区">秀洲区</option><option value="__unknown__">地区未列明</option></select></label>
+<button type="button" id="reset" class="reset">清空筛选</button></div></section>
+<div class="results-bar"><p id="result-count" role="status" aria-live="polite">共 126 条公告</p><label for="page-size">每页<select id="page-size"><option value="20">20 条</option><option value="50">50 条</option><option value="100">100 条</option></select></label></div>
+<noscript><p class="warning">当前浏览器未启用 JavaScript，筛选暂不可用。</p></noscript>
+<section id="notices" class="notices" aria-label="公告列表"><article class="notice" data-source="嘉兴公共资源交易平台" data-category="purchase" data-region="" data-search="嘉兴市公共资源交易中心关于嘉兴市妇幼保健院vsan服务器扩容采购项目的公开招标公告  嘉兴公共资源交易平台  采购公告  " data-index="0">
+<div class="notice-heading"><span class="badge purchase">采购公告</span><time>2026-11-30</time></div>
+<h2><a href="https://zfcg.czt.zj.gov.cn/luban/detail?parentId=600007&amp;articleId=UWuRY9RoVJ0mZ5/PIHz0ZQ==" target="_blank" rel="noopener noreferrer">嘉兴市公共资源交易中心关于嘉兴市妇幼保健院VSAN服务器扩容采购项目的公开招标公告</a></h2><p class="source">嘉兴公共资源交易平台</p>
+
+
+</article><article class="notice" data-source="嘉兴公共资源交易平台" data-category="purchase" data-region="" data-search="嘉兴市建新工程造价咨询事务所有限公司关于嘉兴市第一医院 2027-2028年职工疗休养项目的公开招标公告  嘉兴公共资源交易平台  采购公告  " data-index="1">
+<div class="notice-heading"><span class="badge purchase">采购公告</span><time>2026-11-30</time></div>
+<h2><a href="https://zfcg.czt.zj.gov.cn/luban/detail?parentId=600007&amp;articleId=WZjmfC3Htu2g3vKirPo4lA==" target="_blank" rel="noopener noreferrer">嘉兴市建新工程造价咨询事务所有限公司关于嘉兴市第一医院 2027-2028年职工疗休养项目的公开招标公告</a></h2><p class="source">嘉兴公共资源交易平台</p>
+
+
+</article><article class="notice" data-source="嘉兴公共资源交易平台" data-category="results" data-region="" data-search="浙江求是招标代理有限公司关于智能麻精柜系统采购项目中标(成交)结果公告  嘉兴公共资源交易平台  中标成功公告  " data-index="2">
+<div class="notice-heading"><span class="badge results">中标 / 成交结果</span><time>2026-11-30</time></div>
+<h2><a href="http://zjylxx.zcygov.cn/luban/detail?parentId=623152&amp;articleId=MTlHv7tS66kurbJn5ttIRg==" target="_blank" rel="noopener noreferrer">浙江求是招标代理有限公司关于智能麻精柜系统采购项目中标(成交)结果公告</a></h2><p class="source">嘉兴公共资源交易平台</p>
+
+
+</article><article class="notice" data-source="嘉兴公共资源交易平台" data-category="results" data-region="" data-search="浙江华耀建设咨询有限公司关于内河船舶驾驶实操模拟器技术改造服务项目中标(成交)结果公告  嘉兴公共资源交易平台  中标成功公告  " data-index="3">
+<div class="notice-heading"><span class="badge results">中标 / 成交结果</span><time>2026-11-30</time></div>
+<h2><a href="https://zfcg.czt.zj.gov.cn/luban/detail?parentId=600007&amp;articleId=+W+VVn8jkvD92snu94opjA==" target="_blank" rel="noopener noreferrer">浙江华耀建设咨询有限公司关于内河船舶驾驶实操模拟器技术改造服务项目中标(成交)结果公告</a></h2><p class="source">嘉兴公共资源交易平台</p>
+
+
+</article><article class="notice" data-source="嘉兴公共资源交易平台" data-category="results" data-region="" data-search="嘉兴市建新工程造价咨询事务所有限公司关于嘉兴市司法局(嘉兴市行政复议局)2027年度购买法律服务采购项目中标(成交)结果公告  嘉兴公共资源交易平台  中标成功公告  " data-index="4">
+<div class="notice-heading"><span class="badge results">中标 / 成交结果</span><time>2026-11-30</time></div>
+<h2><a href="https://zfcg.czt.zj.gov.cn/luban/detail?parentId=600007&amp;articleId=pEn8lZuFMLHyZ6iG4WjBOQ==" target="_blank" rel="noopener noreferrer">嘉兴市建新工程造价咨询事务所有限公司关于嘉兴市司法局(嘉兴市行政复议局)2027年度购买法律服务采购项目中标(成交)结果公告</a></h2><p class="source">嘉兴公共资源交易平台</p>
+
+
+</article><article class="notice" data-source="嘉兴公共资源交易平台" data-category="results" data-region="" data-search="嘉兴市建新工程造价咨询事务所有限公司关于嘉兴市第一医院工作服采购项目中标(成交)结果公告  嘉兴公共资源交易平台  中标成功公告  " data-index="5">
+<div class="notice-heading"><span class="badge results">中标 / 成交结果</span><time>2026-11-30</time></div>
+<h2><a href="https://zfcg.czt.zj.gov.cn/luban/detail?parentId=600007&amp;articleId=qF6CKF7UOSZtEONHz92Hbg==" target="_blank" rel="noopener noreferrer">嘉兴市建新工程造价咨询事务所有限公司关于嘉兴市第一医院工作服采购项目中标(成交)结果公告</a></h2><p class="source">嘉兴公共资源交易平台</p>
+
+
+</article><article class="notice" data-source="禾采联 HCL" data-category="updates" data-region="嘉兴市" data-search="嘉兴银行数据中心网络设备维保采购项目中止公告  禾采联 hcl 嘉兴市 异常公告  " data-index="6">
+<div class="notice-heading"><span class="badge updates">变更 / 终止</span><time>2026-11-30</time></div>
+<h2><a href="https://hcl.jxcqgs.cn/jyxx/001001/001001003/001001003005/20261130/a5a0cec8-e6f3-4be7-954c-84bdf020ac55.html" target="_blank" rel="noopener noreferrer">嘉兴银行数据中心网络设备维保采购项目中止公告</a></h2><p class="source">禾采联 HCL</p>
+<p class="metadata">嘉兴市 · 服务类 · 公开招标</p>
+
+</article><article class="notice" data-source="禾采联 HCL" data-category="updates" data-region="桐乡市" data-search="桐城委、桐城集团2027-2029年度小型项目工程造价咨询服务单位备选入围项目补充公告  禾采联 hcl 桐乡市 变更公告  " data-index="7">
+<div class="notice-heading"><span class="badge updates">变更 / 终止</span><time>2026-11-30</time></div>
+<h2><a href="https://hcl.jxcqgs.cn/jyxx/001001/001001003/001001003002/20261130/3c189469-96b5-49db-ba30-745fcf43b130.html" target="_blank" rel="noopener noreferrer">桐城委、桐城集团2027-2029年度小型项目工程造价咨询服务单位备选入围项目补充公告</a></h2><p class="source">禾采联 HCL</p>
+<p class="metadata">桐乡市 · 服务类 · 公开招标</p>
+
+</article><article class="notice" data-source="禾采联 HCL" data-category="updates" data-region="嘉兴市" data-search="嘉兴银行绍兴分行2026-2027年度物业管理服务项目流标公告  禾采联 hcl 嘉兴市 异常公告  " data-index="8">
+<div class="notice-heading"><span class="badge updates">变更 / 终止</span><time>2026-11-30</time></div>
+<h2><a href="https://hcl.jxcqgs.cn/jyxx/001001/001001003/001001003005/20261130/51d3dd70-f920-4842-a8d9-7e83022f1940.html" target="_blank" rel="noopener noreferrer">嘉兴银行绍兴分行2026-2027年度物业管理服务项目流标公告</a></h2><p class="source">禾采联 HCL</p>
+<p class="metadata">嘉兴市 · 服务类 · 公开招标</p>
+
+</article><article class="notice" data-source="禾采联 HCL" data-category="updates" data-region="桐乡市" data-search="桐城委、桐城集团2027-2029年度小型项目招标代理服务单位备选入围项目补充公告  禾采联 hcl 桐乡市 变更公告  " data-index="9">
+<div class="notice-heading"><span class="badge updates">变更 / 终止</span><time>2026-11-30</time></div>
+<h2><a href="https://hcl.jxcqgs.cn/jyxx/001001/001001003/001001003002/20261130/9cb0f1fa-0380-474e-b3a9-54155d0eabea.html" target="_blank" rel="noopener noreferrer">桐城委、桐城集团2027-2029年度小型项目招标代理服务单位备选入围项目补充公告</a></h2><p class="source">禾采联 HCL</p>
+<p class="metadata">桐乡市 · 服务类 · 公开招标</p>
+
+</article><article class="notice" data-source="禾采联 HCL" data-category="updates" data-region="嘉兴市" data-search="“交易·嘉”小程序宣传推广采购项目异常公告  禾采联 hcl 嘉兴市 异常公告  " data-index="10">
+<div class="notice-heading"><span class="badge updates">变更 / 终止</span><time>2026-11-30</time></div>
+<h2><a href="https://hcl.jxcqgs.cn/jyxx/001002/001002003/001002003006/20261130/bc028cc1-1170-4c24-a20d-b7d502faf034.html" target="_blank" rel="noopener noreferrer">“交易·嘉”小程序宣传推广采购项目异常公告</a></h2><p class="source">禾采联 HCL</p>
+<p class="metadata">嘉兴市 · 服务类 · 竞争性磋商</p>
+
+</article><article class="notice" data-source="禾采联 HCL" data-category="updates" data-region="海宁市" data-search="海宁市2025年污水设施改造提升工程xxv标段异常公告  禾采联 hcl 海宁市 异常公告  " data-index="11">
+<div class="notice-heading"><span class="badge updates">变更 / 终止</span><time>2026-11-30</time></div>
+<h2><a href="https://hcl.jxcqgs.cn/jyxx/001001/001001001/001001001005/20261130/5f30984d-2191-4694-9f42-5b79ff855ce5.html" target="_blank" rel="noopener noreferrer">海宁市2025年污水设施改造提升工程XXV标段异常公告</a></h2><p class="source">禾采联 HCL</p>
+<p class="metadata">海宁市 · 工程类 · 公开招标</p>
+
+</article><article class="notice" data-source="禾采联 HCL" data-category="updates" data-region="海宁市" data-search="海宁市卡森污水泵站及运维中心改建提升工程-卡森泵站改造异常公告  禾采联 hcl 海宁市 异常公告  " data-index="12">
+<div class="notice-heading"><span class="badge updates">变更 / 终止</span><time>2026-11-30</time></div>
+<h2><a href="https://hcl.jxcqgs.cn/jyxx/001001/001001001/001001001005/20261130/1f28cf9f-9dee-4f88-adb1-0ab07fc27296.html" target="_blank" rel="noopener noreferrer">海宁市卡森污水泵站及运维中心改建提升工程-卡森泵站改造异常公告</a></h2><p class="source">禾采联 HCL</p>
+<p class="metadata">海宁市 · 工程类 · 公开招标</p>
+
+</article><article class="notice" data-source="禾采联 HCL" data-category="tender" data-region="海宁市" data-search="海宁市卡森污水泵站及运维中心改建提升工程-新建卡森泵站（第二次）  禾采联 hcl 海宁市 招标公告  " data-index="13">
+<div class="notice-heading"><span class="badge tender">招标公告</span><time>2026-11-30</time></div>
+<h2><a href="https://hcl.jxcqgs.cn/jyxx/001001/001001001/001001001001/20261130/3a03444d-09da-465c-8374-d5824fa2b6fe.html" target="_blank" rel="noopener noreferrer">海宁市卡森污水泵站及运维中心改建提升工程-新建卡森泵站（第二次）</a></h2><p class="source">禾采联 HCL</p>
+<p class="metadata">海宁市 · 工程类 · 公开招标</p>
+
+<dl><div><dt>投标截止</dt><dd>2026-12-07 14:00:00</dd></div></dl></article><article class="notice" data-source="禾采联 HCL" data-category="tender" data-region="海宁市" data-search="海宁市硖石街道邻里中心附属项目  禾采联 hcl 海宁市 招标公告  " data-index="14">
+<div class="notice-heading"><span class="badge tender">招标公告</span><time>2026-11-30</time></div>
+<h2><a href="https://hcl.jxcqgs.cn/jyxx/001001/001001001/001001001001/20261130/c9cbb69a-0f29-46cf-abc1-04af32aabd78.html" target="_blank" rel="noopener noreferrer">海宁市硖石街道邻里中心附属项目</a></h2><p class="source">禾采联 HCL</p>
+<p class="metadata">海宁市 · 工程类 · 公开招标</p>
+
+<dl><div><dt>投标截止</dt><dd>2026-12-09 14:30:00</dd></div></dl></article><article class="notice" data-source="禾采联 HCL" data-category="tender" data-region="海宁市" data-search="2027-2028海宁市长安镇（高新区）中介机构咨询服务项目  禾采联 hcl 海宁市 招标公告  " data-index="15">
+<div class="notice-heading"><span class="badge tender">招标公告</span><time>2026-11-30</time></div>
+<h2><a href="https://hcl.jxcqgs.cn/jyxx/001001/001001001/001001001001/20261130/42d121a2-0b09-422a-8b29-e738c05dd3d0.html" target="_blank" rel="noopener noreferrer">2027-2028海宁市长安镇（高新区）中介机构咨询服务项目</a></h2><p class="source">禾采联 HCL</p>
+<p class="metadata">海宁市 · 工程类 · 公开招标</p>
+
+<dl><div><dt>投标截止</dt><dd>2026-12-11 09:00:00</dd></div></dl></article><article class="notice" data-source="禾采联 HCL" data-category="tender" data-region="海宁市" data-search="海宁市2025年污水设施改造提升工程xxv标段（第二次）  禾采联 hcl 海宁市 招标公告  " data-index="16">
+<div class="notice-heading"><span class="badge tender">招标公告</span><time>2026-11-30</time></div>
+<h2><a href="https://hcl.jxcqgs.cn/jyxx/001001/001001001/001001001001/20261130/fdca0798-4a04-4524-a771-4ca0e1542453.html" target="_blank" rel="noopener noreferrer">海宁市2025年污水设施改造提升工程XXV标段（第二次）</a></h2><p class="source">禾采联 HCL</p>
+<p class="metadata">海宁市 · 工程类 · 公开招标</p>
+
+<dl><div><dt>投标截止</dt><dd>2026-12-07 15:00:00</dd></div></dl></article><article class="notice" data-source="禾采联 HCL" data-category="purchase" data-region="嘉兴市" data-search="嘉源康恒所属嘉兴市绿色能源有限公司2026年度cems备件采购  禾采联 hcl 嘉兴市 采购公告  " data-index="17">
+<div class="notice-heading"><span class="badge purchase">采购公告</span><time>2026-11-30</time></div>
+<h2><a href="https://hcl.jxcqgs.cn/jyxx/001002/001002002/001002002001/20261130/321e4da9-d1fd-4bef-ae71-8be8eafc0fed.html" target="_blank" rel="noopener noreferrer">嘉源康恒所属嘉兴市绿色能源有限公司2026年度CEMS备件采购</a></h2><p class="source">禾采联 HCL</p>
+<p class="metadata">嘉兴市 · 货物类 · 单一来源</p>
+
+</article><article class="notice" data-source="禾采联 HCL" data-category="tender" data-region="嘉兴市" data-search="嘉兴银行互联网安全众测服务项目公开招标采购公告  禾采联 hcl 嘉兴市 招标公告  " data-index="18">
+<div class="notice-heading"><span class="badge tender">招标公告</span><time>2026-11-30</time></div>
+<h2><a href="https://hcl.jxcqgs.cn/jyxx/001001/001001003/001001003001/20261130/65edc6b0-726d-4ce1-94c0-5e13181280bd.html" target="_blank" rel="noopener noreferrer">嘉兴银行互联网安全众测服务项目公开招标采购公告</a></h2><p class="source">禾采联 HCL</p>
+<p class="metadata">嘉兴市 · 服务类 · 公开招标</p>
+
+<dl><div><dt>投标截止</dt><dd>2026-12-21 17:00:00</dd></div></dl></article><article class="notice" data-source="禾采联 HCL" data-category="tender" data-region="桐乡市" data-search="桐乡市梧桐里南门商业街区项目委托运营  禾采联 hcl 桐乡市 招标公告  " data-index="19">
+<div class="notice-heading"><span class="badge tender">招标公告</span><time>2026-11-30</time></div>
+<h2><a href="https://hcl.jxcqgs.cn/jyxx/001001/001001003/001001003001/20261130/77a9d770-0eb2-4f22-89fb-81bb32d0cac3.html" target="_blank" rel="noopener noreferrer">桐乡市梧桐里南门商业街区项目委托运营</a></h2><p class="source">禾采联 HCL</p>
+<p class="metadata">桐乡市 · 服务类 · 公开招标</p>
+
+<dl><div><dt>投标截止</dt><dd>2026-12-21 14:00:00</dd></div></dl></article><article class="notice" data-source="禾采联 HCL" data-category="tender" data-region="南湖区" data-search="2027年至2031年南湖cbd联合创新中心运营管理项目  禾采联 hcl 南湖区 招标公告  " data-index="20">
+<div class="notice-heading"><span class="badge tender">招标公告</span><time>2026-11-30</time></div>
+<h2><a href="https://hcl.jxcqgs.cn/jyxx/001001/001001003/001001003001/20261130/62aadd80-5537-4851-ba72-212426f38873.html" target="_blank" rel="noopener noreferrer">2027年至2031年南湖CBD联合创新中心运营管理项目</a></h2><p class="source">禾采联 HCL</p>
+<p class="metadata">南湖区 · 服务类 · 公开招标</p>
+
+<dl><div><dt>投标截止</dt><dd>2026-12-21 14:30:00</dd></div></dl></article><article class="notice" data-source="禾采联 HCL" data-category="tender" data-region="海宁市" data-search="鹃湖国际科技城生命健康创新园h楼一层大厅装修工程  禾采联 hcl 海宁市 招标公告  " data-index="21">
+<div class="notice-heading"><span class="badge tender">招标公告</span><time>2026-11-30</time></div>
+<h2><a href="https://hcl.jxcqgs.cn/jyxx/001001/001001001/001001001001/20261130/d7533c61-0b65-4940-b9da-9cfb899ee252.html" target="_blank" rel="noopener noreferrer">鹃湖国际科技城生命健康创新园H楼一层大厅装修工程</a></h2><p class="source">禾采联 HCL</p>
+<p class="metadata">海宁市 · 工程类 · 公开招标</p>
+
+<dl><div><dt>投标截止</dt><dd>2026-12-10 09:30:00</dd></div></dl></article><article class="notice" data-source="禾采联 HCL" data-category="tender" data-region="桐乡市" data-search="桐乡市生态湿地建设及污水管网提升工程（桐乡市尾水外排钱塘江复线工程）—海宁段地质勘察  禾采联 hcl 桐乡市 招标公告  " data-index="22">
+<div class="notice-heading"><span class="badge tender">招标公告</span><time>2026-11-30</time></div>
+<h2><a href="https://hcl.jxcqgs.cn/jyxx/001001/001001001/001001001001/20261130/2d75cef1-869d-49b0-be0c-af678832e027.html" target="_blank" rel="noopener noreferrer">桐乡市生态湿地建设及污水管网提升工程（桐乡市尾水外排钱塘江复线工程）—海宁段地质勘察</a></h2><p class="source">禾采联 HCL</p>
+<p class="metadata">桐乡市 · 工程类 · 公开招标</p>
+
+<dl><div><dt>投标截止</dt><dd>2026-12-07 14:30:00</dd></div></dl></article><article class="notice" data-source="禾采联 HCL" data-category="tender" data-region="嘉善县" data-search="大云镇金长公墓吊唁中心建设项目  禾采联 hcl 嘉善县 招标公告  " data-index="23">
+<div class="notice-heading"><span class="badge tender">招标公告</span><time>2026-11-30</time></div>
+<h2><a href="https://hcl.jxcqgs.cn/jyxx/001001/001001001/001001001001/20261130/8aa1a605-1eb3-4f10-bc0c-57d4668ef9db.html" target="_blank" rel="noopener noreferrer">大云镇金长公墓吊唁中心建设项目</a></h2><p class="source">禾采联 HCL</p>
+<p class="metadata">嘉善县 · 工程类 · 公开招标</p>
+
+<dl><div><dt>投标截止</dt><dd>2026-12-11 14:30:00</dd></div></dl></article><article class="notice" data-source="禾采联 HCL" data-category="tender" data-region="桐乡市" data-search="洲泉镇合兴村基层体育场地建设项目  禾采联 hcl 桐乡市 招标公告  " data-index="24">
+<div class="notice-heading"><span class="badge tender">招标公告</span><time>2026-11-30</time></div>
+<h2><a href="https://hcl.jxcqgs.cn/jyxx/001001/001001001/001001001001/20261130/8f9f89f2-286b-44fa-a228-821b3ab1eb90.html" target="_blank" rel="noopener noreferrer">洲泉镇合兴村基层体育场地建设项目</a></h2><p class="source">禾采联 HCL</p>
+<p class="metadata">桐乡市 · 工程类 · 公开招标</p>
+
+<dl><div><dt>投标截止</dt><dd>2026-12-08 14:00:00</dd></div></dl></article><article class="notice" data-source="禾采联 HCL" data-category="tender" data-region="秀洲区" data-search="高新装备创业中心消防系统维修  禾采联 hcl 秀洲区 招标公告  " data-index="25">
+<div class="notice-heading"><span class="badge tender">招标公告</span><time>2026-11-30</time></div>
+<h2><a href="https://hcl.jxcqgs.cn/jyxx/001001/001001001/001001001001/20261130/17c6533e-6013-41ef-8cc9-5aa9e500bd03.html" target="_blank" rel="noopener noreferrer">高新装备创业中心消防系统维修</a></h2><p class="source">禾采联 HCL</p>
+<p class="metadata">秀洲区 · 工程类 · 公开招标</p>
+
+<dl><div><dt>投标截止</dt><dd>2026-12-07 09:30:00</dd></div></dl></article><article class="notice" data-source="禾采联 HCL" data-category="tender" data-region="嘉善县" data-search="虹桥港东侧土地平整项目  禾采联 hcl 嘉善县 招标公告  " data-index="26">
+<div class="notice-heading"><span class="badge tender">招标公告</span><time>2026-11-30</time></div>
+<h2><a href="https://hcl.jxcqgs.cn/jyxx/001001/001001003/001001003001/20261130/03a2aa72-d60b-47e1-897d-294b87d26f7e.html" target="_blank" rel="noopener noreferrer">虹桥港东侧土地平整项目</a></h2><p class="source">禾采联 HCL</p>
+<p class="metadata">嘉善县 · 服务类 · 公开招标</p>
+
+<dl><div><dt>投标截止</dt><dd>2026-12-09 09:30:00</dd></div></dl></article><article class="notice" data-source="禾采联 HCL" data-category="tender" data-region="嘉兴市" data-search="s302平湖至安吉公路平湖平善大道至南湖嘉南公路段改建工程（一期、二期一阶段）二次增设交通协管人员服务（重新招标）招标公告  禾采联 hcl 嘉兴市 招标公告  " data-index="27">
+<div class="notice-heading"><span class="badge tender">招标公告</span><time>2026-11-30</time></div>
+<h2><a href="https://hcl.jxcqgs.cn/jyxx/001001/001001001/001001001001/20261130/78ebd227-b748-4b1c-9b66-b45ba17eaac0.html" target="_blank" rel="noopener noreferrer">S302平湖至安吉公路平湖平善大道至南湖嘉南公路段改建工程（一期、二期一阶段）二次增设交通协管人员服务（重新招标）招标公告</a></h2><p class="source">禾采联 HCL</p>
+<p class="metadata">嘉兴市 · 工程类 · 公开招标</p>
+
+<dl><div><dt>投标截止</dt><dd>2026-12-07 09:00:00</dd></div></dl></article><article class="notice" data-source="禾采联 HCL" data-category="tender" data-region="海宁市" data-search="海宁市名力尚府小区15幢外墙空鼓维修工程  禾采联 hcl 海宁市 招标公告  " data-index="28">
+<div class="notice-heading"><span class="badge tender">招标公告</span><time>2026-11-30</time></div>
+<h2><a href="https://hcl.jxcqgs.cn/jyxx/001001/001001001/001001001001/20261130/f1ff6f56-c0c7-46a0-b400-89a1f3b7d77d.html" target="_blank" rel="noopener noreferrer">海宁市名力尚府小区15幢外墙空鼓维修工程</a></h2><p class="source">禾采联 HCL</p>
+<p class="metadata">海宁市 · 工程类 · 公开招标</p>
+
+<dl><div><dt>投标截止</dt><dd>2026-12-10 09:00:00</dd></div></dl></article><article class="notice" data-source="禾采联 HCL" data-category="tender" data-region="海宁市" data-search="海宁中国皮革城2027-2028年度招标采购中介服务与部分工程建设服务采购项目  禾采联 hcl 海宁市 招标公告  " data-index="29">
+<div class="notice-heading"><span class="badge tender">招标公告</span><time>2026-11-30</time></div>
+<h2><a href="https://hcl.jxcqgs.cn/jyxx/001001/001001001/001001001001/20261130/39b80316-63f7-489b-8833-e5ee8a233c8f.html" target="_blank" rel="noopener noreferrer">海宁中国皮革城2027-2028年度招标采购中介服务与部分工程建设服务采购项目</a></h2><p class="source">禾采联 HCL</p>
+<p class="metadata">海宁市 · 工程类 · 公开招标</p>
+
+<dl><div><dt>投标截止</dt><dd>2026-12-09 09:00:00</dd></div></dl></article><article class="notice" data-source="禾采联 HCL" data-category="tender" data-region="海宁市" data-search="海宁市人民医院二期专项消毒供应中心及锅炉用水水处理设备采购项目  禾采联 hcl 海宁市 招标公告  " data-index="30">
+<div class="notice-heading"><span class="badge tender">招标公告</span><time>2026-11-30</time></div>
+<h2><a href="https://hcl.jxcqgs.cn/jyxx/001001/001001001/001001001001/20261130/f6873544-d64e-43eb-b024-d5c02b2450ec.html" target="_blank" rel="noopener noreferrer">海宁市人民医院二期专项消毒供应中心及锅炉用水水处理设备采购项目</a></h2><p class="source">禾采联 HCL</p>
+<p class="metadata">海宁市 · 工程类 · 公开招标</p>
+
+<dl><div><dt>投标截止</dt><dd>2026-12-11 14:30:00</dd></div></dl></article><article class="notice" data-source="禾采联 HCL" data-category="tender" data-region="嘉善县" data-search="天凝镇智造产业园项目（新建年产精密智能设备1万套及零部件500万件项目）监理工程  禾采联 hcl 嘉善县 招标公告  " data-index="31">
+<div class="notice-heading"><span class="badge tender">招标公告</span><time>2026-11-30</time></div>
+<h2><a href="https://hcl.jxcqgs.cn/jyxx/001001/001001001/001001001001/20261130/c73026f3-3f90-4259-9f69-4c45f7c1ba5c.html" target="_blank" rel="noopener noreferrer">天凝镇智造产业园项目（新建年产精密智能设备1万套及零部件500万件项目）监理工程</a></h2><p class="source">禾采联 HCL</p>
+<p class="metadata">嘉善县 · 工程类 · 公开招标</p>
+
+<dl><div><dt>投标截止</dt><dd>2026-12-09 09:30:00</dd></div></dl></article><article class="notice" data-source="禾采联 HCL" data-category="tender" data-region="桐乡市" data-search="乌镇镇2024年光伏项目(二期)—陈家村地面集中式光伏项目  禾采联 hcl 桐乡市 招标公告  " data-index="32">
+<div class="notice-heading"><span class="badge tender">招标公告</span><time>2026-11-30</time></div>
+<h2><a href="https://hcl.jxcqgs.cn/jyxx/001001/001001002/001001002001/20261130/c5663ae4-e99d-4313-a358-45c44a810af7.html" target="_blank" rel="noopener noreferrer">乌镇镇2024年光伏项目(二期)—陈家村地面集中式光伏项目</a></h2><p class="source">禾采联 HCL</p>
+<p class="metadata">桐乡市 · 货物类 · 公开招标</p>
+
+<dl><div><dt>投标截止</dt><dd>2026-12-21 14:00:00</dd></div></dl></article><article class="notice" data-source="禾采联 HCL" data-category="purchase" data-region="秀洲区" data-search="秀安电子设备采购项目  禾采联 hcl 秀洲区 采购公告  " data-index="33">
+<div class="notice-heading"><span class="badge purchase">采购公告</span><time>2026-11-30</time></div>
+<h2><a href="https://hcl.jxcqgs.cn/jyxx/001002/001002002/001002002001/20261130/f601d6bc-f449-4cdc-84e3-487880115dc3.html" target="_blank" rel="noopener noreferrer">秀安电子设备采购项目</a></h2><p class="source">禾采联 HCL</p>
+<p class="metadata">秀洲区 · 货物类 · 询价</p>
+
+<dl><div><dt>报价截止</dt><dd>2026-12-03 17:00:00</dd></div></dl></article><article class="notice" data-source="禾采联 HCL" data-category="tender" data-region="桐乡市" data-search="桐乡市凤栖经贸有限公司贸易经营性物资（汽车衡）采购项目  禾采联 hcl 桐乡市 招标公告  " data-index="34">
+<div class="notice-heading"><span class="badge tender">招标公告</span><time>2026-11-30</time></div>
+<h2><a href="https://hcl.jxcqgs.cn/jyxx/001001/001001002/001001002001/20261130/1adec44d-6335-419b-bce3-6bd61348cdbd.html" target="_blank" rel="noopener noreferrer">桐乡市凤栖经贸有限公司贸易经营性物资（汽车衡）采购项目</a></h2><p class="source">禾采联 HCL</p>
+<p class="metadata">桐乡市 · 货物类 · 公开招标</p>
+
+<dl><div><dt>投标截止</dt><dd>2026-12-22 14:30:00</dd></div></dl></article><article class="notice" data-source="禾采联 HCL" data-category="tender" data-region="南湖区" data-search="2027-2028年南湖智慧停车公司停车场实施设备采购与安装  禾采联 hcl 南湖区 招标公告  " data-index="35">
+<div class="notice-heading"><span class="badge tender">招标公告</span><time>2026-11-30</time></div>
+<h2><a href="https://hcl.jxcqgs.cn/jyxx/001001/001001002/001001002001/20261130/e3c0782c-acc8-46a4-a803-dcf3ad5253e4.html" target="_blank" rel="noopener noreferrer">2027-2028年南湖智慧停车公司停车场实施设备采购与安装</a></h2><p class="source">禾采联 HCL</p>
+<p class="metadata">南湖区 · 货物类 · 公开招标</p>
+
+<dl><div><dt>投标截止</dt><dd>2026-12-09 09:30:00</dd></div></dl></article><article class="notice" data-source="禾采联 HCL" data-category="candidates" data-region="桐乡市" data-search="2026年度桐乡经济开发区（高桥街道）新材料片区土方工程（二期）中标候选人公示  禾采联 hcl 桐乡市 中标候选人公示  " data-index="36">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-11-30</time></div>
+<h2><a href="https://hcl.jxcqgs.cn/jyxx/001001/001001001/001001001003/20261130/ed9d901a-5dad-4137-bd8c-b0b7ddd3a1e1.html" target="_blank" rel="noopener noreferrer">2026年度桐乡经济开发区（高桥街道）新材料片区土方工程（二期）中标候选人公示</a></h2><p class="source">禾采联 HCL</p>
+<p class="metadata">桐乡市 · 工程类 · 公开招标</p>
+
+</article><article class="notice" data-source="禾采联 HCL" data-category="candidates" data-region="桐乡市" data-search="河山镇2027年度镇区道路改造提升项目监理中标候选人公示  禾采联 hcl 桐乡市 中标候选人公示  " data-index="37">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-11-30</time></div>
+<h2><a href="https://hcl.jxcqgs.cn/jyxx/001001/001001001/001001001003/20261130/809ae81e-a50a-4c7d-ba2c-3c1859dafaad.html" target="_blank" rel="noopener noreferrer">河山镇2027年度镇区道路改造提升项目监理中标候选人公示</a></h2><p class="source">禾采联 HCL</p>
+<p class="metadata">桐乡市 · 工程类 · 公开招标</p>
+
+</article><article class="notice" data-source="禾采联 HCL" data-category="results" data-region="嘉善县" data-search="嘉善县魏塘街道工业园区物业一体化管理项目  禾采联 hcl 嘉善县 中标结果公示  " data-index="38">
+<div class="notice-heading"><span class="badge results">中标 / 成交结果</span><time>2026-11-30</time></div>
+<h2><a href="https://hcl.jxcqgs.cn/jyxx/001001/001001003/001001003004/20261130/87ab5cd7-85a4-4729-b660-5518cbd0d983.html" target="_blank" rel="noopener noreferrer">嘉善县魏塘街道工业园区物业一体化管理项目</a></h2><p class="source">禾采联 HCL</p>
+<p class="metadata">嘉善县 · 服务类 · 公开招标</p>
+
+</article><article class="notice" data-source="禾采联 HCL" data-category="candidates" data-region="嘉兴市" data-search="嘉兴智能传感产业园区道路给水工程劳务服务项目中标候选人公示  禾采联 hcl 嘉兴市 中标候选人公示  " data-index="39">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-11-30</time></div>
+<h2><a href="https://hcl.jxcqgs.cn/jyxx/001001/001001003/001001003003/20261130/76274d07-4be6-4ef5-8c95-9402e30e5935.html" target="_blank" rel="noopener noreferrer">嘉兴智能传感产业园区道路给水工程劳务服务项目中标候选人公示</a></h2><p class="source">禾采联 HCL</p>
+<p class="metadata">嘉兴市 · 服务类 · 公开招标</p>
+
+</article><article class="notice" data-source="禾采联 HCL" data-category="candidates" data-region="海宁市" data-search="海宁市盐官镇新星村2026年零星工程中标候选人公示  禾采联 hcl 海宁市 中标候选人公示  " data-index="40">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-11-30</time></div>
+<h2><a href="https://hcl.jxcqgs.cn/jyxx/001001/001001001/001001001003/20261130/ef5e0adc-6949-44a8-b376-a5d9c00512b5.html" target="_blank" rel="noopener noreferrer">海宁市盐官镇新星村2026年零星工程中标候选人公示</a></h2><p class="source">禾采联 HCL</p>
+<p class="metadata">海宁市 · 工程类 · 公开招标</p>
+
+</article><article class="notice" data-source="禾采联 HCL" data-category="candidates" data-region="海宁市" data-search="盐官镇包王村头斜港清淤工程中标候选人公示  禾采联 hcl 海宁市 中标候选人公示  " data-index="41">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-11-30</time></div>
+<h2><a href="https://hcl.jxcqgs.cn/jyxx/001001/001001001/001001001003/20261130/7fe15509-ce0d-405c-8547-5ced761e8f89.html" target="_blank" rel="noopener noreferrer">盐官镇包王村头斜港清淤工程中标候选人公示</a></h2><p class="source">禾采联 HCL</p>
+<p class="metadata">海宁市 · 工程类 · 公开招标</p>
+
+</article><article class="notice" data-source="禾采联 HCL" data-category="candidates" data-region="桐乡市" data-search="永越村宴会厅保洁项目中标候选人公示  禾采联 hcl 桐乡市 中标候选人公示  " data-index="42">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-11-30</time></div>
+<h2><a href="https://hcl.jxcqgs.cn/jyxx/001001/001001003/001001003003/20261130/dfe52fc8-42cf-49e2-9f09-015db8d7e538.html" target="_blank" rel="noopener noreferrer">永越村宴会厅保洁项目中标候选人公示</a></h2><p class="source">禾采联 HCL</p>
+<p class="metadata">桐乡市 · 服务类 · 公开招标</p>
+
+</article><article class="notice" data-source="禾采联 HCL" data-category="results" data-region="桐乡市" data-search="浙江省桐乡市高级中学2026级美术特长班辅导服务项目  禾采联 hcl 桐乡市 中标结果公示  " data-index="43">
+<div class="notice-heading"><span class="badge results">中标 / 成交结果</span><time>2026-11-30</time></div>
+<h2><a href="https://hcl.jxcqgs.cn/jyxx/001001/001001003/001001003004/20261130/a2b3292a-0636-40d7-ba46-211bfd60d430.html" target="_blank" rel="noopener noreferrer">浙江省桐乡市高级中学2026级美术特长班辅导服务项目</a></h2><p class="source">禾采联 HCL</p>
+<p class="metadata">桐乡市 · 服务类 · 公开招标</p>
+
+</article><article class="notice" data-source="禾采联 HCL" data-category="candidates" data-region="海宁市" data-search="潮品荟（暂定名）项目零星配套工程中标候选人公示  禾采联 hcl 海宁市 中标候选人公示  " data-index="44">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-11-30</time></div>
+<h2><a href="https://hcl.jxcqgs.cn/jyxx/001001/001001001/001001001003/20261130/ec442203-5ff8-4ba8-8666-dca6a5a4d26e.html" target="_blank" rel="noopener noreferrer">潮品荟（暂定名）项目零星配套工程中标候选人公示</a></h2><p class="source">禾采联 HCL</p>
+<p class="metadata">海宁市 · 工程类 · 公开招标</p>
+
+</article><article class="notice" data-source="禾采联 HCL" data-category="results" data-region="嘉善县" data-search="姚庄镇幸福里农贸市场运营管理服务  禾采联 hcl 嘉善县 中标结果公示  " data-index="45">
+<div class="notice-heading"><span class="badge results">中标 / 成交结果</span><time>2026-11-30</time></div>
+<h2><a href="https://hcl.jxcqgs.cn/jyxx/001001/001001003/001001003004/20261130/503fa299-4a74-452a-9d7b-3217bdf4cf7c.html" target="_blank" rel="noopener noreferrer">姚庄镇幸福里农贸市场运营管理服务</a></h2><p class="source">禾采联 HCL</p>
+<p class="metadata">嘉善县 · 服务类 · 公开招标</p>
+
+</article><article class="notice" data-source="禾采联 HCL" data-category="candidates" data-region="桐乡市" data-search="2026～2027年乌镇镇建筑垃圾处置配套市政零星工程中标候选人公示  禾采联 hcl 桐乡市 中标候选人公示  " data-index="46">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-11-30</time></div>
+<h2><a href="https://hcl.jxcqgs.cn/jyxx/001001/001001001/001001001003/20261130/4bedc171-9289-4721-8f51-4995596224ac.html" target="_blank" rel="noopener noreferrer">2026～2027年乌镇镇建筑垃圾处置配套市政零星工程中标候选人公示</a></h2><p class="source">禾采联 HCL</p>
+<p class="metadata">桐乡市 · 工程类 · 公开招标</p>
+
+</article><article class="notice" data-source="禾采联 HCL" data-category="candidates" data-region="桐乡市" data-search="桐乡市乌镇镇浙月村新村集聚点项目--新村集聚点二期基础设施建设项目中标候选人公示  禾采联 hcl 桐乡市 中标候选人公示  " data-index="47">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-11-30</time></div>
+<h2><a href="https://hcl.jxcqgs.cn/jyxx/001001/001001001/001001001003/20261130/80447308-4ae1-48dc-ac92-1faaad2d2f49.html" target="_blank" rel="noopener noreferrer">桐乡市乌镇镇浙月村新村集聚点项目--新村集聚点二期基础设施建设项目中标候选人公示</a></h2><p class="source">禾采联 HCL</p>
+<p class="metadata">桐乡市 · 工程类 · 公开招标</p>
+
+</article><article class="notice" data-source="禾采联 HCL" data-category="candidates" data-region="南湖区" data-search="2027年东栅街道辖区内垃圾分类设施设备运维项目中标候选人公示  禾采联 hcl 南湖区 中标候选人公示  " data-index="48">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-11-30</time></div>
+<h2><a href="https://hcl.jxcqgs.cn/jyxx/001001/001001003/001001003003/20261130/b1089d17-18f7-4952-a9e5-0f265b063cc5.html" target="_blank" rel="noopener noreferrer">2027年东栅街道辖区内垃圾分类设施设备运维项目中标候选人公示</a></h2><p class="source">禾采联 HCL</p>
+<p class="metadata">南湖区 · 服务类 · 公开招标</p>
+
+</article><article class="notice" data-source="禾采联 HCL" data-category="candidates" data-region="南湖区" data-search="城北板块新嘉中心通信接入工程中标候选人公示  禾采联 hcl 南湖区 中标候选人公示  " data-index="49">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-11-30</time></div>
+<h2><a href="https://hcl.jxcqgs.cn/jyxx/001001/001001001/001001001003/20261130/db9e2509-c60c-47a2-87e7-e3d9873ed588.html" target="_blank" rel="noopener noreferrer">城北板块新嘉中心通信接入工程中标候选人公示</a></h2><p class="source">禾采联 HCL</p>
+<p class="metadata">南湖区 · 工程类 · 公开招标</p>
+
+</article><article class="notice" data-source="禾采联 HCL" data-category="candidates" data-region="桐乡市" data-search="绿色能源创新中心建设项目（二期）全过程咨询服务项目中标候选人公示  禾采联 hcl 桐乡市 中标候选人公示  " data-index="50">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-11-30</time></div>
+<h2><a href="https://hcl.jxcqgs.cn/jyxx/001001/001001001/001001001003/20261130/bf5914eb-b249-403c-a9d5-2c61fdd73dc4.html" target="_blank" rel="noopener noreferrer">绿色能源创新中心建设项目（二期）全过程咨询服务项目中标候选人公示</a></h2><p class="source">禾采联 HCL</p>
+<p class="metadata">桐乡市 · 工程类 · 公开招标</p>
+
+</article><article class="notice" data-source="禾采联 HCL" data-category="results" data-region="南湖区" data-search="南湖街道2027年城市“大物业”一体化服务项目  禾采联 hcl 南湖区 中标结果公示  " data-index="51">
+<div class="notice-heading"><span class="badge results">中标 / 成交结果</span><time>2026-11-30</time></div>
+<h2><a href="https://hcl.jxcqgs.cn/jyxx/001001/001001003/001001003004/20261130/cdd75004-0ebc-4941-bc8d-4a8a361fb79e.html" target="_blank" rel="noopener noreferrer">南湖街道2027年城市“大物业”一体化服务项目</a></h2><p class="source">禾采联 HCL</p>
+<p class="metadata">南湖区 · 服务类 · 公开招标</p>
+
+</article><article class="notice" data-source="禾采联 HCL" data-category="candidates" data-region="桐乡市" data-search="桐乡经济开发区（高桥街道）2027-2028年度违法建（构）筑物拆除零星工程中标候选人公示  禾采联 hcl 桐乡市 中标候选人公示  " data-index="52">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-11-30</time></div>
+<h2><a href="https://hcl.jxcqgs.cn/jyxx/001001/001001001/001001001003/20261130/0351555c-bcd2-4e57-92ad-c98ec12365a0.html" target="_blank" rel="noopener noreferrer">桐乡经济开发区（高桥街道）2027-2028年度违法建（构）筑物拆除零星工程中标候选人公示</a></h2><p class="source">禾采联 HCL</p>
+<p class="metadata">桐乡市 · 工程类 · 公开招标</p>
+
+</article><article class="notice" data-source="禾采联 HCL" data-category="results" data-region="南湖区" data-search="平湖塘东部公共码头项目初步设计  禾采联 hcl 南湖区 中标结果公示  " data-index="53">
+<div class="notice-heading"><span class="badge results">中标 / 成交结果</span><time>2026-11-30</time></div>
+<h2><a href="https://hcl.jxcqgs.cn/jyxx/001001/001001003/001001003004/20261130/b9c9ddd4-7782-45d2-96ee-3d9197f9c626.html" target="_blank" rel="noopener noreferrer">平湖塘东部公共码头项目初步设计</a></h2><p class="source">禾采联 HCL</p>
+<p class="metadata">南湖区 · 服务类 · 公开招标</p>
+
+</article><article class="notice" data-source="禾采联 HCL" data-category="results" data-region="嘉善县" data-search="姚庄镇卫生监督协管服务项目  禾采联 hcl 嘉善县 中标结果公示  " data-index="54">
+<div class="notice-heading"><span class="badge results">中标 / 成交结果</span><time>2026-11-30</time></div>
+<h2><a href="https://hcl.jxcqgs.cn/jyxx/001001/001001003/001001003004/20261130/27e2472a-f674-4004-923c-10aaa8907445.html" target="_blank" rel="noopener noreferrer">姚庄镇卫生监督协管服务项目</a></h2><p class="source">禾采联 HCL</p>
+<p class="metadata">嘉善县 · 服务类 · 公开招标</p>
+
+</article><article class="notice" data-source="禾采联 HCL" data-category="candidates" data-region="桐乡市" data-search="桐乡市乌镇镇颜家村新村集聚点项目--金康新村主路延伸工程中标候选人公示  禾采联 hcl 桐乡市 中标候选人公示  " data-index="55">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-11-30</time></div>
+<h2><a href="https://hcl.jxcqgs.cn/jyxx/001001/001001001/001001001003/20261130/0dcb9c14-dd42-441a-8e56-516863cbc195.html" target="_blank" rel="noopener noreferrer">桐乡市乌镇镇颜家村新村集聚点项目--金康新村主路延伸工程中标候选人公示</a></h2><p class="source">禾采联 HCL</p>
+<p class="metadata">桐乡市 · 工程类 · 公开招标</p>
+
+</article><article class="notice" data-source="禾采联 HCL" data-category="candidates" data-region="桐乡市" data-search="桐乡市高桥街道湘庄村新村点道路浇筑工程项目中标候选人公示  禾采联 hcl 桐乡市 中标候选人公示  " data-index="56">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-11-30</time></div>
+<h2><a href="https://hcl.jxcqgs.cn/jyxx/001001/001001001/001001001003/20261130/35a5c2a4-8366-4a0a-826f-9d894664ce1e.html" target="_blank" rel="noopener noreferrer">桐乡市高桥街道湘庄村新村点道路浇筑工程项目中标候选人公示</a></h2><p class="source">禾采联 HCL</p>
+<p class="metadata">桐乡市 · 工程类 · 公开招标</p>
+
+</article><article class="notice" data-source="禾采联 HCL" data-category="results" data-region="嘉兴市" data-search="嘉兴科创人才公寓零星维修项目中标结果公示  禾采联 hcl 嘉兴市 中标结果公示  " data-index="57">
+<div class="notice-heading"><span class="badge results">中标 / 成交结果</span><time>2026-11-30</time></div>
+<h2><a href="https://hcl.jxcqgs.cn/jyxx/001001/001001001/001001001004/20261130/7ed8eb5d-e62b-4c03-876f-77d979e755b0.html" target="_blank" rel="noopener noreferrer">嘉兴科创人才公寓零星维修项目中标结果公示</a></h2><p class="source">禾采联 HCL</p>
+<p class="metadata">嘉兴市 · 工程类 · 公开招标</p>
+
+</article><article class="notice" data-source="禾采联 HCL" data-category="candidates" data-region="南湖区" data-search="嘉兴南湖灵策股权投资合伙企业（有限合伙）银行基本户、募集户、托管户开立项目中标候选人公示  禾采联 hcl 南湖区 中标候选人公示  " data-index="58">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-11-30</time></div>
+<h2><a href="https://hcl.jxcqgs.cn/jyxx/001001/001001003/001001003003/20261130/32b7bced-808f-4228-8a57-339025a700e6.html" target="_blank" rel="noopener noreferrer">嘉兴南湖灵策股权投资合伙企业（有限合伙）银行基本户、募集户、托管户开立项目中标候选人公示</a></h2><p class="source">禾采联 HCL</p>
+<p class="metadata">南湖区 · 服务类 · 公开招标</p>
+
+</article><article class="notice" data-source="禾采联 HCL" data-category="results" data-region="嘉兴市" data-search="嘉兴市铁路与轨道交通投资集团有限责任公司2026年（第二期）资金竞争性存放项目中标结果公告  禾采联 hcl 嘉兴市 中标结果公示  " data-index="59">
+<div class="notice-heading"><span class="badge results">中标 / 成交结果</span><time>2026-11-30</time></div>
+<h2><a href="https://hcl.jxcqgs.cn/jyxx/001001/001001003/001001003004/20261130/3be6fb45-18ed-4998-93fa-5e9e8425cef2.html" target="_blank" rel="noopener noreferrer">嘉兴市铁路与轨道交通投资集团有限责任公司2026年（第二期）资金竞争性存放项目中标结果公告</a></h2><p class="source">禾采联 HCL</p>
+<p class="metadata">嘉兴市 · 服务类 · 公开招标</p>
+
+</article><article class="notice" data-source="禾采联 HCL" data-category="candidates" data-region="海宁市" data-search="海宁市袁花镇彭墩村欣悦佳苑东区块室外配套工程中标候选人公示  禾采联 hcl 海宁市 中标候选人公示  " data-index="60">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-11-30</time></div>
+<h2><a href="https://hcl.jxcqgs.cn/jyxx/001001/001001001/001001001003/20261130/2f3dcb61-b763-41b5-89aa-d9e506e2cbed.html" target="_blank" rel="noopener noreferrer">海宁市袁花镇彭墩村欣悦佳苑东区块室外配套工程中标候选人公示</a></h2><p class="source">禾采联 HCL</p>
+<p class="metadata">海宁市 · 工程类 · 公开招标</p>
+
+</article><article class="notice" data-source="禾采联 HCL" data-category="candidates" data-region="嘉善县" data-search="江海联运废旧金属供应链基地项目新能源设备充电桩施工及安装服务采购中标候选人公示  禾采联 hcl 嘉善县 中标候选人公示  " data-index="61">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-11-30</time></div>
+<h2><a href="https://hcl.jxcqgs.cn/jyxx/001001/001001003/001001003003/20261130/8c6dbfa1-9597-48ae-a56f-11a9e6f9c868.html" target="_blank" rel="noopener noreferrer">江海联运废旧金属供应链基地项目新能源设备充电桩施工及安装服务采购中标候选人公示</a></h2><p class="source">禾采联 HCL</p>
+<p class="metadata">嘉善县 · 服务类 · 公开招标</p>
+
+</article><article class="notice" data-source="禾采联 HCL" data-category="candidates" data-region="桐乡市" data-search="桐乡市工人文化宫置换迁建项目设计中标候选人公示  禾采联 hcl 桐乡市 中标候选人公示  " data-index="62">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-11-30</time></div>
+<h2><a href="https://hcl.jxcqgs.cn/jyxx/001001/001001001/001001001003/20261130/2096cbf7-b760-4351-897c-36bccee3ab40.html" target="_blank" rel="noopener noreferrer">桐乡市工人文化宫置换迁建项目设计中标候选人公示</a></h2><p class="source">禾采联 HCL</p>
+<p class="metadata">桐乡市 · 工程类 · 公开招标</p>
+
+</article><article class="notice" data-source="禾采联 HCL" data-category="candidates" data-region="南湖区" data-search="嘉科·景明府房地产开发项目2027年度广告全案代理服务中标候选人公示  禾采联 hcl 南湖区 中标候选人公示  " data-index="63">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-11-30</time></div>
+<h2><a href="https://hcl.jxcqgs.cn/jyxx/001001/001001003/001001003003/20261130/6e054bdc-7cc1-43c5-82d9-390c95b892f1.html" target="_blank" rel="noopener noreferrer">嘉科·景明府房地产开发项目2027年度广告全案代理服务中标候选人公示</a></h2><p class="source">禾采联 HCL</p>
+<p class="metadata">南湖区 · 服务类 · 公开招标</p>
+
+</article><article class="notice" data-source="禾采联 HCL" data-category="results" data-region="嘉兴市" data-search="指挥中心智能化设备采购项目  禾采联 hcl 嘉兴市 中标结果公示  " data-index="64">
+<div class="notice-heading"><span class="badge results">中标 / 成交结果</span><time>2026-11-30</time></div>
+<h2><a href="https://hcl.jxcqgs.cn/jyxx/001002/001002002/001002002003/20261130/feaa6a08-ef97-4c8c-82b3-62b6abe88b25.html" target="_blank" rel="noopener noreferrer">指挥中心智能化设备采购项目</a></h2><p class="source">禾采联 HCL</p>
+<p class="metadata">嘉兴市 · 货物类 · 询价</p>
+
+</article><article class="notice" data-source="禾采联 HCL" data-category="results" data-region="南湖区" data-search="东栅街道未成年人保护工作站暨民生综合体空间项目建设  禾采联 hcl 南湖区 中标结果公示  " data-index="65">
+<div class="notice-heading"><span class="badge results">中标 / 成交结果</span><time>2026-11-30</time></div>
+<h2><a href="https://hcl.jxcqgs.cn/jyxx/001002/001002001/001002001003/20261130/4f8f4b9f-dabe-4886-a3cd-4ee3e45039f0.html" target="_blank" rel="noopener noreferrer">东栅街道未成年人保护工作站暨民生综合体空间项目建设</a></h2><p class="source">禾采联 HCL</p>
+<p class="metadata">南湖区 · 工程类 · 询价</p>
+
+</article><article class="notice" data-source="禾采联 HCL" data-category="candidates" data-region="嘉善县" data-search="李家社区路灯改造一事一议项目中标候选人公示  禾采联 hcl 嘉善县 中标候选人公示  " data-index="66">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-11-30</time></div>
+<h2><a href="https://hcl.jxcqgs.cn/jyxx/001001/001001001/001001001003/20261130/703a710c-5db5-433d-9c90-2fed01e9a2e5.html" target="_blank" rel="noopener noreferrer">李家社区路灯改造一事一议项目中标候选人公示</a></h2><p class="source">禾采联 HCL</p>
+<p class="metadata">嘉善县 · 工程类 · 公开招标</p>
+
+</article><article class="notice" data-source="浙江省统一招采" data-category="disclosure" data-region="嘉兴市" data-search="嘉通所辖高速公路2026年度桥梁病害维修处治工程[a3300000090007809001002]  浙江省统一招采 嘉兴市 合同信息公开  " data-index="67">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-11-30</time></div>
+<h2><a href="https://ggzy.zj.gov.cn/jyxxgk/002001/002001009/20261130/294e1859-9ca2-479b-8b99-c6cd0b525c77.html" target="_blank" rel="noopener noreferrer">嘉通所辖高速公路2026年度桥梁病害维修处治工程[A3300000090007809001002]</a></h2><p class="source">浙江省统一招采</p>
+<p class="metadata">嘉兴市 · 工程类</p>
+
+</article><article class="notice" data-source="浙江省统一招采" data-category="disclosure" data-region="嘉兴市" data-search="嘉通所辖高速公路2026年度桥梁病害维修处治工程[a3300000090007809001001]  浙江省统一招采 嘉兴市 合同信息公开  " data-index="68">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-11-30</time></div>
+<h2><a href="https://ggzy.zj.gov.cn/jyxxgk/002001/002001009/20261130/b0d15c88-9c5b-43f3-a836-077083460158.html" target="_blank" rel="noopener noreferrer">嘉通所辖高速公路2026年度桥梁病害维修处治工程[A3300000090007809001001]</a></h2><p class="source">浙江省统一招采</p>
+<p class="metadata">嘉兴市 · 工程类</p>
+
+</article><article class="notice" data-source="浙江省统一招采" data-category="consultation" data-region="海宁市" data-search="[招标文件]2026年海宁市海昌街道高标准农田建设项目招标文件公示[a3300000090011724001001]  浙江省统一招采 海宁市 招标文件公示  " data-index="69">
+<div class="notice-heading"><span class="badge consultation">采购预告 / 意见征集</span><time>2026-11-30</time></div>
+<h2><a href="https://ggzy.zj.gov.cn/jyxxgk/002001/002001011/20261130/4aba8413-721e-4ec3-9aba-a36958b90ff9.html" target="_blank" rel="noopener noreferrer">[招标文件]2026年海宁市海昌街道高标准农田建设项目招标文件公示[A3300000090011724001001]</a></h2><p class="source">浙江省统一招采</p>
+<p class="metadata">海宁市 · 工程类</p>
+
+</article><article class="notice" data-source="浙江省统一招采" data-category="results" data-region="嘉善县" data-search="嘉善县第一人民医院紧密型医共体医疗卫生强基工程评分公示[a3300000090010391001001]  浙江省统一招采 嘉善县 定量评审结果公示  " data-index="70">
+<div class="notice-heading"><span class="badge results">中标 / 成交结果</span><time>2026-11-30</time></div>
+<h2><a href="https://ggzy.zj.gov.cn/jyxxgk/002001/002001014/20261130/4bc210f2-a465-4c6b-b133-d1d889dfaf38pfgs.html" target="_blank" rel="noopener noreferrer">嘉善县第一人民医院紧密型医共体医疗卫生强基工程评分公示[A3300000090010391001001]</a></h2><p class="source">浙江省统一招采</p>
+<p class="metadata">嘉善县 · 工程类</p>
+
+</article><article class="notice" data-source="浙江省统一招采" data-category="results" data-region="嘉善县" data-search="嘉善县第一人民医院紧密型医共体医疗卫生强基工程中标结果公告[a3300000090010391001001]  浙江省统一招采 嘉善县 中标结果公告  " data-index="71">
+<div class="notice-heading"><span class="badge results">中标 / 成交结果</span><time>2026-11-30</time></div>
+<h2><a href="https://ggzy.zj.gov.cn/jyxxgk/002001/002001005/20261130/4bc210f2-a465-4c6b-b133-d1d889dfaf38.html" target="_blank" rel="noopener noreferrer">嘉善县第一人民医院紧密型医共体医疗卫生强基工程中标结果公告[A3300000090010391001001]</a></h2><p class="source">浙江省统一招采</p>
+<p class="metadata">嘉善县 · 工程类</p>
+
+</article><article class="notice" data-source="浙江省统一招采" data-category="tender" data-region="海宁市" data-search="海昌街道乡村振兴共富建设项目-新建海涛路北延(硖仲路-洛隆路)工程招标公告[a3300000090011738001001]  浙江省统一招采 海宁市 招标公告  " data-index="72">
+<div class="notice-heading"><span class="badge tender">招标公告</span><time>2026-11-30</time></div>
+<h2><a href="https://ggzy.zj.gov.cn/jyxxgk/002001/002001001/20261130/caf7f502-e3f9-4aea-8dee-03c7d1829f88.html" target="_blank" rel="noopener noreferrer">海昌街道乡村振兴共富建设项目-新建海涛路北延(硖仲路-洛隆路)工程招标公告[A3300000090011738001001]</a></h2><p class="source">浙江省统一招采</p>
+<p class="metadata">海宁市 · 工程类</p>
+
+</article><article class="notice" data-source="浙江省统一招采" data-category="results" data-region="海宁市" data-search="海宁市中部文化产业园及基础设施建设项目—智联提升翁金线（观潮大道-海宁大道）项目（景观提升及建筑工程）中标结果公告[a3300000090007209002001]  浙江省统一招采 海宁市 中标结果公告  " data-index="73">
+<div class="notice-heading"><span class="badge results">中标 / 成交结果</span><time>2026-11-30</time></div>
+<h2><a href="https://ggzy.zj.gov.cn/jyxxgk/002001/002001005/20261130/2f5e723c-aa3f-4dd4-84f0-f519ad2bc42b.html" target="_blank" rel="noopener noreferrer">海宁市中部文化产业园及基础设施建设项目—智联提升翁金线（观潮大道-海宁大道）项目（景观提升及建筑工程）中标结果公告[A3300000090007209002001]</a></h2><p class="source">浙江省统一招采</p>
+<p class="metadata">海宁市 · 工程类</p>
+
+</article><article class="notice" data-source="浙江省统一招采" data-category="results" data-region="海宁市" data-search="海宁市中部文化产业园及基础设施建设项目—智联提升翁金线（观潮大道-海宁大道）项目（景观提升及建筑工程）评分公示[a3300000090007209002001]  浙江省统一招采 海宁市 定量评审结果公示  " data-index="74">
+<div class="notice-heading"><span class="badge results">中标 / 成交结果</span><time>2026-11-30</time></div>
+<h2><a href="https://ggzy.zj.gov.cn/jyxxgk/002001/002001014/20261130/2f5e723c-aa3f-4dd4-84f0-f519ad2bc42bpfgs.html" target="_blank" rel="noopener noreferrer">海宁市中部文化产业园及基础设施建设项目—智联提升翁金线（观潮大道-海宁大道）项目（景观提升及建筑工程）评分公示[A3300000090007209002001]</a></h2><p class="source">浙江省统一招采</p>
+<p class="metadata">海宁市 · 工程类</p>
+
+</article><article class="notice" data-source="浙江省统一招采" data-category="results" data-region="平湖市" data-search="平湖市东片污水处理厂设施、设备提质改造项目（现状二期工程及再生水工程改造、石化泵站～污水厂输送管线）平湖市东片污水处理厂设施、设备提质改造项目（现状二期工程及再生水工程改造、石化泵站～污水厂输送管线）开标记录[a3300000090010950001001]  浙江省统一招采 平湖市 开标结果公示  " data-index="75">
+<div class="notice-heading"><span class="badge results">中标 / 成交结果</span><time>2026-11-30</time></div>
+<h2><a href="https://ggzy.zj.gov.cn/jyxxgk/002001/002001003/20261130/15db1c17-0404-430a-9aca-b28f2cafe0ad.html" target="_blank" rel="noopener noreferrer">平湖市东片污水处理厂设施、设备提质改造项目（现状二期工程及再生水工程改造、石化泵站～污水厂输送管线）平湖市东片污水处理厂设施、设备提质改造项目（现状二期工程及再生水工程改造、石化泵站～污水厂输送管线）开标记录[A3300000090010950001001]</a></h2><p class="source">浙江省统一招采</p>
+<p class="metadata">平湖市 · 工程类</p>
+
+</article><article class="notice" data-source="浙江省统一招采" data-category="updates" data-region="海盐县" data-search="海盐县武原都市智造产业园（一期）[a3300000090012503001001]  浙江省统一招采 海盐县 澄清修改信息  " data-index="76">
+<div class="notice-heading"><span class="badge updates">变更 / 终止</span><time>2026-11-30</time></div>
+<h2><a href="https://ggzy.zj.gov.cn/jyxxgk/002001/002001006/20261130/52737c10-79ed-4dbd-a1e9-23c99c47739e.html" target="_blank" rel="noopener noreferrer">海盐县武原都市智造产业园（一期）[A3300000090012503001001]</a></h2><p class="source">浙江省统一招采</p>
+<p class="metadata">海盐县 · 工程类</p>
+
+</article><article class="notice" data-source="浙江省统一招采" data-category="disclosure" data-region="嘉善县" data-search="罗星街道入河排污口整治及管网改造提升工程[a3300000090009302001001]  浙江省统一招采 嘉善县 合同信息公开  " data-index="77">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-11-30</time></div>
+<h2><a href="https://ggzy.zj.gov.cn/jyxxgk/002001/002001009/20261130/0b21d7cd-4a5f-4199-ac1f-4c7ed7e82e0b.html" target="_blank" rel="noopener noreferrer">罗星街道入河排污口整治及管网改造提升工程[A3300000090009302001001]</a></h2><p class="source">浙江省统一招采</p>
+<p class="metadata">嘉善县 · 工程类</p>
+
+</article><article class="notice" data-source="浙江省统一招采" data-category="results" data-region="嘉兴市" data-search="高新区柳青路厂房改造项目高新区柳青路厂房改造项目开标记录[a3300000090009229001001]  浙江省统一招采 嘉兴市 开标结果公示  " data-index="78">
+<div class="notice-heading"><span class="badge results">中标 / 成交结果</span><time>2026-11-30</time></div>
+<h2><a href="https://ggzy.zj.gov.cn/jyxxgk/002001/002001003/20261130/806bb880-eb27-4972-bddf-09aa1381407c.html" target="_blank" rel="noopener noreferrer">高新区柳青路厂房改造项目高新区柳青路厂房改造项目开标记录[A3300000090009229001001]</a></h2><p class="source">浙江省统一招采</p>
+<p class="metadata">嘉兴市 · 工程类</p>
+
+</article><article class="notice" data-source="浙江省统一招采" data-category="results" data-region="嘉善县" data-search="嘉善大道（红旗塘至平黎公路）供水管道新建工程中标结果公告[a3300000090010139001001]  浙江省统一招采 嘉善县 中标结果公告  " data-index="79">
+<div class="notice-heading"><span class="badge results">中标 / 成交结果</span><time>2026-11-30</time></div>
+<h2><a href="https://ggzy.zj.gov.cn/jyxxgk/002001/002001005/20261130/679657d5-54de-460c-ba04-50e38cc8d7e1.html" target="_blank" rel="noopener noreferrer">嘉善大道（红旗塘至平黎公路）供水管道新建工程中标结果公告[A3300000090010139001001]</a></h2><p class="source">浙江省统一招采</p>
+<p class="metadata">嘉善县 · 工程类</p>
+
+</article><article class="notice" data-source="浙江省统一招采" data-category="results" data-region="嘉善县" data-search="嘉善大道（红旗塘至平黎公路）供水管道新建工程评分公示[a3300000090010139001001]  浙江省统一招采 嘉善县 定量评审结果公示  " data-index="80">
+<div class="notice-heading"><span class="badge results">中标 / 成交结果</span><time>2026-11-30</time></div>
+<h2><a href="https://ggzy.zj.gov.cn/jyxxgk/002001/002001014/20261130/679657d5-54de-460c-ba04-50e38cc8d7e1pfgs.html" target="_blank" rel="noopener noreferrer">嘉善大道（红旗塘至平黎公路）供水管道新建工程评分公示[A3300000090010139001001]</a></h2><p class="source">浙江省统一招采</p>
+<p class="metadata">嘉善县 · 工程类</p>
+
+</article><article class="notice" data-source="浙江省统一招采" data-category="results" data-region="海宁市" data-search="潮音阁文化展示中心工程epc项目潮音阁文化展示中心工程epc项目开标记录[a3300000090009847001001]  浙江省统一招采 海宁市 开标结果公示  " data-index="81">
+<div class="notice-heading"><span class="badge results">中标 / 成交结果</span><time>2026-11-30</time></div>
+<h2><a href="https://ggzy.zj.gov.cn/jyxxgk/002001/002001003/20261130/8c00696e-9552-45c3-a8aa-69b2daaf830e.html" target="_blank" rel="noopener noreferrer">潮音阁文化展示中心工程EPC项目潮音阁文化展示中心工程EPC项目开标记录[A3300000090009847001001]</a></h2><p class="source">浙江省统一招采</p>
+<p class="metadata">海宁市 · 工程类</p>
+
+</article><article class="notice" data-source="浙江省统一招采" data-category="results" data-region="海宁市" data-search="袁花镇龙山文化产业园书剑人生花间府袁花镇龙山文化产业园书剑人生花间府开标记录[a3300000090008710001001]  浙江省统一招采 海宁市 开标结果公示  " data-index="82">
+<div class="notice-heading"><span class="badge results">中标 / 成交结果</span><time>2026-11-30</time></div>
+<h2><a href="https://ggzy.zj.gov.cn/jyxxgk/002001/002001003/20261130/80fb272e-d9ad-43d1-9653-474a1d9ac700.html" target="_blank" rel="noopener noreferrer">袁花镇龙山文化产业园书剑人生花间府袁花镇龙山文化产业园书剑人生花间府开标记录[A3300000090008710001001]</a></h2><p class="source">浙江省统一招采</p>
+<p class="metadata">海宁市 · 工程类</p>
+
+</article><article class="notice" data-source="浙江省统一招采" data-category="results" data-region="嘉兴市" data-search="东洋浜村共富驿站建设项目东洋浜村共富驿站建设项目开标记录[a3300000090010962001001]  浙江省统一招采 嘉兴市 开标结果公示  " data-index="83">
+<div class="notice-heading"><span class="badge results">中标 / 成交结果</span><time>2026-11-30</time></div>
+<h2><a href="https://ggzy.zj.gov.cn/jyxxgk/002001/002001003/20261130/b406a812-ffbe-4fa0-99e3-510bdbf3bb5a.html" target="_blank" rel="noopener noreferrer">东洋浜村共富驿站建设项目东洋浜村共富驿站建设项目开标记录[A3300000090010962001001]</a></h2><p class="source">浙江省统一招采</p>
+<p class="metadata">嘉兴市 · 工程类</p>
+
+</article><article class="notice" data-source="浙江省统一招采" data-category="results" data-region="嘉善县" data-search="天凝镇智造产业园项目（新建年产精密智能设备1万套及零部件500万件项目）工程总承包项目天凝镇智造产业园项目（新建年产精密智能设备1万套及零部件500万件项目）工程总承包项目开标记录[a3300000090009933001001]  浙江省统一招采 嘉善县 开标结果公示  " data-index="84">
+<div class="notice-heading"><span class="badge results">中标 / 成交结果</span><time>2026-11-30</time></div>
+<h2><a href="https://ggzy.zj.gov.cn/jyxxgk/002001/002001003/20261130/195d9ae7-586c-4488-8b3e-458fc22d5c24.html" target="_blank" rel="noopener noreferrer">天凝镇智造产业园项目（新建年产精密智能设备1万套及零部件500万件项目）工程总承包项目天凝镇智造产业园项目（新建年产精密智能设备1万套及零部件500万件项目）工程总承包项目开标记录[A3300000090009933001001]</a></h2><p class="source">浙江省统一招采</p>
+<p class="metadata">嘉善县 · 工程类</p>
+
+</article><article class="notice" data-source="浙江省统一招采" data-category="tender" data-region="嘉善县" data-search="嘉兴嘉善荷池社区项目北区地块（01-05地块小学、01-06地块幼儿园精装修工程）招标公告[a3300000090010491002001]  浙江省统一招采 嘉善县 招标公告  " data-index="85">
+<div class="notice-heading"><span class="badge tender">招标公告</span><time>2026-11-30</time></div>
+<h2><a href="https://ggzy.zj.gov.cn/jyxxgk/002001/002001001/20261130/e6c66c90-81cf-4f9c-92e2-b1a8d9c42773.html" target="_blank" rel="noopener noreferrer">嘉兴嘉善荷池社区项目北区地块（01-05地块小学、01-06地块幼儿园精装修工程）招标公告[A3300000090010491002001]</a></h2><p class="source">浙江省统一招采</p>
+<p class="metadata">嘉善县 · 工程类</p>
+
+</article><article class="notice" data-source="浙江省统一招采" data-category="disclosure" data-region="嘉善县" data-search="姚庄镇清凉新村公建配套房项目[a3300000090008092003001]  浙江省统一招采 嘉善县 合同信息公开  " data-index="86">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-11-30</time></div>
+<h2><a href="https://ggzy.zj.gov.cn/jyxxgk/002001/002001009/20261130/4bd75804-3e43-4c4a-a92c-b32ed122b600.html" target="_blank" rel="noopener noreferrer">姚庄镇清凉新村公建配套房项目[A3300000090008092003001]</a></h2><p class="source">浙江省统一招采</p>
+<p class="metadata">嘉善县 · 工程类</p>
+
+</article><article class="notice" data-source="浙江省统一招采" data-category="results" data-region="嘉兴市" data-search="飞瑞厂房改造项目工程总承包项目飞瑞厂房改造项目工程总承包项目开标记录[a3300000090010028001001]  浙江省统一招采 嘉兴市 开标结果公示  " data-index="87">
+<div class="notice-heading"><span class="badge results">中标 / 成交结果</span><time>2026-11-30</time></div>
+<h2><a href="https://ggzy.zj.gov.cn/jyxxgk/002001/002001003/20261130/6958f490-7a10-487e-bda7-d51c17db73f2.html" target="_blank" rel="noopener noreferrer">飞瑞厂房改造项目工程总承包项目飞瑞厂房改造项目工程总承包项目开标记录[A3300000090010028001001]</a></h2><p class="source">浙江省统一招采</p>
+<p class="metadata">嘉兴市 · 工程类</p>
+
+</article><article class="notice" data-source="浙江省统一招采" data-category="candidates" data-region="嘉兴市" data-search="嘉兴市市区快速路环线工程（15#、16#、18#匝道）施工监理中标候选人公示[a3300000090009102001001]  浙江省统一招采 嘉兴市 中标候选人公示  " data-index="88">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-11-30</time></div>
+<h2><a href="https://ggzy.zj.gov.cn/jyxxgk/002001/002001004/20261130/340e9f23-4f43-4e63-97da-1b8b0103e233.html" target="_blank" rel="noopener noreferrer">嘉兴市市区快速路环线工程（15#、16#、18#匝道）施工监理中标候选人公示[A3300000090009102001001]</a></h2><p class="source">浙江省统一招采</p>
+<p class="metadata">嘉兴市 · 工程类</p>
+
+</article><article class="notice" data-source="浙江省统一招采" data-category="tender" data-region="海宁市" data-search="海宁市2025年污水设施改造提升工程xxi标段招标公告[a3300000090012268001001]  浙江省统一招采 海宁市 招标公告  " data-index="89">
+<div class="notice-heading"><span class="badge tender">招标公告</span><time>2026-11-30</time></div>
+<h2><a href="https://ggzy.zj.gov.cn/jyxxgk/002001/002001001/20261130/752684d0-8f48-4147-a483-4bea949d2e5b.html" target="_blank" rel="noopener noreferrer">海宁市2025年污水设施改造提升工程XXI标段招标公告[A3300000090012268001001]</a></h2><p class="source">浙江省统一招采</p>
+<p class="metadata">海宁市 · 工程类</p>
+
+</article><article class="notice" data-source="浙江省统一招采" data-category="consultation" data-region="桐乡市" data-search="[招标文件]桐乡市梧桐街道圣皇庙公墓扩建项目招标文件公示[a3300000090013296001001]  浙江省统一招采 桐乡市 招标文件公示  " data-index="90">
+<div class="notice-heading"><span class="badge consultation">采购预告 / 意见征集</span><time>2026-11-30</time></div>
+<h2><a href="https://ggzy.zj.gov.cn/jyxxgk/002001/002001011/20261130/d68381c6-4ea3-4f03-ad49-afa74f9e379b.html" target="_blank" rel="noopener noreferrer">[招标文件]桐乡市梧桐街道圣皇庙公墓扩建项目招标文件公示[A3300000090013296001001]</a></h2><p class="source">浙江省统一招采</p>
+<p class="metadata">桐乡市 · 工程类</p>
+
+</article><article class="notice" data-source="浙江省统一招采" data-category="consultation" data-region="嘉兴市" data-search="沐光之家-人才公园室内外装修工程招标计划  浙江省统一招采 嘉兴市 招标计划  " data-index="91">
+<div class="notice-heading"><span class="badge consultation">采购预告 / 意见征集</span><time>2026-11-30</time></div>
+<h2><a href="https://ggzy.zj.gov.cn/jyxxgk/002001/002001013/20261130/abdfbf51-bc67-43ff-b6cf-bec25f33b7f1.html" target="_blank" rel="noopener noreferrer">沐光之家-人才公园室内外装修工程招标计划</a></h2><p class="source">浙江省统一招采</p>
+<p class="metadata">嘉兴市 · 工程类</p>
+
+</article><article class="notice" data-source="浙江省统一招采" data-category="consultation" data-region="嘉兴市" data-search="（1023测-试）台州市匹克球训练推广基地招标计划  浙江省统一招采 嘉兴市 招标计划  " data-index="92">
+<div class="notice-heading"><span class="badge consultation">采购预告 / 意见征集</span><time>2026-11-30</time></div>
+<h2><a href="https://ggzy.zj.gov.cn/jyxxgk/002001/002001013/20261130/91972826-ceef-4258-adf4-70d86b18bc71.html" target="_blank" rel="noopener noreferrer">（1023测-试）台州市匹克球训练推广基地招标计划</a></h2><p class="source">浙江省统一招采</p>
+<p class="metadata">嘉兴市 · 工程类</p>
+
+</article><article class="notice" data-source="浙江省统一招采" data-category="results" data-region="平湖市" data-search="平湖市老城区民生基础设施改造（二期）项目—当湖街道凤凰、东升社区社区服务用房及周边配套设施改造工程工程总承包评分公示[a3300000090010626001001]  浙江省统一招采 平湖市 定量评审结果公示  " data-index="93">
+<div class="notice-heading"><span class="badge results">中标 / 成交结果</span><time>2026-11-30</time></div>
+<h2><a href="https://ggzy.zj.gov.cn/jyxxgk/002001/002001014/20261130/bb353ec7-9508-437e-a830-0cf7bc13d91apfgs.html" target="_blank" rel="noopener noreferrer">平湖市老城区民生基础设施改造（二期）项目—当湖街道凤凰、东升社区社区服务用房及周边配套设施改造工程工程总承包评分公示[A3300000090010626001001]</a></h2><p class="source">浙江省统一招采</p>
+<p class="metadata">平湖市 · 工程类</p>
+
+</article><article class="notice" data-source="浙江省统一招采" data-category="results" data-region="平湖市" data-search="平湖市老城区民生基础设施改造（二期）项目—当湖街道凤凰、东升社区社区服务用房及周边配套设施改造工程工程总承包中标结果公告[a3300000090010626001001]  浙江省统一招采 平湖市 中标结果公告  " data-index="94">
+<div class="notice-heading"><span class="badge results">中标 / 成交结果</span><time>2026-11-30</time></div>
+<h2><a href="https://ggzy.zj.gov.cn/jyxxgk/002001/002001005/20261130/bb353ec7-9508-437e-a830-0cf7bc13d91a.html" target="_blank" rel="noopener noreferrer">平湖市老城区民生基础设施改造（二期）项目—当湖街道凤凰、东升社区社区服务用房及周边配套设施改造工程工程总承包中标结果公告[A3300000090010626001001]</a></h2><p class="source">浙江省统一招采</p>
+<p class="metadata">平湖市 · 工程类</p>
+
+</article><article class="notice" data-source="浙江省统一招采" data-category="tender" data-region="海盐县" data-search="海盐北部新区高新产业综合提升项目--望海街道新区工业园改造项目招标公告[a3300000090012852001001]  浙江省统一招采 海盐县 招标公告  " data-index="95">
+<div class="notice-heading"><span class="badge tender">招标公告</span><time>2026-11-30</time></div>
+<h2><a href="https://ggzy.zj.gov.cn/jyxxgk/002001/002001001/20261130/a0545642-b490-47b9-97ad-5d43279e8178.html" target="_blank" rel="noopener noreferrer">海盐北部新区高新产业综合提升项目--望海街道新区工业园改造项目招标公告[A3300000090012852001001]</a></h2><p class="source">浙江省统一招采</p>
+<p class="metadata">海盐县 · 工程类</p>
+
+</article><article class="notice" data-source="浙江省统一招采" data-category="disclosure" data-region="嘉兴市" data-search="沐光之家-人才公园室内外装修工程[a3300000090013314]  浙江省统一招采 嘉兴市 项目登记信息  " data-index="96">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-11-30</time></div>
+<h2><a href="https://ggzy.zj.gov.cn/jyxxgk/002001/002001008/20261130/27f240d4-3520-4381-861a-694ea1f5c9a8.html" target="_blank" rel="noopener noreferrer">沐光之家-人才公园室内外装修工程[A3300000090013314]</a></h2><p class="source">浙江省统一招采</p>
+<p class="metadata">嘉兴市</p>
+
+</article><article class="notice" data-source="浙江省统一招采" data-category="candidates" data-region="平湖市" data-search="平湖市海河联运联网提升改造工程广陈公用码头项目一期工程（房建部分）中标候选人公示[a3300000090008681001001]  浙江省统一招采 平湖市 中标候选人公示  " data-index="97">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-11-30</time></div>
+<h2><a href="https://ggzy.zj.gov.cn/jyxxgk/002001/002001004/20261130/42572946-c2cb-4560-80dd-4864fff6779a.html" target="_blank" rel="noopener noreferrer">平湖市海河联运联网提升改造工程广陈公用码头项目一期工程（房建部分）中标候选人公示[A3300000090008681001001]</a></h2><p class="source">浙江省统一招采</p>
+<p class="metadata">平湖市 · 工程类</p>
+
+</article><article class="notice" data-source="浙江省统一招采" data-category="updates" data-region="海宁市" data-search="2026年海宁市斜桥镇高标准农田建设项目[a3300000090010338001001]  浙江省统一招采 海宁市 澄清修改信息  " data-index="98">
+<div class="notice-heading"><span class="badge updates">变更 / 终止</span><time>2026-11-30</time></div>
+<h2><a href="https://ggzy.zj.gov.cn/jyxxgk/002001/002001006/20261130/0adb697b-2302-4863-b929-ac8558fd28f8.html" target="_blank" rel="noopener noreferrer">2026年海宁市斜桥镇高标准农田建设项目[A3300000090010338001001]</a></h2><p class="source">浙江省统一招采</p>
+<p class="metadata">海宁市 · 工程类</p>
+
+</article><article class="notice" data-source="浙江省统一招采" data-category="consultation" data-region="桐乡市" data-search="桐乡市梧桐街道圣皇庙公墓扩建项目招标计划  浙江省统一招采 桐乡市 招标计划  " data-index="99">
+<div class="notice-heading"><span class="badge consultation">采购预告 / 意见征集</span><time>2026-11-30</time></div>
+<h2><a href="https://ggzy.zj.gov.cn/jyxxgk/002001/002001013/20261130/59e2b456-4040-41b8-a725-094797874b16.html" target="_blank" rel="noopener noreferrer">桐乡市梧桐街道圣皇庙公墓扩建项目招标计划</a></h2><p class="source">浙江省统一招采</p>
+<p class="metadata">桐乡市 · 工程类</p>
+
+</article><article class="notice" data-source="浙江省统一招采" data-category="consultation" data-region="桐乡市" data-search="桐乡市梧桐街道圣皇庙公墓扩建项目招标计划  浙江省统一招采 桐乡市 招标计划  " data-index="100">
+<div class="notice-heading"><span class="badge consultation">采购预告 / 意见征集</span><time>2026-11-30</time></div>
+<h2><a href="https://ggzy.zj.gov.cn/jyxxgk/002001/002001013/20261130/5b781546-454d-42a1-82e4-ef332a5c0d56.html" target="_blank" rel="noopener noreferrer">桐乡市梧桐街道圣皇庙公墓扩建项目招标计划</a></h2><p class="source">浙江省统一招采</p>
+<p class="metadata">桐乡市 · 工程类</p>
+
+</article><article class="notice" data-source="浙江省统一招采" data-category="disclosure" data-region="桐乡市" data-search="桐乡市梧桐街道圣皇庙公墓扩建项目[a3300000090013296]  浙江省统一招采 桐乡市 项目登记信息  " data-index="101">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-11-30</time></div>
+<h2><a href="https://ggzy.zj.gov.cn/jyxxgk/002001/002001008/20261130/e9f98c92-0c3c-4850-8620-a373328b582f.html" target="_blank" rel="noopener noreferrer">桐乡市梧桐街道圣皇庙公墓扩建项目[A3300000090013296]</a></h2><p class="source">浙江省统一招采</p>
+<p class="metadata">桐乡市</p>
+
+</article><article class="notice" data-source="浙江省统一招采" data-category="results" data-region="桐乡市" data-search="桐乡市2025~2027年城中村改造提升项目(梧桐街道)-逾桥新村南桐乡市2025~2027年城中村改造提升项目(梧桐街道)-逾桥新村南开标记录[a3300000090010991001001]  浙江省统一招采 桐乡市 开标结果公示  " data-index="102">
+<div class="notice-heading"><span class="badge results">中标 / 成交结果</span><time>2026-11-30</time></div>
+<h2><a href="https://ggzy.zj.gov.cn/jyxxgk/002001/002001003/20261130/dfc04a01-0c86-4772-a69a-7bfb528af4bf.html" target="_blank" rel="noopener noreferrer">桐乡市2025~2027年城中村改造提升项目(梧桐街道)-逾桥新村南桐乡市2025~2027年城中村改造提升项目(梧桐街道)-逾桥新村南开标记录[A3300000090010991001001]</a></h2><p class="source">浙江省统一招采</p>
+<p class="metadata">桐乡市 · 工程类</p>
+
+</article><article class="notice" data-source="浙江省统一招采" data-category="results" data-region="海宁市" data-search="上林村省级未来乡村项目——“万合麦兜”农文旅融合项目中标结果公告[a3300000090010065001001]  浙江省统一招采 海宁市 中标结果公告  " data-index="103">
+<div class="notice-heading"><span class="badge results">中标 / 成交结果</span><time>2026-11-30</time></div>
+<h2><a href="https://ggzy.zj.gov.cn/jyxxgk/002001/002001005/20261130/a4bd7b92-b537-434f-a8c2-040fcbaa3480.html" target="_blank" rel="noopener noreferrer">上林村省级未来乡村项目——“万合麦兜”农文旅融合项目中标结果公告[A3300000090010065001001]</a></h2><p class="source">浙江省统一招采</p>
+<p class="metadata">海宁市 · 工程类</p>
+
+</article><article class="notice" data-source="浙江省统一招采" data-category="results" data-region="海宁市" data-search="上林村省级未来乡村项目——“万合麦兜”农文旅融合项目评分公示[a3300000090010065001001]  浙江省统一招采 海宁市 定量评审结果公示  " data-index="104">
+<div class="notice-heading"><span class="badge results">中标 / 成交结果</span><time>2026-11-30</time></div>
+<h2><a href="https://ggzy.zj.gov.cn/jyxxgk/002001/002001014/20261130/a4bd7b92-b537-434f-a8c2-040fcbaa3480pfgs.html" target="_blank" rel="noopener noreferrer">上林村省级未来乡村项目——“万合麦兜”农文旅融合项目评分公示[A3300000090010065001001]</a></h2><p class="source">浙江省统一招采</p>
+<p class="metadata">海宁市 · 工程类</p>
+
+</article><article class="notice" data-source="浙江省统一招采" data-category="candidates" data-region="嘉兴市" data-search="甪里街东塔路新建地下停车场工程方案设计、初步设计及施工图设计中标候选人公示[a3300000090010678001001]  浙江省统一招采 嘉兴市 中标候选人公示  " data-index="105">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-11-30</time></div>
+<h2><a href="https://ggzy.zj.gov.cn/jyxxgk/002001/002001004/20261130/ab95ddbb-35bf-4406-bbeb-136a7a199c58.html" target="_blank" rel="noopener noreferrer">甪里街东塔路新建地下停车场工程方案设计、初步设计及施工图设计中标候选人公示[A3300000090010678001001]</a></h2><p class="source">浙江省统一招采</p>
+<p class="metadata">嘉兴市 · 工程类</p>
+
+</article><article class="notice" data-source="浙江省地市平台" data-category="results" data-region="桐乡市" data-search="浙江勋达工程咨询有限公司关于2027年度污染源自动监控系统监理和自行监测监理项目中标(成交)结果公告  浙江省地市平台 桐乡市 中标成交公告  " data-index="106">
+<div class="notice-heading"><span class="badge results">中标 / 成交结果</span><time>2026-11-30</time></div>
+<h2><a href="https://ggzy.zj.gov.cn/jyxxgk/002002/002002002/20261130/0b67877b-7c79-49de-be82-2ec3753774de.html" target="_blank" rel="noopener noreferrer">浙江勋达工程咨询有限公司关于2027年度污染源自动监控系统监理和自行监测监理项目中标(成交)结果公告</a></h2><p class="source">浙江省地市平台</p>
+<p class="metadata">桐乡市 · 服务类</p>
+
+</article><article class="notice" data-source="浙江省地市平台" data-category="results" data-region="海宁市" data-search="浙江正大工程管理咨询有限公司关于海宁市公安局无人驾驶航空器公共安全管理国家标准化试点中标(成交)结果公告  浙江省地市平台 海宁市 中标成交公告  " data-index="107">
+<div class="notice-heading"><span class="badge results">中标 / 成交结果</span><time>2026-11-30</time></div>
+<h2><a href="https://ggzy.zj.gov.cn/jyxxgk/002002/002002002/20261130/14b90579-7478-42af-b5be-1bb71d6d06df.html" target="_blank" rel="noopener noreferrer">浙江正大工程管理咨询有限公司关于海宁市公安局无人驾驶航空器公共安全管理国家标准化试点中标(成交)结果公告</a></h2><p class="source">浙江省地市平台</p>
+<p class="metadata">海宁市</p>
+
+</article><article class="notice" data-source="浙江省地市平台" data-category="disclosure" data-region="嘉兴市" data-search="嘉兴市第一医院清廉医院综合管理平台项目合同  浙江省地市平台 嘉兴市 采购合同  " data-index="108">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-11-30</time></div>
+<h2><a href="https://ggzy.zj.gov.cn/jyxxgk/002002/002002004/20261130/568e27a6-f632-410d-b1b1-3aa643e2e9f0.html" target="_blank" rel="noopener noreferrer">嘉兴市第一医院清廉医院综合管理平台项目合同</a></h2><p class="source">浙江省地市平台</p>
+<p class="metadata">嘉兴市 · 服务类</p>
+
+</article><article class="notice" data-source="浙江省地市平台" data-category="results" data-region="嘉兴市" data-search="浙江求是招标代理有限公司关于智能麻精柜系统采购项目中标(成交)结果公告  浙江省地市平台 嘉兴市 中标成交公告  " data-index="109">
+<div class="notice-heading"><span class="badge results">中标 / 成交结果</span><time>2026-11-30</time></div>
+<h2><a href="https://ggzy.zj.gov.cn/jyxxgk/002002/002002002/20261130/9fb8d103-b336-4d09-9a4b-2ed51df4f4b1.html" target="_blank" rel="noopener noreferrer">浙江求是招标代理有限公司关于智能麻精柜系统采购项目中标(成交)结果公告</a></h2><p class="source">浙江省地市平台</p>
+<p class="metadata">嘉兴市 · 货物类</p>
+
+</article><article class="notice" data-source="浙江省地市平台" data-category="disclosure" data-region="海宁市" data-search="海宁市许村镇许巷中心小学等5校午休躺睡椅合同  浙江省地市平台 海宁市 采购合同  " data-index="110">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-11-30</time></div>
+<h2><a href="https://ggzy.zj.gov.cn/jyxxgk/002002/002002004/20261130/17142e5d-8034-463c-be3d-74e684f70ade.html" target="_blank" rel="noopener noreferrer">海宁市许村镇许巷中心小学等5校午休躺睡椅合同</a></h2><p class="source">浙江省地市平台</p>
+<p class="metadata">海宁市 · 货物类</p>
+
+</article><article class="notice" data-source="浙江省地市平台" data-category="results" data-region="嘉兴市" data-search="浙江华耀建设咨询有限公司关于内河船舶驾驶实操模拟器技术改造服务项目中标(成交)结果公告  浙江省地市平台 嘉兴市 中标成交公告  " data-index="111">
+<div class="notice-heading"><span class="badge results">中标 / 成交结果</span><time>2026-11-30</time></div>
+<h2><a href="https://ggzy.zj.gov.cn/jyxxgk/002002/002002002/20261130/48c77714-6a69-4796-8380-08ca7b9913eb.html" target="_blank" rel="noopener noreferrer">浙江华耀建设咨询有限公司关于内河船舶驾驶实操模拟器技术改造服务项目中标(成交)结果公告</a></h2><p class="source">浙江省地市平台</p>
+<p class="metadata">嘉兴市 · 服务类</p>
+
+</article><article class="notice" data-source="浙江省地市平台" data-category="results" data-region="嘉兴市" data-search="嘉兴市建新工程造价咨询事务所有限公司关于嘉兴市司法局(嘉兴市行政复议局)2027年度购买法律服务采购项目中标(成交)结果公告  浙江省地市平台 嘉兴市 中标成交公告  " data-index="112">
+<div class="notice-heading"><span class="badge results">中标 / 成交结果</span><time>2026-11-30</time></div>
+<h2><a href="https://ggzy.zj.gov.cn/jyxxgk/002002/002002002/20261130/123bfa69-47ac-4d2f-8f84-c098ac017015.html" target="_blank" rel="noopener noreferrer">嘉兴市建新工程造价咨询事务所有限公司关于嘉兴市司法局(嘉兴市行政复议局)2027年度购买法律服务采购项目中标(成交)结果公告</a></h2><p class="source">浙江省地市平台</p>
+<p class="metadata">嘉兴市 · 服务类</p>
+
+</article><article class="notice" data-source="浙江省地市平台" data-category="results" data-region="嘉兴市" data-search="嘉兴市建新工程造价咨询事务所有限公司关于嘉兴市司法局(嘉兴市行政复议局)2027年度购买法律服务采购项目中标(成交)结果公告  浙江省地市平台 嘉兴市 中标成交公告  " data-index="113">
+<div class="notice-heading"><span class="badge results">中标 / 成交结果</span><time>2026-11-30</time></div>
+<h2><a href="https://ggzy.zj.gov.cn/jyxxgk/002002/002002002/20261130/46867166-f141-48a1-80a0-68205fe5c173.html" target="_blank" rel="noopener noreferrer">嘉兴市建新工程造价咨询事务所有限公司关于嘉兴市司法局(嘉兴市行政复议局)2027年度购买法律服务采购项目中标(成交)结果公告</a></h2><p class="source">浙江省地市平台</p>
+<p class="metadata">嘉兴市 · 服务类</p>
+
+</article><article class="notice" data-source="浙江省地市平台" data-category="results" data-region="嘉兴市" data-search="嘉兴市建新工程造价咨询事务所有限公司关于嘉兴市司法局(嘉兴市行政复议局)2027年度购买法律服务采购项目中标(成交)结果公告  浙江省地市平台 嘉兴市 中标成交公告  " data-index="114">
+<div class="notice-heading"><span class="badge results">中标 / 成交结果</span><time>2026-11-30</time></div>
+<h2><a href="https://ggzy.zj.gov.cn/jyxxgk/002002/002002002/20261130/e1b65c25-149d-4f4d-af59-b81f111ae2c7.html" target="_blank" rel="noopener noreferrer">嘉兴市建新工程造价咨询事务所有限公司关于嘉兴市司法局(嘉兴市行政复议局)2027年度购买法律服务采购项目中标(成交)结果公告</a></h2><p class="source">浙江省地市平台</p>
+<p class="metadata">嘉兴市 · 服务类</p>
+
+</article><article class="notice" data-source="浙江省地市平台" data-category="results" data-region="嘉兴市" data-search="嘉兴市建新工程造价咨询事务所有限公司关于嘉兴市第一医院工作服采购项目中标(成交)结果公告  浙江省地市平台 嘉兴市 中标成交公告  " data-index="115">
+<div class="notice-heading"><span class="badge results">中标 / 成交结果</span><time>2026-11-30</time></div>
+<h2><a href="https://ggzy.zj.gov.cn/jyxxgk/002002/002002002/20261130/e6d847ab-01c7-4ffb-89db-264ffec0de6c.html" target="_blank" rel="noopener noreferrer">嘉兴市建新工程造价咨询事务所有限公司关于嘉兴市第一医院工作服采购项目中标(成交)结果公告</a></h2><p class="source">浙江省地市平台</p>
+<p class="metadata">嘉兴市 · 货物类</p>
+
+</article><article class="notice" data-source="浙江省地市平台" data-category="disclosure" data-region="嘉善县" data-search="嘉善县罗星街道社区卫生服务中心保洁服务项目合同  浙江省地市平台 嘉善县 采购合同  " data-index="116">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-11-30</time></div>
+<h2><a href="https://ggzy.zj.gov.cn/jyxxgk/002002/002002004/20261130/a0e39ec8-20af-440f-bf12-1e9cb6f44a9a.html" target="_blank" rel="noopener noreferrer">嘉善县罗星街道社区卫生服务中心保洁服务项目合同</a></h2><p class="source">浙江省地市平台</p>
+<p class="metadata">嘉善县 · 服务类</p>
+
+</article><article class="notice" data-source="浙江省地市平台" data-category="disclosure" data-region="平湖市" data-search="平湖技师学院精密多轴加工产教融合实训基地建设合同  浙江省地市平台 平湖市 采购合同  " data-index="117">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-11-30</time></div>
+<h2><a href="https://ggzy.zj.gov.cn/jyxxgk/002002/002002004/20261130/d844b50c-8cf0-4173-99cf-945691dce1ec.html" target="_blank" rel="noopener noreferrer">平湖技师学院精密多轴加工产教融合实训基地建设合同</a></h2><p class="source">浙江省地市平台</p>
+<p class="metadata">平湖市 · 货物类</p>
+
+</article><article class="notice" data-source="浙江省地市平台" data-category="disclosure" data-region="平湖市" data-search="浙江省平湖技师学院计算机采购项目合同  浙江省地市平台 平湖市 采购合同  " data-index="118">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-11-30</time></div>
+<h2><a href="https://ggzy.zj.gov.cn/jyxxgk/002002/002002004/20261130/fefd3762-e41c-412e-b1ff-234c54350b79.html" target="_blank" rel="noopener noreferrer">浙江省平湖技师学院计算机采购项目合同</a></h2><p class="source">浙江省地市平台</p>
+<p class="metadata">平湖市 · 货物类</p>
+
+</article><article class="notice" data-source="浙江省地市平台" data-category="results" data-region="平湖市" data-search="嘉兴市建新工程造价咨询事务所有限公司关于平湖技师学院继电控制工作站采购及安装项目中标(成交)结果公告  浙江省地市平台 平湖市 中标成交公告  " data-index="119">
+<div class="notice-heading"><span class="badge results">中标 / 成交结果</span><time>2026-11-30</time></div>
+<h2><a href="https://ggzy.zj.gov.cn/jyxxgk/002002/002002002/20261130/0d2c8281-9197-4189-b886-324dd7f782ce.html" target="_blank" rel="noopener noreferrer">嘉兴市建新工程造价咨询事务所有限公司关于平湖技师学院继电控制工作站采购及安装项目中标(成交)结果公告</a></h2><p class="source">浙江省地市平台</p>
+<p class="metadata">平湖市 · 货物类</p>
+
+</article><article class="notice" data-source="浙江省地市平台" data-category="results" data-region="嘉善县" data-search="嘉兴市华信工程咨询有限公司关于2026年嘉善数字文旅应用服务平台数据采购项目中标(成交)结果公告  浙江省地市平台 嘉善县 中标成交公告  " data-index="120">
+<div class="notice-heading"><span class="badge results">中标 / 成交结果</span><time>2026-11-30</time></div>
+<h2><a href="https://ggzy.zj.gov.cn/jyxxgk/002002/002002002/20261130/bfa3768d-755a-4c2e-a964-04afbe852065.html" target="_blank" rel="noopener noreferrer">嘉兴市华信工程咨询有限公司关于2026年嘉善数字文旅应用服务平台数据采购项目中标(成交)结果公告</a></h2><p class="source">浙江省地市平台</p>
+<p class="metadata">嘉善县 · 服务类</p>
+
+</article><article class="notice" data-source="浙江省地市平台" data-category="disclosure" data-region="海宁市" data-search="海宁市许村中心卫生院电子内窥镜系统项目合同  浙江省地市平台 海宁市 采购合同  " data-index="121">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-11-30</time></div>
+<h2><a href="https://ggzy.zj.gov.cn/jyxxgk/002002/002002004/20261130/800ba691-ebc8-4237-afb1-9cc573a662a9.html" target="_blank" rel="noopener noreferrer">海宁市许村中心卫生院电子内窥镜系统项目合同</a></h2><p class="source">浙江省地市平台</p>
+<p class="metadata">海宁市 · 货物类</p>
+
+</article><article class="notice" data-source="浙江省地市平台" data-category="disclosure" data-region="嘉兴市" data-search="嘉兴市第一医院麻醉工作站项目合同  浙江省地市平台 嘉兴市 采购合同  " data-index="122">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-11-30</time></div>
+<h2><a href="https://ggzy.zj.gov.cn/jyxxgk/002002/002002004/20261130/5d5f28f7-456a-4343-a552-64a433d57f3f.html" target="_blank" rel="noopener noreferrer">嘉兴市第一医院麻醉工作站项目合同</a></h2><p class="source">浙江省地市平台</p>
+<p class="metadata">嘉兴市 · 货物类</p>
+
+</article><article class="notice" data-source="浙江省地市平台" data-category="disclosure" data-region="平湖市" data-search="平湖市职业中等专业学校机床排故设备合同  浙江省地市平台 平湖市 采购合同  " data-index="123">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-11-30</time></div>
+<h2><a href="https://ggzy.zj.gov.cn/jyxxgk/002002/002002004/20261130/e10f5cb8-5c68-4af8-a48f-91116207dc98.html" target="_blank" rel="noopener noreferrer">平湖市职业中等专业学校机床排故设备合同</a></h2><p class="source">浙江省地市平台</p>
+<p class="metadata">平湖市 · 货物类</p>
+
+</article><article class="notice" data-source="浙江省地市平台" data-category="results" data-region="平湖市" data-search="嘉兴市银建工程咨询评估有限公司关于平湖技师学院数控维修设备采购及安装项目中标(成交)结果公告  浙江省地市平台 平湖市 中标成交公告  " data-index="124">
+<div class="notice-heading"><span class="badge results">中标 / 成交结果</span><time>2026-11-30</time></div>
+<h2><a href="https://ggzy.zj.gov.cn/jyxxgk/002002/002002002/20261130/ba3de247-17db-4dee-9032-20973b7175b3.html" target="_blank" rel="noopener noreferrer">嘉兴市银建工程咨询评估有限公司关于平湖技师学院数控维修设备采购及安装项目中标(成交)结果公告</a></h2><p class="source">浙江省地市平台</p>
+<p class="metadata">平湖市 · 货物类</p>
+
+</article><article class="notice" data-source="浙江省地市平台" data-category="results" data-region="平湖市" data-search="嘉兴市银建工程咨询评估有限公司关于《红楼梦》文物数字艺术展项目（暂定名）中标(成交)结果公告  浙江省地市平台 平湖市 中标成交公告  " data-index="125">
+<div class="notice-heading"><span class="badge results">中标 / 成交结果</span><time>2026-11-30</time></div>
+<h2><a href="https://ggzy.zj.gov.cn/jyxxgk/002002/002002002/20261130/2297a62c-50dc-47cd-8d9c-58c39d2992e0.html" target="_blank" rel="noopener noreferrer">嘉兴市银建工程咨询评估有限公司关于《红楼梦》文物数字艺术展项目（暂定名）中标(成交)结果公告</a></h2><p class="source">浙江省地市平台</p>
+<p class="metadata">平湖市 · 服务类</p>
+
+</article></section>
+<section id="empty" class="empty" hidden><h2>没有符合条件的公告</h2><p>换个关键词，或清空筛选再看看。</p></section>
+<nav class="pagination" aria-label="翻页"><button type="button" id="previous">上一页</button><span id="page-status"></span><button type="button" id="next">下一页</button></nav>
+</main><script>
+(() => {
+  'use strict';
+  const cards = [...document.querySelectorAll('.notice')];
+  const chips = [...document.querySelectorAll('.chip')];
+  const selected = { source: new Set(), category: new Set() };
+  const keyword = document.getElementById('keyword');
+  const region = document.getElementById('region');
+  const pageSize = document.getElementById('page-size');
+  const previous = document.getElementById('previous');
+  const next = document.getElementById('next');
+  let page = 1;
+  function matches(card, except) {
+    for (const group of ['source', 'category']) {
+      if (group !== except && selected[group].size && !selected[group].has(card.dataset[group])) return false;
+    }
+    if (region.value === '__unknown__') {
+      if (card.dataset.region) return false;
+    } else if (region.value && card.dataset.region !== region.value) {
+      return false;
+    }
+    return keyword.value.trim().toLowerCase().split(/\s+/).filter(Boolean).every(word => card.dataset.search.includes(word));
+  }
+  function render() {
+    const matching = cards.filter(card => matches(card));
+    const size = Number(pageSize.value);
+    const pages = Math.max(1, Math.ceil(matching.length / size));
+    page = Math.max(1, Math.min(page, pages));
+    const visible = new Set(matching.slice((page - 1) * size, page * size));
+    cards.forEach(card => { card.hidden = !visible.has(card); });
+    const active = selected.source.size || selected.category.size || region.value || keyword.value.trim();
+    const start = matching.length ? (page - 1) * size + 1 : 0;
+    const end = Math.min(page * size, matching.length);
+    document.getElementById('result-count').textContent = (active ? '筛选到 ' : '共 ') + matching.length + ' 条公告' + (matching.length ? ' · 显示 ' + start + '–' + end + ' 条' : '');
+    document.getElementById('page-status').textContent = page + ' / ' + pages;
+    document.getElementById('empty').hidden = matching.length !== 0;
+    document.querySelector('.pagination').hidden = matching.length <= size;
+    previous.disabled = page === 1;
+    next.disabled = page === pages;
+    for (const chip of chips) {
+      const { group, value } = chip.dataset;
+      chip.setAttribute('aria-pressed', String(value ? selected[group].has(value) : !selected[group].size));
+      chip.querySelector('.count').textContent = cards.filter(card => matches(card, group) && (!value || card.dataset[group] === value)).length;
+    }
+  }
+  for (const chip of chips) chip.addEventListener('click', () => {
+    const { group, value } = chip.dataset;
+    if (!value) selected[group].clear();
+    else if (selected[group].has(value)) selected[group].delete(value);
+    else selected[group].add(value);
+    page = 1; render();
+  });
+  keyword.addEventListener('input', () => { page = 1; render(); });
+  region.addEventListener('change', () => { page = 1; render(); });
+  pageSize.addEventListener('change', () => { page = 1; render(); });
+  document.getElementById('reset').addEventListener('click', () => {
+    selected.source.clear(); selected.category.clear(); keyword.value = ''; region.value = ''; page = 1; render();
+  });
+  previous.addEventListener('click', () => { page -= 1; render(); document.getElementById('result-count').scrollIntoView({block:'start'}); });
+  next.addEventListener('click', () => { page += 1; render(); document.getElementById('result-count').scrollIntoView({block:'start'}); });
+  render();
+})();
+</script></body></html>
