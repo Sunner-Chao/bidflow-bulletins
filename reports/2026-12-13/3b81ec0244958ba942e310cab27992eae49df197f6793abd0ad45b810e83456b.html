@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><title>2026-12-13 标讯筛选页</title><style>
+:root{color-scheme:light;--ink:#243343;--muted:#687889;--line:#e3e9ef;--blue:#225bc7;--pale:#edf3ff}
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:var(--ink);font:14px/1.6 "Microsoft YaHei","PingFang SC",Arial,sans-serif}main{max-width:1120px;margin:auto;padding:32px 28px 48px}button,input,select{font:inherit}button,a,input,select{-webkit-tap-highlight-color:transparent}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #80adff;outline-offset:3px}[hidden]{display:none!important}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700}.brand-mark{display:grid;place-items:center;background:var(--blue);color:white;border-radius:9px;width:32px;height:32px}.brand-en{font-size:11px;letter-spacing:2px;color:var(--muted);font-weight:500}.hero{display:flex;justify-content:space-between;align-items:center;gap:20px;margin:26px 0 24px}.eyebrow{margin:0 0 5px;color:var(--muted)}h1{font-size:28px;letter-spacing:.3px;margin:0;line-height:1.5}.total{display:flex;align-items:baseline;gap:8px;white-space:nowrap}.total strong{font-size:32px;font-weight:600}.total span{color:var(--muted)}
+.filters{padding:24px;background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 20px #26385305}fieldset{border:0;padding:0;margin:0 0 20px;min-width:0}legend{font-size:13px;font-weight:600;margin:0 0 10px;padding:0}.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1px solid var(--line);background:white;border-radius:8px;padding:7px 12px;color:#516172;max-width:100%;white-space:normal;text-align:left}.chip:hover{border-color:#a6bce3}.chip[aria-pressed="true"]{background:var(--pale);border-color:#a4bfee;color:var(--blue);font-weight:600}.chip .count{margin-left:6px;font-size:12px;opacity:.8}
+.search-row{display:flex;align-items:end;gap:14px;border-top:1px solid var(--line);padding-top:20px}.search-row label{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--muted);min-width:0}.search-label{flex:1}.search-row input,.search-row select{height:42px;border:1px solid #d4dee8;border-radius:8px;background:#fff;color:var(--ink);padding:8px 12px;min-width:0;width:100%}.search-row select{min-width:160px}.reset{height:42px;background:white;color:var(--blue);border:0;padding:8px 4px;white-space:nowrap}.results-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:24px 0 12px;color:var(--muted);font-size:13px}.results-bar p{margin:0}.results-bar label{display:flex;align-items:center;gap:8px;white-space:nowrap}.results-bar select{border:1px solid var(--line);background:white;border-radius:6px;padding:5px;color:var(--ink)}
+.notices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.notice{min-width:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px;overflow-wrap:anywhere}.notice-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.badge{padding:3px 8px;background:#f0f3f7;color:#516172;border-radius:5px;font-size:11px}.badge.tender,.badge.purchase{background:#edf3ff;color:#225bc7}.badge.results,.badge.candidates{background:#ebf6f0;color:#28704d}.badge.updates{background:#fff2e9;color:#9d5626}.notice time{font-size:12px;color:var(--muted);white-space:nowrap}.notice h2{font-size:16px;line-height:1.7;margin:0 0 9px;font-weight:600}.notice a{color:var(--ink);text-decoration:none}.notice a:hover{color:var(--blue);text-decoration:underline}.source,.metadata,.project-number{font-size:12px;color:var(--muted);margin:4px 0}.source{color:#48617b}.notice dl{border-top:1px solid #edf0f4;margin:16px 0 0;padding-top:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.notice dt{font-size:11px;color:var(--muted)}.notice dd{font-size:13px;margin:2px 0 0;color:var(--ink)}.pagination{display:flex;align-items:center;justify-content:center;gap:20px;margin:28px 0 0;font-size:13px}.pagination button{padding:8px 14px;border:1px solid #d4dee8;border-radius:7px;background:white;color:var(--ink)}.pagination button:disabled{opacity:.4;cursor:default}.empty{text-align:center;padding:60px 16px;background:white;border:1px solid var(--line);border-radius:12px}.empty h2{font-size:18px;margin:0 0 8px}.empty p{color:var(--muted);margin:0}.warning{background:#fff7e7;border-radius:8px;padding:12px 16px;margin-top:20px;color:#80511c;overflow-wrap:anywhere}
+@media(max-width:680px){main{padding:20px 16px 32px}.hero{gap:12px;margin:22px 0}h1{font-size:22px}.total strong{font-size:25px}.total{flex-direction:column;gap:0;align-items:center}.filters{padding:18px 14px}.chips{gap:7px}.chip{font-size:12px;padding:7px 9px}.search-row{flex-wrap:wrap;gap:12px}.search-label{flex-basis:100%}.search-row label:not(.search-label){flex:1}.search-row select{min-width:0}.search-row .reset{padding:8px 10px}.notices{grid-template-columns:minmax(0,1fr)}.notice{padding:18px}.notice h2{font-size:15px}.results-bar{font-size:12px;align-items:start}.results-bar label{gap:4px}.pagination{gap:14px}}
+@media print{body{background:white}main{padding:0;max-width:none}.filters,.pagination,.results-bar label{display:none}.notice{break-inside:avoid;box-shadow:none}.notices{display:block}.notice{margin-bottom:12px}}
+</style></head>
+<body><main><header><div class="brand"><span class="brand-mark">标</span>标讯邮差 <span class="brand-en">BIDFLOW</span></div>
+<div class="hero"><div><p class="eyebrow">2026-12-13</p><h1>找到您关心的标讯</h1></div><div class="total"><strong>27</strong><span>条公告</span></div></div></header>
+<section class="filters" aria-label="公告筛选">
+<fieldset><legend>平台来源</legend><div class="chips"><button type="button" class="chip" data-group="source" data-value="" aria-pressed="true">全部 <span class="count">27</span></button><button type="button" class="chip" data-group="source" data-value="上海市公共资源交易平台" aria-pressed="false">上海市公共资源交易平台 <span class="count">8</span></button><button type="button" class="chip" data-group="source" data-value="广东省公共资源交易平台" aria-pressed="false">广东省公共资源交易平台 <span class="count">19</span></button></div></fieldset>
+<fieldset><legend>公告类型</legend><div class="chips"><button type="button" class="chip" data-group="category" data-value="" aria-pressed="true">全部 <span class="count">27</span></button><button type="button" class="chip" data-group="category" data-value="tender" aria-pressed="false">招标公告 <span class="count">1</span></button><button type="button" class="chip" data-group="category" data-value="purchase" aria-pressed="false">采购公告 <span class="count">2</span></button><button type="button" class="chip" data-group="category" data-value="candidates" aria-pressed="false">候选人公示 <span class="count">5</span></button><button type="button" class="chip" data-group="category" data-value="results" aria-pressed="false">中标 / 成交结果 <span class="count">5</span></button><button type="button" class="chip" data-group="category" data-value="updates" aria-pressed="false">变更 / 终止 <span class="count">2</span></button><button type="button" class="chip" data-group="category" data-value="consultation" aria-pressed="false">采购预告 / 意见征集 <span class="count">1</span></button><button type="button" class="chip" data-group="category" data-value="disclosure" aria-pressed="false">其他公示 <span class="count">11</span></button></div></fieldset>
+<div class="search-row"><label class="search-label" for="keyword">关键词<input type="search" id="keyword" placeholder="搜索标题、项目编号或单位" autocomplete="off"></label>
+<label for="region">地区<select id="region"><option value="">全部地区</option><option value="上海市">上海市</option><option value="广州市">广州市</option><option value="深圳市">深圳市</option><option value="肇庆市">肇庆市</option><option value="韶关市">韶关市</option><option value="__unknown__">地区未列明</option></select></label>
+<button type="button" id="reset" class="reset">清空筛选</button></div></section>
+<div class="results-bar"><p id="result-count" role="status" aria-live="polite">共 27 条公告</p><label for="page-size">每页<select id="page-size"><option value="20">20 条</option><option value="50">50 条</option><option value="100">100 条</option></select></label></div>
+<noscript><p class="warning">当前浏览器未启用 JavaScript，筛选暂不可用。</p></noscript>
+<section id="notices" class="notices" aria-label="公告列表"><article class="notice" data-source="上海市公共资源交易平台" data-category="purchase" data-region="上海市" data-search="2026年浦东新区航头镇森林植被恢复建设项目的竞争性磋商公告 310115137261112150297-15397341 上海市公共资源交易平台 上海市 采购公告  " data-index="0">
+<div class="notice-heading"><span class="badge purchase">采购公告</span><time>2026-12-13</time></div>
+<h2><a href="https://www.shggzy.com/jyxxzcgg/9217291?cExt=eyJhbGciOiJIUzI1NiJ9.eyJwYXRoIjoiL3NlYXJjaC9xdWVyeUNvbnRlbnRzLmpodG1sIiwicGFnZU5vIjoxLCJleHAiOjE3OTg5NTQ5NjU1MjB9.DBFPpdDXceaWcjcAp_DYGCOdNmeK6EPECleO3lrgpt4&amp;isIndex=" target="_blank" rel="noopener noreferrer">2026年浦东新区航头镇森林植被恢复建设项目的竞争性磋商公告</a></h2><p class="source">上海市公共资源交易平台</p>
+<p class="metadata">上海市 · 政府采购</p>
+<p class="project-number">项目编号 310115137261112150297-15397341</p>
+<dl><div><dt>预算金额</dt><dd>2330800元；2330800.00元</dd></div></dl></article><article class="notice" data-source="上海市公共资源交易平台" data-category="results" data-region="上海市" data-search="上海戏剧学院网络和信息密码应用建设子系统建设项目的中标（成交）结果公告 310000000260616118511-00363285 上海市公共资源交易平台 上海市 中标结果公告  " data-index="1">
+<div class="notice-heading"><span class="badge results">中标 / 成交结果</span><time>2026-12-13</time></div>
+<h2><a href="https://www.shggzy.com/jyxxzcgs/9217289?cExt=eyJhbGciOiJIUzI1NiJ9.eyJwYXRoIjoiL3NlYXJjaC9xdWVyeUNvbnRlbnRzLmpodG1sIiwicGFnZU5vIjoxLCJleHAiOjE3OTg5NTQ5NjU2NTh9.OAfYkah8De2eHBDntHp-BGmLGdVMe37G3PluJxMbHlQ&amp;isIndex=" target="_blank" rel="noopener noreferrer">上海戏剧学院网络和信息密码应用建设子系统建设项目的中标（成交）结果公告</a></h2><p class="source">上海市公共资源交易平台</p>
+<p class="metadata">上海市 · 政府采购</p>
+<p class="project-number">项目编号 310000000260616118511-00363285</p>
+</article><article class="notice" data-source="上海市公共资源交易平台" data-category="results" data-region="上海市" data-search="上海戏剧学院xc虚拟云子系统建设项目的中标（成交）结果公告 310000000260616118505-00363038 上海市公共资源交易平台 上海市 中标结果公告  " data-index="2">
+<div class="notice-heading"><span class="badge results">中标 / 成交结果</span><time>2026-12-13</time></div>
+<h2><a href="https://www.shggzy.com/jyxxzcgs/9217288?cExt=eyJhbGciOiJIUzI1NiJ9.eyJwYXRoIjoiL3NlYXJjaC9xdWVyeUNvbnRlbnRzLmpodG1sIiwicGFnZU5vIjoxLCJleHAiOjE3OTg5NTQ5NjU2NTh9.OAfYkah8De2eHBDntHp-BGmLGdVMe37G3PluJxMbHlQ&amp;isIndex=" target="_blank" rel="noopener noreferrer">上海戏剧学院XC虚拟云子系统建设项目的中标（成交）结果公告</a></h2><p class="source">上海市公共资源交易平台</p>
+<p class="metadata">上海市 · 政府采购</p>
+<p class="project-number">项目编号 310000000260616118505-00363038</p>
+</article><article class="notice" data-source="上海市公共资源交易平台" data-category="updates" data-region="上海市" data-search="港沿镇公益林、生态廊道养护项目的更正公告 310151108261130156263-51403870 上海市公共资源交易平台 上海市 更正公告  " data-index="3">
+<div class="notice-heading"><span class="badge updates">变更 / 终止</span><time>2026-12-13</time></div>
+<h2><a href="https://www.shggzy.com/jyxxzcgz/9217278?cExt=eyJhbGciOiJIUzI1NiJ9.eyJwYXRoIjoiL3NlYXJjaC9xdWVyeUNvbnRlbnRzLmpodG1sIiwicGFnZU5vIjoxLCJleHAiOjE3OTg5NTQ5NjU4MDR9.JOrmgTMUdWSWyQcISn1DdCQ9uoub_chV5snFxUWjZNc&amp;isIndex=" target="_blank" rel="noopener noreferrer">港沿镇公益林、生态廊道养护项目的更正公告</a></h2><p class="source">上海市公共资源交易平台</p>
+<p class="metadata">上海市 · 政府采购</p>
+<p class="project-number">项目编号 310151108261130156263-51403870</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="广州市" data-search="番禺区珠江后航道片区美丽河湖——岭南水乡生态示范带项目(砺江河(奥园莲峰-砺岗大桥)生态缓冲带及水生态修复工程)施工总承包评标报告 e4401002701506786001 广东省公共资源交易平台 广州市 评标报告 广州市番禺区石楼镇水务所 " data-index="4">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-13</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=2d2c6694-466c-42e8-b595-d4e8c3aeb72e-3C42&amp;projectCode=E4401002701506786001&amp;bizCode=3C42&amp;siteCode=440100&amp;publishDate=20261213000131&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A07" target="_blank" rel="noopener noreferrer">番禺区珠江后航道片区美丽河湖——岭南水乡生态示范带项目(砺江河(奥园莲峰-砺岗大桥)生态缓冲带及水生态修复工程)施工总承包评标报告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 水利</p>
+<p class="project-number">项目编号 E4401002701506786001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="广州市" data-search="广州市中心城区如意坊隧道干坞内地下智慧停车场及配套工程检测服务（标段一）评标报告 e4401002701506880001 广东省公共资源交易平台 广州市 评标报告 广州市中心区交通项目管理中心 " data-index="5">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-13</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=7a1df117-6b24-46c4-b872-2682aa028656-3C42&amp;projectCode=E4401002701506880001&amp;bizCode=3C42&amp;siteCode=440100&amp;publishDate=20261213000130&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A02" target="_blank" rel="noopener noreferrer">广州市中心城区如意坊隧道干坞内地下智慧停车场及配套工程检测服务（标段一）评标报告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 市政</p>
+<p class="project-number">项目编号 E4401002701506880001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="广州市" data-search="广州市中心城区如意坊隧道干坞内地下智慧停车场及配套工程检测服务（标段二）评标报告 e4401002701506880001 广东省公共资源交易平台 广州市 评标报告 广州市中心区交通项目管理中心 " data-index="6">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-13</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=5807fa1f-a0ed-475e-a382-7addbf7ec6a5-3C42&amp;projectCode=E4401002701506880001&amp;bizCode=3C42&amp;siteCode=440100&amp;publishDate=20261213000130&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A02" target="_blank" rel="noopener noreferrer">广州市中心城区如意坊隧道干坞内地下智慧停车场及配套工程检测服务（标段二）评标报告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 市政</p>
+<p class="project-number">项目编号 E4401002701506880001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="广州市" data-search="番禺区石碁镇河涌综合整治工程施工总承包（第二次）评标报告 e4401002701506870001 广东省公共资源交易平台 广州市 评标报告 广州市番禺区石碁镇农业农村技术服务中心 " data-index="7">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-13</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=313889db-d3f7-49ba-bf52-8e2182b75a1d-3C42&amp;projectCode=E4401002701506870001&amp;bizCode=3C42&amp;siteCode=440100&amp;publishDate=20261213000130&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A07" target="_blank" rel="noopener noreferrer">番禺区石碁镇河涌综合整治工程施工总承包（第二次）评标报告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 水利</p>
+<p class="project-number">项目编号 E4401002701506870001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="candidates" data-region="广州市" data-search="番禺区珠江后航道片区美丽河湖——岭南水乡生态示范带项目(砺江河(奥园莲峰-砺岗大桥)生态缓冲带及水生态修复工程)施工总承包中标候选人公示 e4401002701506786001 广东省公共资源交易平台 广州市 中标候选人公示 广州市番禺区石楼镇水务所 " data-index="8">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-12-13</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=5c012aa0-f562-477c-a76a-837483117c01-3C51&amp;projectCode=E4401002701506786001&amp;bizCode=3C51&amp;siteCode=440100&amp;publishDate=20261213000000&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A07" target="_blank" rel="noopener noreferrer">番禺区珠江后航道片区美丽河湖——岭南水乡生态示范带项目(砺江河(奥园莲峰-砺岗大桥)生态缓冲带及水生态修复工程)施工总承包中标候选人公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 水利</p>
+<p class="project-number">项目编号 E4401002701506786001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="candidates" data-region="广州市" data-search="广州市中心城区如意坊隧道干坞内地下智慧停车场及配套工程检测服务（标段二）中标候选人公示 e4401002701506880001 广东省公共资源交易平台 广州市 中标候选人公示 广州市中心区交通项目管理中心 " data-index="9">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-12-13</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=59b9d54d-18f7-428f-8b5b-ca497ada07b1-3C51&amp;projectCode=E4401002701506880001&amp;bizCode=3C51&amp;siteCode=440100&amp;publishDate=20261213000000&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A02" target="_blank" rel="noopener noreferrer">广州市中心城区如意坊隧道干坞内地下智慧停车场及配套工程检测服务（标段二）中标候选人公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 市政</p>
+<p class="project-number">项目编号 E4401002701506880001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="candidates" data-region="广州市" data-search="番禺区石碁镇河涌综合整治工程施工总承包（第二次）中标候选人公示 e4401002701506870001 广东省公共资源交易平台 广州市 中标候选人公示 广州市番禺区石碁镇农业农村技术服务中心 " data-index="10">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-12-13</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=d4c43752-9921-453d-a5da-9abcbe2730cb-3C51&amp;projectCode=E4401002701506870001&amp;bizCode=3C51&amp;siteCode=440100&amp;publishDate=20261213000000&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A07" target="_blank" rel="noopener noreferrer">番禺区石碁镇河涌综合整治工程施工总承包（第二次）中标候选人公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 水利</p>
+<p class="project-number">项目编号 E4401002701506870001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="candidates" data-region="广州市" data-search="广州市中心城区如意坊隧道干坞内地下智慧停车场及配套工程检测服务（标段一）中标候选人公示 e4401002701506880001 广东省公共资源交易平台 广州市 中标候选人公示 广州市中心区交通项目管理中心 " data-index="11">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-12-13</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=248a881c-e356-4c98-9808-4f3ed894c489-3C51&amp;projectCode=E4401002701506880001&amp;bizCode=3C51&amp;siteCode=440100&amp;publishDate=20261213000000&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A02" target="_blank" rel="noopener noreferrer">广州市中心城区如意坊隧道干坞内地下智慧停车场及配套工程检测服务（标段一）中标候选人公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 市政</p>
+<p class="project-number">项目编号 E4401002701506880001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="candidates" data-region="广州市" data-search="狮子洋通道项目交通工程施工监理中标候选人公示 e4401002701506566001 广东省公共资源交易平台 广州市 中标候选人公示 广东湾区交通建设投资有限公司 " data-index="12">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-12-13</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=6a6ca76f-8ea8-4f2b-8909-c7c7ee405053-3C51&amp;projectCode=E4401002701506566001&amp;bizCode=3C51&amp;siteCode=440100&amp;publishDate=20261213000000&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A03" target="_blank" rel="noopener noreferrer">狮子洋通道项目交通工程施工监理中标候选人公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 公路</p>
+<p class="project-number">项目编号 E4401002701506566001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="tender" data-region="韶关市" data-search="广东北江中学运动场改造项目竞争性磋商公告 sgrc2612060gc 广东省公共资源交易平台 韶关市 资格预审公告 广东北江中学 " data-index="13">
+<div class="notice-heading"><span class="badge tender">招标公告</span><time>2026-12-13</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/D?noticeId=8a7e8bdba13dce0601a26e8892953408&amp;projectCode=SGRC2612060GC&amp;bizCode=3822&amp;siteCode=440200&amp;publishDate=20261213165921&amp;source=%E5%B9%BF%E4%B8%9C%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD%E6%99%BA%E6%85%A7%E4%BA%91%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD&amp;classify=" target="_blank" rel="noopener noreferrer">广东北江中学运动场改造项目竞争性磋商公告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">韶关市 · 政府采购</p>
+<p class="project-number">项目编号 SGRC2612060GC</p>
+<dl><div><dt>预算金额</dt><dd>2469159.450000；2,469,159.45元</dd></div><div><dt>最高限价</dt><dd>1元</dd></div></dl></article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="韶关市" data-search="广东北江中学运动场改造项目 sgrc2612060gc 广东省公共资源交易平台 韶关市 采购项目  " data-index="14">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-13</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/D?noticeId=8a7e8bdba13dce0601a26e889295340&amp;projectCode=SGRC2612060GC&amp;bizCode=3831&amp;siteCode=440200&amp;publishDate=20261213165921&amp;source=%E5%B9%BF%E4%B8%9C%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD%E6%99%BA%E6%85%A7%E4%BA%91%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD&amp;classify=" target="_blank" rel="noopener noreferrer">广东北江中学运动场改造项目</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">韶关市 · 政府采购</p>
+<p class="project-number">项目编号 SGRC2612060GC</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="深圳市" data-search="深圳市宝安区人民医院整体改造工程（二期）配套医疗设备购置、信息化建设及首次开办配置项目信息化工程部分-智慧病区项目合同公示 bacg2026000228 广东省公共资源交易平台 深圳市 合同公告 深圳市宝安区人民医院 " data-index="15">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-13</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/D?noticeId=b1dd8eef-d1fc-4cd1-a6fe-def405f533f6&amp;projectCode=BACG2026000228&amp;bizCode=3881&amp;siteCode=440300&amp;publishDate=20261213162815&amp;source=%E6%B7%B1%E5%9C%B3%E4%BA%A4%E6%98%93%E9%9B%86%E5%9B%A2%E7%BB%9F%E4%B8%80%E8%BA%AB%E4%BB%BD%E8%AE%A4%E8%AF%81%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD&amp;classify=" target="_blank" rel="noopener noreferrer">深圳市宝安区人民医院整体改造工程（二期）配套医疗设备购置、信息化建设及首次开办配置项目信息化工程部分-智慧病区项目合同公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">深圳市 · 政府采购</p>
+<p class="project-number">项目编号 BACG2026000228</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="深圳市" data-search="深圳市宝安区人民医院整体改造工程(二期)配套医疗设备购置、信息化建设及首次开办配置项目信息化工程部分-智慧后勤项目合同公示 bacg2026000218 广东省公共资源交易平台 深圳市 合同公告 深圳市宝安区人民医院 " data-index="16">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-13</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/D?noticeId=0a520103-a7d9-4536-bb79-d86195da4348&amp;projectCode=BACG2026000218&amp;bizCode=3881&amp;siteCode=440300&amp;publishDate=20261213162030&amp;source=%E6%B7%B1%E5%9C%B3%E4%BA%A4%E6%98%93%E9%9B%86%E5%9B%A2%E7%BB%9F%E4%B8%80%E8%BA%AB%E4%BB%BD%E8%AE%A4%E8%AF%81%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD&amp;classify=" target="_blank" rel="noopener noreferrer">深圳市宝安区人民医院整体改造工程(二期)配套医疗设备购置、信息化建设及首次开办配置项目信息化工程部分-智慧后勤项目合同公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">深圳市 · 政府采购</p>
+<p class="project-number">项目编号 BACG2026000218</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="深圳市" data-search="深圳市宝安区人民医院整体改造工程（二期）配套医疗设备购置、信息化建设及首次开办配置项目信息化工程部分-数字化手术室项目合同公示 bacg2026000225 广东省公共资源交易平台 深圳市 合同公告 深圳市宝安区人民医院 " data-index="17">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-13</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/D?noticeId=bccf4801-eb1e-415a-aa35-c55081051579&amp;projectCode=BACG2026000225&amp;bizCode=3881&amp;siteCode=440300&amp;publishDate=20261213161621&amp;source=%E6%B7%B1%E5%9C%B3%E4%BA%A4%E6%98%93%E9%9B%86%E5%9B%A2%E7%BB%9F%E4%B8%80%E8%BA%AB%E4%BB%BD%E8%AE%A4%E8%AF%81%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD&amp;classify=" target="_blank" rel="noopener noreferrer">深圳市宝安区人民医院整体改造工程（二期）配套医疗设备购置、信息化建设及首次开办配置项目信息化工程部分-数字化手术室项目合同公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">深圳市 · 政府采购</p>
+<p class="project-number">项目编号 BACG2026000225</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="results" data-region="深圳市" data-search="深圳市公安局宝安分局2026年机动应急装备及物资采购中标（成交）结果公告 bacg2026000410 广东省公共资源交易平台 深圳市 中标（成交）结果公告 深圳市公安局宝安分局 " data-index="18">
+<div class="notice-heading"><span class="badge results">中标 / 成交结果</span><time>2026-12-13</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/D?noticeId=b07b92f7-0810-4598-9155-c26307900e63&amp;projectCode=BACG2026000410&amp;bizCode=3871&amp;siteCode=440300&amp;publishDate=20261213130328&amp;source=%E6%B7%B1%E5%9C%B3%E4%BA%A4%E6%98%93%E9%9B%86%E5%9B%A2%E7%BB%9F%E4%B8%80%E8%BA%AB%E4%BB%BD%E8%AE%A4%E8%AF%81%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD&amp;classify=" target="_blank" rel="noopener noreferrer">深圳市公安局宝安分局2026年机动应急装备及物资采购中标（成交）结果公告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">深圳市 · 政府采购</p>
+<p class="project-number">项目编号 BACG2026000410</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="consultation" data-region="深圳市" data-search="深圳市龙岗区外国语学校（集团）致美学校物业管理费意向公开 37c94c01a335300d2015474bdf6b1491 广东省公共资源交易平台 深圳市 采购意向公开  " data-index="19">
+<div class="notice-heading"><span class="badge consultation">采购预告 / 意见征集</span><time>2026-12-13</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/D?noticeId=567222bc-8df0-4236-a2c1-8a9e69f5c2cf&amp;projectCode=37c94c01a335300d2015474bdf6b1491&amp;bizCode=3811&amp;siteCode=440300&amp;publishDate=20261213124411&amp;source=%E6%B7%B1%E5%9C%B3%E4%BA%A4%E6%98%93%E9%9B%86%E5%9B%A2%E7%BB%9F%E4%B8%80%E8%BA%AB%E4%BB%BD%E8%AE%A4%E8%AF%81%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD&amp;classify=" target="_blank" rel="noopener noreferrer">深圳市龙岗区外国语学校（集团）致美学校物业管理费意向公开</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">深圳市 · 政府采购</p>
+<p class="project-number">项目编号 37c94c01a335300d2015474bdf6b1491</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="" data-search="岭南师范学院湖光校区（电子院）电力电子创新技术设备与智能家电研发实训系统采购项目（综合自动化实验平台） gdjhcg2026028 广东省公共资源交易平台  采购项目  " data-index="20">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-13</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/D?noticeId=8a7e6ff1a239ec6101a26d4626b6495&amp;projectCode=GDJHCG2026028&amp;bizCode=3831&amp;siteCode=440000&amp;publishDate=20261213110833&amp;source=%E5%B9%BF%E4%B8%9C%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD%E6%99%BA%E6%85%A7%E4%BA%91%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD&amp;classify=" target="_blank" rel="noopener noreferrer">岭南师范学院湖光校区（电子院）电力电子创新技术设备与智能家电研发实训系统采购项目（综合自动化实验平台）</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">政府采购</p>
+<p class="project-number">项目编号 GDJHCG2026028</p>
+</article><article class="notice" data-source="上海市公共资源交易平台" data-category="purchase" data-region="上海市" data-search="2026年浦东新区航头镇森林植被恢复建设项目的竞争性磋商公告 310115137261112150297-15397341 上海市公共资源交易平台 上海市 采购公告  " data-index="21">
+<div class="notice-heading"><span class="badge purchase">采购公告</span><time>2026-12-13</time></div>
+<h2><a href="https://www.shggzy.com/jyxxzcgg/9217291?cExt=eyJhbGciOiJIUzI1NiJ9.eyJwYXRoIjoiL3NlYXJjaC9xdWVyeUNvbnRlbnRzLmpodG1sIiwicGFnZU5vIjoxLCJleHAiOjE3OTg5NTk2NTI3ODR9.n_8_vdho66eemiCQEpcaztv8ggEmLeiD9e63QbF2TPQ&amp;isIndex=" target="_blank" rel="noopener noreferrer">2026年浦东新区航头镇森林植被恢复建设项目的竞争性磋商公告</a></h2><p class="source">上海市公共资源交易平台</p>
+<p class="metadata">上海市 · 政府采购</p>
+<p class="project-number">项目编号 310115137261112150297-15397341</p>
+</article><article class="notice" data-source="上海市公共资源交易平台" data-category="results" data-region="上海市" data-search="上海戏剧学院网络和信息密码应用建设子系统建设项目的中标（成交）结果公告 310000000260616118511-00363285 上海市公共资源交易平台 上海市 中标结果公告  " data-index="22">
+<div class="notice-heading"><span class="badge results">中标 / 成交结果</span><time>2026-12-13</time></div>
+<h2><a href="https://www.shggzy.com/jyxxzcgs/9217289?cExt=eyJhbGciOiJIUzI1NiJ9.eyJwYXRoIjoiL3NlYXJjaC9xdWVyeUNvbnRlbnRzLmpodG1sIiwicGFnZU5vIjoxLCJleHAiOjE3OTg5NTk2NTI5MTV9.3RQYqdBP1ctn-klYzMfhVfwV7L4-ok_e1yL0BwHTdZ8&amp;isIndex=" target="_blank" rel="noopener noreferrer">上海戏剧学院网络和信息密码应用建设子系统建设项目的中标（成交）结果公告</a></h2><p class="source">上海市公共资源交易平台</p>
+<p class="metadata">上海市 · 政府采购</p>
+<p class="project-number">项目编号 310000000260616118511-00363285</p>
+</article><article class="notice" data-source="上海市公共资源交易平台" data-category="results" data-region="上海市" data-search="上海戏剧学院xc虚拟云子系统建设项目的中标（成交）结果公告 310000000260616118505-00363038 上海市公共资源交易平台 上海市 中标结果公告  " data-index="23">
+<div class="notice-heading"><span class="badge results">中标 / 成交结果</span><time>2026-12-13</time></div>
+<h2><a href="https://www.shggzy.com/jyxxzcgs/9217288?cExt=eyJhbGciOiJIUzI1NiJ9.eyJwYXRoIjoiL3NlYXJjaC9xdWVyeUNvbnRlbnRzLmpodG1sIiwicGFnZU5vIjoxLCJleHAiOjE3OTg5NTk2NTI5MTV9.3RQYqdBP1ctn-klYzMfhVfwV7L4-ok_e1yL0BwHTdZ8&amp;isIndex=" target="_blank" rel="noopener noreferrer">上海戏剧学院XC虚拟云子系统建设项目的中标（成交）结果公告</a></h2><p class="source">上海市公共资源交易平台</p>
+<p class="metadata">上海市 · 政府采购</p>
+<p class="project-number">项目编号 310000000260616118505-00363038</p>
+</article><article class="notice" data-source="上海市公共资源交易平台" data-category="updates" data-region="上海市" data-search="港沿镇公益林、生态廊道养护项目的更正公告 310151108261130156263-51403870 上海市公共资源交易平台 上海市 更正公告  " data-index="24">
+<div class="notice-heading"><span class="badge updates">变更 / 终止</span><time>2026-12-13</time></div>
+<h2><a href="https://www.shggzy.com/jyxxzcgz/9217278?cExt=eyJhbGciOiJIUzI1NiJ9.eyJwYXRoIjoiL3NlYXJjaC9xdWVyeUNvbnRlbnRzLmpodG1sIiwicGFnZU5vIjoxLCJleHAiOjE3OTg5NTk2NTMwNDd9.23UNma3W54AyjGh5kpaB4pxddFrHLeLVzUjVllRIA8o&amp;isIndex=" target="_blank" rel="noopener noreferrer">港沿镇公益林、生态廊道养护项目的更正公告</a></h2><p class="source">上海市公共资源交易平台</p>
+<p class="metadata">上海市 · 政府采购</p>
+<p class="project-number">项目编号 310151108261130156263-51403870</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="肇庆市" data-search="德庆县城区排水一体化更新改造项目-德庆县污水管网补短板（二期）项目（监理）评标报告 e4412010813001718001 广东省公共资源交易平台 肇庆市 评标报告 德庆县住房和城乡建设局 " data-index="25">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-13</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=66618cf4-0f8c-41f7-a838-febb24a6dcff-3C42&amp;projectCode=E4412010813001718001&amp;bizCode=3C42&amp;siteCode=441200&amp;publishDate=20261213193617&amp;source=%E8%82%87%E5%BA%86%E5%B8%82%E5%85%AC%E5%85%B1%E8%B5%84%E6%BA%90%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A02" target="_blank" rel="noopener noreferrer">德庆县城区排水一体化更新改造项目-德庆县污水管网补短板（二期）项目（监理）评标报告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">肇庆市 · 市政</p>
+<p class="project-number">项目编号 E4412010813001718001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="肇庆市" data-search="德庆县城区排水一体化更新改造项目-德庆县污水管网补短板（二期）项目（施工）评标报告 e4412010813001717001 广东省公共资源交易平台 肇庆市 评标报告 德庆县住房和城乡建设局 " data-index="26">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-13</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=6164242f-c3dd-4e4a-a03a-b1f859f6c561-3C42&amp;projectCode=E4412010813001717001&amp;bizCode=3C42&amp;siteCode=441200&amp;publishDate=20261213193401&amp;source=%E8%82%87%E5%BA%86%E5%B8%82%E5%85%AC%E5%85%B1%E8%B5%84%E6%BA%90%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A02" target="_blank" rel="noopener noreferrer">德庆县城区排水一体化更新改造项目-德庆县污水管网补短板（二期）项目（施工）评标报告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">肇庆市 · 市政</p>
+<p class="project-number">项目编号 E4412010813001717001</p>
+</article></section>
+<section id="empty" class="empty" hidden><h2>没有符合条件的公告</h2><p>换个关键词，或清空筛选再看看。</p></section>
+<nav class="pagination" aria-label="翻页"><button type="button" id="previous">上一页</button><span id="page-status"></span><button type="button" id="next">下一页</button></nav>
+</main><script>
+(() => {
+  'use strict';
+  const cards = [...document.querySelectorAll('.notice')];
+  const chips = [...document.querySelectorAll('.chip')];
+  const selected = { source: new Set(), category: new Set() };
+  const keyword = document.getElementById('keyword');
+  const region = document.getElementById('region');
+  const pageSize = document.getElementById('page-size');
+  const previous = document.getElementById('previous');
+  const next = document.getElementById('next');
+  let page = 1;
+  function matches(card, except) {
+    for (const group of ['source', 'category']) {
+      if (group !== except && selected[group].size && !selected[group].has(card.dataset[group])) return false;
+    }
+    if (region.value === '__unknown__') {
+      if (card.dataset.region) return false;
+    } else if (region.value && card.dataset.region !== region.value) {
+      return false;
+    }
+    return keyword.value.trim().toLowerCase().split(/\s+/).filter(Boolean).every(word => card.dataset.search.includes(word));
+  }
+  function render() {
+    const matching = cards.filter(card => matches(card));
+    const size = Number(pageSize.value);
+    const pages = Math.max(1, Math.ceil(matching.length / size));
+    page = Math.max(1, Math.min(page, pages));
+    const visible = new Set(matching.slice((page - 1) * size, page * size));
+    cards.forEach(card => { card.hidden = !visible.has(card); });
+    const active = selected.source.size || selected.category.size || region.value || keyword.value.trim();
+    const start = matching.length ? (page - 1) * size + 1 : 0;
+    const end = Math.min(page * size, matching.length);
+    document.getElementById('result-count').textContent = (active ? '筛选到 ' : '共 ') + matching.length + ' 条公告' + (matching.length ? ' · 显示 ' + start + '–' + end + ' 条' : '');
+    document.getElementById('page-status').textContent = page + ' / ' + pages;
+    document.getElementById('empty').hidden = matching.length !== 0;
+    document.querySelector('.pagination').hidden = matching.length <= size;
+    previous.disabled = page === 1;
+    next.disabled = page === pages;
+    for (const chip of chips) {
+      const { group, value } = chip.dataset;
+      chip.setAttribute('aria-pressed', String(value ? selected[group].has(value) : !selected[group].size));
+      chip.querySelector('.count').textContent = cards.filter(card => matches(card, group) && (!value || card.dataset[group] === value)).length;
+    }
+  }
+  for (const chip of chips) chip.addEventListener('click', () => {
+    const { group, value } = chip.dataset;
+    if (!value) selected[group].clear();
+    else if (selected[group].has(value)) selected[group].delete(value);
+    else selected[group].add(value);
+    page = 1; render();
+  });
+  keyword.addEventListener('input', () => { page = 1; render(); });
+  region.addEventListener('change', () => { page = 1; render(); });
+  pageSize.addEventListener('change', () => { page = 1; render(); });
+  document.getElementById('reset').addEventListener('click', () => {
+    selected.source.clear(); selected.category.clear(); keyword.value = ''; region.value = ''; page = 1; render();
+  });
+  previous.addEventListener('click', () => { page -= 1; render(); document.getElementById('result-count').scrollIntoView({block:'start'}); });
+  next.addEventListener('click', () => { page += 1; render(); document.getElementById('result-count').scrollIntoView({block:'start'}); });
+  render();
+})();
+</script></body></html>
