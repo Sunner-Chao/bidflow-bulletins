@@ -1,0 +1,953 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><title>2026-12-19 标讯筛选页</title><style>
+:root{color-scheme:light;--ink:#243343;--muted:#687889;--line:#e3e9ef;--blue:#225bc7;--pale:#edf3ff}
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:var(--ink);font:14px/1.6 "Microsoft YaHei","PingFang SC",Arial,sans-serif}main{max-width:1120px;margin:auto;padding:32px 28px 48px}button,input,select{font:inherit}button,a,input,select{-webkit-tap-highlight-color:transparent}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #80adff;outline-offset:3px}[hidden]{display:none!important}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700}.brand-mark{display:grid;place-items:center;background:var(--blue);color:white;border-radius:9px;width:32px;height:32px}.brand-en{font-size:11px;letter-spacing:2px;color:var(--muted);font-weight:500}.hero{display:flex;justify-content:space-between;align-items:center;gap:20px;margin:26px 0 24px}.eyebrow{margin:0 0 5px;color:var(--muted)}h1{font-size:28px;letter-spacing:.3px;margin:0;line-height:1.5}.total{display:flex;align-items:baseline;gap:8px;white-space:nowrap}.total strong{font-size:32px;font-weight:600}.total span{color:var(--muted)}
+.filters{padding:24px;background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 20px #26385305}fieldset{border:0;padding:0;margin:0 0 20px;min-width:0}legend{font-size:13px;font-weight:600;margin:0 0 10px;padding:0}.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1px solid var(--line);background:white;border-radius:8px;padding:7px 12px;color:#516172;max-width:100%;white-space:normal;text-align:left}.chip:hover{border-color:#a6bce3}.chip[aria-pressed="true"]{background:var(--pale);border-color:#a4bfee;color:var(--blue);font-weight:600}.chip .count{margin-left:6px;font-size:12px;opacity:.8}
+.search-row{display:flex;align-items:end;gap:14px;border-top:1px solid var(--line);padding-top:20px}.search-row label{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--muted);min-width:0}.search-label{flex:1}.search-row input,.search-row select{height:42px;border:1px solid #d4dee8;border-radius:8px;background:#fff;color:var(--ink);padding:8px 12px;min-width:0;width:100%}.search-row select{min-width:160px}.reset{height:42px;background:white;color:var(--blue);border:0;padding:8px 4px;white-space:nowrap}.results-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:24px 0 12px;color:var(--muted);font-size:13px}.results-bar p{margin:0}.results-bar label{display:flex;align-items:center;gap:8px;white-space:nowrap}.results-bar select{border:1px solid var(--line);background:white;border-radius:6px;padding:5px;color:var(--ink)}
+.notices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.notice{min-width:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px;overflow-wrap:anywhere}.notice-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.badge{padding:3px 8px;background:#f0f3f7;color:#516172;border-radius:5px;font-size:11px}.badge.tender,.badge.purchase{background:#edf3ff;color:#225bc7}.badge.results,.badge.candidates{background:#ebf6f0;color:#28704d}.badge.updates{background:#fff2e9;color:#9d5626}.notice time{font-size:12px;color:var(--muted);white-space:nowrap}.notice h2{font-size:16px;line-height:1.7;margin:0 0 9px;font-weight:600}.notice a{color:var(--ink);text-decoration:none}.notice a:hover{color:var(--blue);text-decoration:underline}.source,.metadata,.project-number{font-size:12px;color:var(--muted);margin:4px 0}.source{color:#48617b}.notice dl{border-top:1px solid #edf0f4;margin:16px 0 0;padding-top:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.notice dt{font-size:11px;color:var(--muted)}.notice dd{font-size:13px;margin:2px 0 0;color:var(--ink)}.pagination{display:flex;align-items:center;justify-content:center;gap:20px;margin:28px 0 0;font-size:13px}.pagination button{padding:8px 14px;border:1px solid #d4dee8;border-radius:7px;background:white;color:var(--ink)}.pagination button:disabled{opacity:.4;cursor:default}.empty{text-align:center;padding:60px 16px;background:white;border:1px solid var(--line);border-radius:12px}.empty h2{font-size:18px;margin:0 0 8px}.empty p{color:var(--muted);margin:0}.warning{background:#fff7e7;border-radius:8px;padding:12px 16px;margin-top:20px;color:#80511c;overflow-wrap:anywhere}
+@media(max-width:680px){main{padding:20px 16px 32px}.hero{gap:12px;margin:22px 0}h1{font-size:22px}.total strong{font-size:25px}.total{flex-direction:column;gap:0;align-items:center}.filters{padding:18px 14px}.chips{gap:7px}.chip{font-size:12px;padding:7px 9px}.search-row{flex-wrap:wrap;gap:12px}.search-label{flex-basis:100%}.search-row label:not(.search-label){flex:1}.search-row select{min-width:0}.search-row .reset{padding:8px 10px}.notices{grid-template-columns:minmax(0,1fr)}.notice{padding:18px}.notice h2{font-size:15px}.results-bar{font-size:12px;align-items:start}.results-bar label{gap:4px}.pagination{gap:14px}}
+@media print{body{background:white}main{padding:0;max-width:none}.filters,.pagination,.results-bar label{display:none}.notice{break-inside:avoid;box-shadow:none}.notices{display:block}.notice{margin-bottom:12px}}
+</style></head>
+<body><main><header><div class="brand"><span class="brand-mark">标</span>标讯邮差 <span class="brand-en">BIDFLOW</span></div>
+<div class="hero"><div><p class="eyebrow">2026-12-19</p><h1>找到您关心的标讯</h1></div><div class="total"><strong>173</strong><span>条公告</span></div></div></header>
+<section class="filters" aria-label="公告筛选">
+<fieldset><legend>平台来源</legend><div class="chips"><button type="button" class="chip" data-group="source" data-value="" aria-pressed="true">全部 <span class="count">173</span></button><button type="button" class="chip" data-group="source" data-value="浙江省地市平台" aria-pressed="false">浙江省地市平台 <span class="count">2</span></button><button type="button" class="chip" data-group="source" data-value="上海市公共资源交易平台" aria-pressed="false">上海市公共资源交易平台 <span class="count">10</span></button><button type="button" class="chip" data-group="source" data-value="广东省公共资源交易平台" aria-pressed="false">广东省公共资源交易平台 <span class="count">161</span></button></div></fieldset>
+<fieldset><legend>公告类型</legend><div class="chips"><button type="button" class="chip" data-group="category" data-value="" aria-pressed="true">全部 <span class="count">173</span></button><button type="button" class="chip" data-group="category" data-value="tender" aria-pressed="false">招标公告 <span class="count">33</span></button><button type="button" class="chip" data-group="category" data-value="purchase" aria-pressed="false">采购公告 <span class="count">8</span></button><button type="button" class="chip" data-group="category" data-value="candidates" aria-pressed="false">候选人公示 <span class="count">54</span></button><button type="button" class="chip" data-group="category" data-value="results" aria-pressed="false">中标 / 成交结果 <span class="count">4</span></button><button type="button" class="chip" data-group="category" data-value="updates" aria-pressed="false">变更 / 终止 <span class="count">3</span></button><button type="button" class="chip" data-group="category" data-value="consultation" aria-pressed="false">采购预告 / 意见征集 <span class="count">6</span></button><button type="button" class="chip" data-group="category" data-value="disclosure" aria-pressed="false">其他公示 <span class="count">65</span></button></div></fieldset>
+<div class="search-row"><label class="search-label" for="keyword">关键词<input type="search" id="keyword" placeholder="搜索标题、项目编号或单位" autocomplete="off"></label>
+<label for="region">地区<select id="region"><option value="">全部地区</option><option value="上海市">上海市</option><option value="东莞市">东莞市</option><option value="云浮市">云浮市</option><option value="佛山市">佛山市</option><option value="嘉兴市">嘉兴市</option><option value="广州市">广州市</option><option value="汕尾市">汕尾市</option><option value="海盐县">海盐县</option><option value="深圳市">深圳市</option><option value="清远市">清远市</option><option value="湛江市">湛江市</option><option value="潮州市">潮州市</option><option value="肇庆市">肇庆市</option><option value="韶关市">韶关市</option></select></label>
+<button type="button" id="reset" class="reset">清空筛选</button></div></section>
+<div class="results-bar"><p id="result-count" role="status" aria-live="polite">共 173 条公告</p><label for="page-size">每页<select id="page-size"><option value="20">20 条</option><option value="50">50 条</option><option value="100">100 条</option></select></label></div>
+<noscript><p class="warning">当前浏览器未启用 JavaScript，筛选暂不可用。</p></noscript>
+<section id="notices" class="notices" aria-label="公告列表"><article class="notice" data-source="浙江省地市平台" data-category="disclosure" data-region="海盐县" data-search="大气污染防治第三方服务项目合同  浙江省地市平台 海盐县 采购合同  " data-index="0">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ggzy.zj.gov.cn/jyxxgk/002002/002002004/20261219/58c4ad1a-3555-4f6c-b099-0b10ab39c5fb.html" target="_blank" rel="noopener noreferrer">大气污染防治第三方服务项目合同</a></h2><p class="source">浙江省地市平台</p>
+<p class="metadata">海盐县 · 服务类</p>
+
+</article><article class="notice" data-source="浙江省地市平台" data-category="disclosure" data-region="嘉兴市" data-search="嘉兴市第二医院数字化胃肠x射线机等设备采购项目合同  浙江省地市平台 嘉兴市 采购合同  " data-index="1">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ggzy.zj.gov.cn/jyxxgk/002002/002002004/20261219/606f713a-591b-46ae-9cc5-52bd009283fe.html" target="_blank" rel="noopener noreferrer">嘉兴市第二医院数字化胃肠X射线机等设备采购项目合同</a></h2><p class="source">浙江省地市平台</p>
+<p class="metadata">嘉兴市 · 货物类</p>
+
+</article><article class="notice" data-source="上海市公共资源交易平台" data-category="candidates" data-region="上海市" data-search="浦东新区周浦医院二期新建工程空调工程 e3100000151036746007 上海市公共资源交易平台 上海市 中标候选人公示  " data-index="2">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-12-19</time></div>
+<h2><a href="https://www.shggzy.com/jyxxgchx/9228472?cExt=eyJhbGciOiJIUzI1NiJ9.eyJwYXRoIjoiL3NlYXJjaC9xdWVyeUNvbnRlbnRzLmpodG1sIiwicGFnZU5vIjoxLCJleHAiOjE3OTk0NzM4ODU2NDl9.BpQFdE7mBtiXaI0t52611zMLPU_YKZW7x20RVC6vtPI&amp;isIndex=" target="_blank" rel="noopener noreferrer">浦东新区周浦医院二期新建工程空调工程</a></h2><p class="source">上海市公共资源交易平台</p>
+<p class="metadata">上海市 · 工程建设</p>
+<p class="project-number">项目编号 e3100000151036746007</p>
+</article><article class="notice" data-source="上海市公共资源交易平台" data-category="purchase" data-region="上海市" data-search="2027年开填河（城市建设填堵水域）现场基础数据测量及跟踪评估的公开招标公告 310000000261020142629-00407664 上海市公共资源交易平台 上海市 采购公告 上海市水务局行政服务中心（上海市海洋局行政服务中心） 地 址：江苏路389号水务大厦7楼 联系方式：021-32066687 2.采购代理机构信息 名称：上海仁泓工程咨询有限公司 地 址：上海市徐汇区龙华西路三十一弄58号2楼 联系方式：18921960986 3.项目联系方式 项目联系人：张月月 电 话：18921960986 潜在供应商 " data-index="3">
+<div class="notice-heading"><span class="badge purchase">采购公告</span><time>2026-12-19</time></div>
+<h2><a href="https://www.shggzy.com/jyxxzcgg/9228502?cExt=eyJhbGciOiJIUzI1NiJ9.eyJwYXRoIjoiL3NlYXJjaC9xdWVyeUNvbnRlbnRzLmpodG1sIiwicGFnZU5vIjoxLCJleHAiOjE3OTk0NzM4ODU4NzV9.-60RcU9FYh1RzZQ35Mil8Hv9QCZn8YYQF1gIkJT-Xzk&amp;isIndex=" target="_blank" rel="noopener noreferrer">2027年开填河（城市建设填堵水域）现场基础数据测量及跟踪评估的公开招标公告</a></h2><p class="source">上海市公共资源交易平台</p>
+<p class="metadata">上海市 · 政府采购</p>
+<p class="project-number">项目编号 310000000261020142629-00407664</p>
+<dl><div><dt>投标截止</dt><dd>2027-01-11 11:00</dd></div><div><dt>预算金额</dt><dd>2435773.50元；897191.20元；826617.60元；711964.70元</dd></div></dl></article><article class="notice" data-source="上海市公共资源交易平台" data-category="purchase" data-region="上海市" data-search="2027年热线工单回访测评和数据挖掘 的公开招标公告 310000000261020142632-00407649 上海市公共资源交易平台 上海市 采购公告 上海市水务局行政服务中心（上海市海洋局行政服务中心） 地 址：江苏路389号水务大厦7楼 联系方式：021-62407425 2.采购代理机构信息 名称：上海仁泓工程咨询有限公司 地 址：上海市徐汇区龙华西路三十一弄58号 联系方式：18921960986 3.项目联系方式 项目联系人：张月月 电 话：18921960986 潜在供应商 " data-index="4">
+<div class="notice-heading"><span class="badge purchase">采购公告</span><time>2026-12-19</time></div>
+<h2><a href="https://www.shggzy.com/jyxxzcgg/9228500?cExt=eyJhbGciOiJIUzI1NiJ9.eyJwYXRoIjoiL3NlYXJjaC9xdWVyeUNvbnRlbnRzLmpodG1sIiwicGFnZU5vIjoxLCJleHAiOjE3OTk0NzM4ODU4NzV9.-60RcU9FYh1RzZQ35Mil8Hv9QCZn8YYQF1gIkJT-Xzk&amp;isIndex=" target="_blank" rel="noopener noreferrer">2027年热线工单回访测评和数据挖掘 的公开招标公告</a></h2><p class="source">上海市公共资源交易平台</p>
+<p class="metadata">上海市 · 政府采购</p>
+<p class="project-number">项目编号 310000000261020142632-00407649</p>
+<dl><div><dt>投标截止</dt><dd>2027-01-11 10:30</dd></div><div><dt>预算金额</dt><dd>1044000元；1044000.00元</dd></div></dl></article><article class="notice" data-source="上海市公共资源交易平台" data-category="purchase" data-region="上海市" data-search="居家养老服务补贴的竞争性磋商公告 310115000261215159567-15408010 上海市公共资源交易平台 上海市 采购公告  " data-index="5">
+<div class="notice-heading"><span class="badge purchase">采购公告</span><time>2026-12-19</time></div>
+<h2><a href="https://www.shggzy.com/jyxxzcgg/9228483?cExt=eyJhbGciOiJIUzI1NiJ9.eyJwYXRoIjoiL3NlYXJjaC9xdWVyeUNvbnRlbnRzLmpodG1sIiwicGFnZU5vIjoxLCJleHAiOjE3OTk0NzM4ODU4NzV9.-60RcU9FYh1RzZQ35Mil8Hv9QCZn8YYQF1gIkJT-Xzk&amp;isIndex=" target="_blank" rel="noopener noreferrer">居家养老服务补贴的竞争性磋商公告</a></h2><p class="source">上海市公共资源交易平台</p>
+<p class="metadata">上海市 · 政府采购</p>
+<p class="project-number">项目编号 310115000261215159567-15408010</p>
+<dl><div><dt>预算金额</dt><dd>2500000元；370000.00元；880000.00元</dd></div></dl></article><article class="notice" data-source="上海市公共资源交易平台" data-category="purchase" data-region="上海市" data-search="大港集镇一体化综合管理项目的竞争性磋商公告 310117121261217160032-17408330 上海市公共资源交易平台 上海市 采购公告 上海市松江区小昆山镇人民政府 地 址：上海市松江区文翔路6000号 联系方式：021-57767158 2.采购代理机构信息 名称：上海昕广管理咨询有限公司 地 址：上海市松江区东宝路19号1106室 联系方式：021-37629265（8005） 3.项目联系方式 项目联系人：杨荣锟 电 话：021-37629265（8005） 潜在供应商 " data-index="6">
+<div class="notice-heading"><span class="badge purchase">采购公告</span><time>2026-12-19</time></div>
+<h2><a href="https://www.shggzy.com/jyxxzcgg/9228168?cExt=eyJhbGciOiJIUzI1NiJ9.eyJwYXRoIjoiL3NlYXJjaC9xdWVyeUNvbnRlbnRzLmpodG1sIiwicGFnZU5vIjoxLCJleHAiOjE3OTk0NzM4ODU4NzV9.-60RcU9FYh1RzZQ35Mil8Hv9QCZn8YYQF1gIkJT-Xzk&amp;isIndex=" target="_blank" rel="noopener noreferrer">大港集镇一体化综合管理项目的竞争性磋商公告</a></h2><p class="source">上海市公共资源交易平台</p>
+<p class="metadata">上海市 · 政府采购</p>
+<p class="project-number">项目编号 310117121261217160032-17408330</p>
+<dl><div><dt>响应截止</dt><dd>2026-12-30 09:30</dd></div><div><dt>预算金额</dt><dd>3242030元；3242030.00元</dd></div></dl></article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="湛江市" data-search="遂溪县省级沿海渔港经济区草潭渔港建设项目（微利）施工评标报告 e4408005351099690381 广东省公共资源交易平台 湛江市 评标报告 遂溪县渔港工程管理中心 " data-index="7">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=2c95348ba2079cfb01a23a43792e07a4&amp;projectCode=E4408005351099690381&amp;bizCode=3C42&amp;siteCode=440800&amp;publishDate=20261219164122&amp;source=%E6%B9%9B%E6%B1%9F%E5%B8%82%E5%85%AC%E5%85%B1%E8%B5%84%E6%BA%90%E4%BA%A4%E6%98%93%E7%B3%BB%E7%BB%9F&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A06" target="_blank" rel="noopener noreferrer">遂溪县省级沿海渔港经济区草潭渔港建设项目（微利）施工评标报告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">湛江市 · 水运</p>
+<p class="project-number">项目编号 E4408005351099690381</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="candidates" data-region="湛江市" data-search="遂溪县省级沿海渔港经济区草潭渔港建设项目（微利）施工中标候选人公示 e4408005351099690381 广东省公共资源交易平台 湛江市 中标候选人公示 遂溪县渔港工程管理中心 " data-index="8">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=2c95348ba28cf7f201a28d26f9130059g541&amp;projectCode=E4408005351099690381&amp;bizCode=3C51&amp;siteCode=440800&amp;publishDate=20261219155335&amp;source=%E6%B9%9B%E6%B1%9F%E5%B8%82%E5%85%AC%E5%85%B1%E8%B5%84%E6%BA%90%E4%BA%A4%E6%98%93%E7%B3%BB%E7%BB%9F&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A06" target="_blank" rel="noopener noreferrer">遂溪县省级沿海渔港经济区草潭渔港建设项目（微利）施工中标候选人公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">湛江市 · 水运</p>
+<p class="project-number">项目编号 E4408005351099690381</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="湛江市" data-search="遂溪县省级沿海渔港经济区草潭渔港建设项目施工监理评标报告 e4408005351099689380 广东省公共资源交易平台 湛江市 评标报告 遂溪县渔港工程管理中心 " data-index="9">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=2c95348ba255143c01a27e17ef744272&amp;projectCode=E4408005351099689380&amp;bizCode=3C42&amp;siteCode=440800&amp;publishDate=20261219124058&amp;source=%E6%B9%9B%E6%B1%9F%E5%B8%82%E5%85%AC%E5%85%B1%E8%B5%84%E6%BA%90%E4%BA%A4%E6%98%93%E7%B3%BB%E7%BB%9F&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A06" target="_blank" rel="noopener noreferrer">遂溪县省级沿海渔港经济区草潭渔港建设项目施工监理评标报告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">湛江市 · 水运</p>
+<p class="project-number">项目编号 E4408005351099689380</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="candidates" data-region="湛江市" data-search="遂溪县省级沿海渔港经济区草潭渔港建设项目施工监理中标候选人公示 e4408005351099689380 广东省公共资源交易平台 湛江市 中标候选人公示 遂溪县渔港工程管理中心 " data-index="10">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=2c95348ba255143c01a28951a3a42771g541&amp;projectCode=E4408005351099689380&amp;bizCode=3C51&amp;siteCode=440800&amp;publishDate=20261219123903&amp;source=%E6%B9%9B%E6%B1%9F%E5%B8%82%E5%85%AC%E5%85%B1%E8%B5%84%E6%BA%90%E4%BA%A4%E6%98%93%E7%B3%BB%E7%BB%9F&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A06" target="_blank" rel="noopener noreferrer">遂溪县省级沿海渔港经济区草潭渔港建设项目施工监理中标候选人公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">湛江市 · 水运</p>
+<p class="project-number">项目编号 E4408005351099689380</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="湛江市" data-search="广东医科大学附属第二医院应急医院病房改造提升工程设计服务项目-广东医科大学附属第二医院应急医院病房改造提升工程设计服务项目-合同 e4408005351098631325 广东省公共资源交易平台 湛江市 项目合同 广东医科大学附属第二医院 " data-index="11">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=2c95348ba255143c01a28c16a2e0291c&amp;projectCode=E4408005351098631325&amp;bizCode=3C61&amp;siteCode=440800&amp;publishDate=20261219101703&amp;source=%E6%B9%9B%E6%B1%9F%E5%B8%82%E5%85%AC%E5%85%B1%E8%B5%84%E6%BA%90%E4%BA%A4%E6%98%93%E7%B3%BB%E7%BB%9F&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A01" target="_blank" rel="noopener noreferrer">广东医科大学附属第二医院应急医院病房改造提升工程设计服务项目-广东医科大学附属第二医院应急医院病房改造提升工程设计服务项目-合同</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">湛江市 · 房屋建筑</p>
+<p class="project-number">项目编号 E4408005351098631325</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="汕尾市" data-search="陆河县2026年公路灾后应急恢复建设项目开标记录 x44150001420000xy0xy 广东省公共资源交易平台 汕尾市 开标记录 陆河县公路事务中心（陆河县道路事务中心） " data-index="12">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=bad03bede5a24276a466b018730838a5&amp;projectCode=X44150001420000xy0xy&amp;bizCode=3C31&amp;siteCode=441500&amp;publishDate=20261219100000&amp;source=%E6%B1%95%E5%B0%BE%E5%B8%82%E5%85%AC%E5%85%B1%E8%B5%84%E6%BA%90%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A03" target="_blank" rel="noopener noreferrer">陆河县2026年公路灾后应急恢复建设项目开标记录</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">汕尾市 · 公路</p>
+<p class="project-number">项目编号 X44150001420000xy0xy</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="tender" data-region="深圳市" data-search="云耀天城芯境花园园林景观工程 e4403000004a02881101 广东省公共资源交易平台 深圳市 招标公告与资格预审公告 龙深国际置业（深圳）有限公司 " data-index="13">
+<div class="notice-heading"><span class="badge tender">招标公告</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=4403093C143a07f94808994cfa9419a8aa2e878115&amp;projectCode=E4403000004a02881101&amp;bizCode=3C14&amp;siteCode=440300&amp;publishDate=20261219093632&amp;source=%E6%B7%B1%E5%9C%B3%E4%BA%A4%E6%98%93%E9%9B%86%E5%9B%A2%E7%BB%9F%E4%B8%80%E8%BA%AB%E4%BB%BD%E8%AE%A4%E8%AF%81%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A01" target="_blank" rel="noopener noreferrer">云耀天城芯境花园园林景观工程</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">深圳市 · 房屋建筑</p>
+<p class="project-number">项目编号 E4403000004a02881101</p>
+<dl><div><dt>申请截止</dt><dd>2027-01-08 18:00</dd></div></dl></article><article class="notice" data-source="广东省公共资源交易平台" data-category="tender" data-region="深圳市" data-search="云耀天城芯境花园装修工程i标 e4403000004a02881111 广东省公共资源交易平台 深圳市 招标公告与资格预审公告 龙深国际置业（深圳）有限公司 " data-index="14">
+<div class="notice-heading"><span class="badge tender">招标公告</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=4403093C14d8b61fbe52044f0d816347df2447c069&amp;projectCode=E4403000004a02881111&amp;bizCode=3C14&amp;siteCode=440300&amp;publishDate=20261219093629&amp;source=%E6%B7%B1%E5%9C%B3%E4%BA%A4%E6%98%93%E9%9B%86%E5%9B%A2%E7%BB%9F%E4%B8%80%E8%BA%AB%E4%BB%BD%E8%AE%A4%E8%AF%81%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A01" target="_blank" rel="noopener noreferrer">云耀天城芯境花园装修工程I标</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">深圳市 · 房屋建筑</p>
+<p class="project-number">项目编号 E4403000004a02881111</p>
+<dl><div><dt>申请截止</dt><dd>2027-01-08 18:00</dd></div></dl></article><article class="notice" data-source="广东省公共资源交易平台" data-category="tender" data-region="深圳市" data-search="云耀天城芯境花园营销中心装修工程 e4403000004a06007011 广东省公共资源交易平台 深圳市 招标公告与资格预审公告 龙深国际置业（深圳）有限公司 " data-index="15">
+<div class="notice-heading"><span class="badge tender">招标公告</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=4403003C14bb003e3cd8ca4469ab1249201d2f3541&amp;projectCode=E4403000004a06007011&amp;bizCode=3C14&amp;siteCode=440300&amp;publishDate=20261219093626&amp;source=%E6%B7%B1%E5%9C%B3%E4%BA%A4%E6%98%93%E9%9B%86%E5%9B%A2%E7%BB%9F%E4%B8%80%E8%BA%AB%E4%BB%BD%E8%AE%A4%E8%AF%81%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A01" target="_blank" rel="noopener noreferrer">云耀天城芯境花园营销中心装修工程</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">深圳市 · 房屋建筑</p>
+<p class="project-number">项目编号 E4403000004a06007011</p>
+<dl><div><dt>申请截止</dt><dd>2027-01-08 18:00</dd></div></dl></article><article class="notice" data-source="广东省公共资源交易平台" data-category="tender" data-region="深圳市" data-search="爱华小学建设工程全过程工程咨询 e4403000004a08121011 广东省公共资源交易平台 深圳市 招标公告与资格预审公告 深圳市福田区建筑工务署 " data-index="16">
+<div class="notice-heading"><span class="badge tender">招标公告</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=4403003C149c475a56509a4248a65345f78585eb77&amp;projectCode=E4403000004a08121011&amp;bizCode=3C14&amp;siteCode=440300&amp;publishDate=20261219093624&amp;source=%E6%B7%B1%E5%9C%B3%E4%BA%A4%E6%98%93%E9%9B%86%E5%9B%A2%E7%BB%9F%E4%B8%80%E8%BA%AB%E4%BB%BD%E8%AE%A4%E8%AF%81%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A01" target="_blank" rel="noopener noreferrer">爱华小学建设工程全过程工程咨询</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">深圳市 · 房屋建筑</p>
+<p class="project-number">项目编号 E4403000004a08121011</p>
+<dl><div><dt>申请截止</dt><dd>2027-01-08 18:00</dd></div></dl></article><article class="notice" data-source="广东省公共资源交易平台" data-category="tender" data-region="深圳市" data-search="光明科陆智慧能源产业园2号楼装修项目施工总承包工程 e4403000004a07808021 广东省公共资源交易平台 深圳市 招标公告与资格预审公告 深圳市建筑科学研究院股份有限公司 " data-index="17">
+<div class="notice-heading"><span class="badge tender">招标公告</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=4403113C14bc5803bdba894c02adfb8b9000a578b6&amp;projectCode=E4403000004a07808021&amp;bizCode=3C14&amp;siteCode=440300&amp;publishDate=20261219093622&amp;source=%E6%B7%B1%E5%9C%B3%E4%BA%A4%E6%98%93%E9%9B%86%E5%9B%A2%E7%BB%9F%E4%B8%80%E8%BA%AB%E4%BB%BD%E8%AE%A4%E8%AF%81%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A01" target="_blank" rel="noopener noreferrer">光明科陆智慧能源产业园2号楼装修项目施工总承包工程</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">深圳市 · 房屋建筑</p>
+<p class="project-number">项目编号 E4403000004a07808021</p>
+<dl><div><dt>申请截止</dt><dd>2027-01-11 18:00</dd></div></dl></article><article class="notice" data-source="广东省公共资源交易平台" data-category="tender" data-region="深圳市" data-search="光明科陆智慧能源产业园2号楼装修项目施工总承包工程 e4403000004a07808021 广东省公共资源交易平台 深圳市 招标公告与资格预审公告 深圳市建筑科学研究院股份有限公司 " data-index="18">
+<div class="notice-heading"><span class="badge tender">招标公告</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=4403113C1447fef4ccc7314d4cafcd560833ee269e&amp;projectCode=E4403000004a07808021&amp;bizCode=3C14&amp;siteCode=440300&amp;publishDate=20261219093621&amp;source=%E6%B7%B1%E5%9C%B3%E4%BA%A4%E6%98%93%E9%9B%86%E5%9B%A2%E7%BB%9F%E4%B8%80%E8%BA%AB%E4%BB%BD%E8%AE%A4%E8%AF%81%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A01" target="_blank" rel="noopener noreferrer">光明科陆智慧能源产业园2号楼装修项目施工总承包工程</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">深圳市 · 房屋建筑</p>
+<p class="project-number">项目编号 E4403000004a07808021</p>
+<dl><div><dt>申请截止</dt><dd>2027-01-11 18:00</dd></div></dl></article><article class="notice" data-source="广东省公共资源交易平台" data-category="tender" data-region="深圳市" data-search="园岭街道园东片区老旧小区改造工程 e4403000004a08116011 广东省公共资源交易平台 深圳市 招标公告与资格预审公告 深圳市合创建设工程顾问有限公司 " data-index="19">
+<div class="notice-heading"><span class="badge tender">招标公告</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=4403003C14b42b6975e8014173a289f025696eaffa&amp;projectCode=E4403000004a08116011&amp;bizCode=3C14&amp;siteCode=440300&amp;publishDate=20261219093619&amp;source=%E6%B7%B1%E5%9C%B3%E4%BA%A4%E6%98%93%E9%9B%86%E5%9B%A2%E7%BB%9F%E4%B8%80%E8%BA%AB%E4%BB%BD%E8%AE%A4%E8%AF%81%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A01" target="_blank" rel="noopener noreferrer">园岭街道园东片区老旧小区改造工程</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">深圳市 · 房屋建筑</p>
+<p class="project-number">项目编号 E4403000004a08116011</p>
+<dl><div><dt>申请截止</dt><dd>2027-01-08 18:00</dd></div></dl></article><article class="notice" data-source="广东省公共资源交易平台" data-category="tender" data-region="深圳市" data-search="南科大附属光明凤凰学校扩建工程项目设计采购施工总承包（epc） e4403000004a08105011 广东省公共资源交易平台 深圳市 招标公告与资格预审公告 深圳市光明区建筑工务署（深圳市光明区政府投资工程项目前期工作中心） " data-index="20">
+<div class="notice-heading"><span class="badge tender">招标公告</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=4403113C141f7c1f75d4564cddb0932cb223da296f&amp;projectCode=E4403000004a08105011&amp;bizCode=3C14&amp;siteCode=440300&amp;publishDate=20261219093617&amp;source=%E6%B7%B1%E5%9C%B3%E4%BA%A4%E6%98%93%E9%9B%86%E5%9B%A2%E7%BB%9F%E4%B8%80%E8%BA%AB%E4%BB%BD%E8%AE%A4%E8%AF%81%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A01" target="_blank" rel="noopener noreferrer">南科大附属光明凤凰学校扩建工程项目设计采购施工总承包（EPC）</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">深圳市 · 房屋建筑</p>
+<p class="project-number">项目编号 E4403000004a08105011</p>
+<dl><div><dt>申请截止</dt><dd>2027-01-08 09:00</dd></div></dl></article><article class="notice" data-source="广东省公共资源交易平台" data-category="tender" data-region="深圳市" data-search="会展中心派出所临时业务用房综合改造及设备配置工程施工 e4403000004a08113011 广东省公共资源交易平台 深圳市 招标公告与资格预审公告 深圳市公安局宝安分局 " data-index="21">
+<div class="notice-heading"><span class="badge tender">招标公告</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=4403063C149fa207a29c0e4b1f8159315fb6f4ed29&amp;projectCode=E4403000004a08113011&amp;bizCode=3C14&amp;siteCode=440300&amp;publishDate=20261219093615&amp;source=%E6%B7%B1%E5%9C%B3%E4%BA%A4%E6%98%93%E9%9B%86%E5%9B%A2%E7%BB%9F%E4%B8%80%E8%BA%AB%E4%BB%BD%E8%AE%A4%E8%AF%81%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A01" target="_blank" rel="noopener noreferrer">会展中心派出所临时业务用房综合改造及设备配置工程施工</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">深圳市 · 房屋建筑</p>
+<p class="project-number">项目编号 E4403000004a08113011</p>
+<dl><div><dt>申请截止</dt><dd>2027-01-08 18:00</dd></div></dl></article><article class="notice" data-source="广东省公共资源交易平台" data-category="tender" data-region="深圳市" data-search="龙岗区深圳河流域排水管网系统完善工程第三方监测 e4403000004a02835061 广东省公共资源交易平台 深圳市 招标公告与资格预审公告 深圳市龙岗区建筑工务署 " data-index="22">
+<div class="notice-heading"><span class="badge tender">招标公告</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=4403073C14050e56e8203a43268abefa17fe4112bd&amp;projectCode=E4403000004a02835061&amp;bizCode=3C14&amp;siteCode=440300&amp;publishDate=20261219093613&amp;source=%E6%B7%B1%E5%9C%B3%E4%BA%A4%E6%98%93%E9%9B%86%E5%9B%A2%E7%BB%9F%E4%B8%80%E8%BA%AB%E4%BB%BD%E8%AE%A4%E8%AF%81%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A02" target="_blank" rel="noopener noreferrer">龙岗区深圳河流域排水管网系统完善工程第三方监测</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">深圳市 · 市政</p>
+<p class="project-number">项目编号 E4403000004a02835061</p>
+<dl><div><dt>申请截止</dt><dd>2027-01-08 18:00</dd></div></dl></article><article class="notice" data-source="广东省公共资源交易平台" data-category="tender" data-region="深圳市" data-search="龙岗区龙岗河流域排水管网系统完善工程cctv检测 e4403000004a02831101 广东省公共资源交易平台 深圳市 招标公告与资格预审公告 深圳市龙岗区建筑工务署 " data-index="23">
+<div class="notice-heading"><span class="badge tender">招标公告</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=4403073C14927986ddc3794f50ac6a83b52a948ad4&amp;projectCode=E4403000004a02831101&amp;bizCode=3C14&amp;siteCode=440300&amp;publishDate=20261219093611&amp;source=%E6%B7%B1%E5%9C%B3%E4%BA%A4%E6%98%93%E9%9B%86%E5%9B%A2%E7%BB%9F%E4%B8%80%E8%BA%AB%E4%BB%BD%E8%AE%A4%E8%AF%81%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A02" target="_blank" rel="noopener noreferrer">龙岗区龙岗河流域排水管网系统完善工程CCTV检测</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">深圳市 · 市政</p>
+<p class="project-number">项目编号 E4403000004a02831101</p>
+<dl><div><dt>申请截止</dt><dd>2027-01-08 18:00</dd></div></dl></article><article class="notice" data-source="广东省公共资源交易平台" data-category="tender" data-region="深圳市" data-search="新桥街道新欣路（新桥河-新玉路）新建工程（设计、bim服务）（重新招标） e4403000004a07918012 广东省公共资源交易平台 深圳市 招标公告与资格预审公告 深圳市宝安区新桥街道办事处 " data-index="24">
+<div class="notice-heading"><span class="badge tender">招标公告</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=4403063C146cdc4dc5d2244c2bab8210742c9ae22e&amp;projectCode=E4403000004a07918012&amp;bizCode=3C14&amp;siteCode=440300&amp;publishDate=20261219093609&amp;source=%E6%B7%B1%E5%9C%B3%E4%BA%A4%E6%98%93%E9%9B%86%E5%9B%A2%E7%BB%9F%E4%B8%80%E8%BA%AB%E4%BB%BD%E8%AE%A4%E8%AF%81%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A02" target="_blank" rel="noopener noreferrer">新桥街道新欣路（新桥河-新玉路）新建工程（设计、BIM服务）（重新招标）</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">深圳市 · 市政</p>
+<p class="project-number">项目编号 E4403000004a07918012</p>
+<dl><div><dt>申请截止</dt><dd>2027-01-08 18:00</dd></div></dl></article><article class="notice" data-source="广东省公共资源交易平台" data-category="tender" data-region="深圳市" data-search="龙川县公安局基础配套设施提升工程项目施工 e4403000004a08025011 广东省公共资源交易平台 深圳市 招标公告与资格预审公告 深圳市龙新开发建设有限公司 " data-index="25">
+<div class="notice-heading"><span class="badge tender">招标公告</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=4403003C14d0598905e3ee4d5cb10a642e55d55a8f&amp;projectCode=E4403000004a08025011&amp;bizCode=3C14&amp;siteCode=440300&amp;publishDate=20261219093607&amp;source=%E6%B7%B1%E5%9C%B3%E4%BA%A4%E6%98%93%E9%9B%86%E5%9B%A2%E7%BB%9F%E4%B8%80%E8%BA%AB%E4%BB%BD%E8%AE%A4%E8%AF%81%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A02" target="_blank" rel="noopener noreferrer">龙川县公安局基础配套设施提升工程项目施工</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">深圳市 · 市政</p>
+<p class="project-number">项目编号 E4403000004a08025011</p>
+<dl><div><dt>申请截止</dt><dd>2027-01-11 18:00</dd></div></dl></article><article class="notice" data-source="广东省公共资源交易平台" data-category="candidates" data-region="东莞市" data-search="长安镇厦岗社区规划六路道路工程中标候选人公示 e4419000748012431001 广东省公共资源交易平台 东莞市 中标候选人公示 东莞市长安镇工程建设中心 " data-index="26">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=2509884d-2816-4122-ae76-e2dd74751727&amp;projectCode=E4419000748012431001&amp;bizCode=3C51&amp;siteCode=441900&amp;publishDate=20261219024441&amp;source=%E4%B8%9C%E8%8E%9E%E5%B8%82%E5%85%AC%E5%85%B1%E8%B5%84%E6%BA%90%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A02" target="_blank" rel="noopener noreferrer">长安镇厦岗社区规划六路道路工程中标候选人公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">东莞市 · 市政</p>
+<p class="project-number">项目编号 E4419000748012431001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="东莞市" data-search="长安镇厦岗社区规划六路道路工程评标报告 e4419000748012431001 广东省公共资源交易平台 东莞市 评标报告 东莞市长安镇工程建设中心 " data-index="27">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=788c5643-8a1f-4fb3-abda-72d9e68c633c&amp;projectCode=E4419000748012431001&amp;bizCode=3C42&amp;siteCode=441900&amp;publishDate=20261219024441&amp;source=%E4%B8%9C%E8%8E%9E%E5%B8%82%E5%85%AC%E5%85%B1%E8%B5%84%E6%BA%90%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A02" target="_blank" rel="noopener noreferrer">长安镇厦岗社区规划六路道路工程评标报告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">东莞市 · 市政</p>
+<p class="project-number">项目编号 E4419000748012431001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="tender" data-region="潮州市" data-search="饶平县镇级污水处理设施支配管建设项目（四期）监理服务招标公告 e4451002744a12880001 广东省公共资源交易平台 潮州市 招标公告与资格预审公告 饶平县政府项目建设中心 " data-index="28">
+<div class="notice-heading"><span class="badge tender">招标公告</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=3C141d8cb2ce9cd4436cb63829d816804a5b&amp;projectCode=E4451002744a12880001&amp;bizCode=3C14&amp;siteCode=445100&amp;publishDate=20261219001925&amp;source=%E6%BD%AE%E5%B7%9E%E5%B8%82%E5%85%AC%E5%85%B1%E8%B5%84%E6%BA%90%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A01" target="_blank" rel="noopener noreferrer">饶平县镇级污水处理设施支配管建设项目（四期）监理服务招标公告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">潮州市 · 房屋建筑</p>
+<p class="project-number">项目编号 E4451002744a12880001</p>
+<dl><div><dt>最高限价</dt><dd>1413015.74元</dd></div></dl></article><article class="notice" data-source="广东省公共资源交易平台" data-category="tender" data-region="潮州市" data-search="饶平县镇级污水处理设施支配管建设项目（四期）施工招标公告 e4451002744a12879001 广东省公共资源交易平台 潮州市 招标公告与资格预审公告 饶平县政府项目建设中心 " data-index="29">
+<div class="notice-heading"><span class="badge tender">招标公告</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=3C144bf8f490b91a4baaac36f7070732b248&amp;projectCode=E4451002744a12879001&amp;bizCode=3C14&amp;siteCode=445100&amp;publishDate=20261219001924&amp;source=%E6%BD%AE%E5%B7%9E%E5%B8%82%E5%85%AC%E5%85%B1%E8%B5%84%E6%BA%90%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A01" target="_blank" rel="noopener noreferrer">饶平县镇级污水处理设施支配管建设项目（四期）施工招标公告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">潮州市 · 房屋建筑</p>
+<p class="project-number">项目编号 E4451002744a12879001</p>
+<dl><div><dt>最高限价</dt><dd>77820748.32元</dd></div></dl></article><article class="notice" data-source="广东省公共资源交易平台" data-category="tender" data-region="潮州市" data-search="饶平县丁未路老旧街区改造提升建设项目（一期）勘察设计招标公告 e4451002744a12834001 广东省公共资源交易平台 潮州市 招标公告与资格预审公告 饶平县丁未文旅发展有限公司 " data-index="30">
+<div class="notice-heading"><span class="badge tender">招标公告</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=3C14a7f6a1a09477405788779901468c96f7&amp;projectCode=E4451002744a12834001&amp;bizCode=3C14&amp;siteCode=445100&amp;publishDate=20261219001923&amp;source=%E6%BD%AE%E5%B7%9E%E5%B8%82%E5%85%AC%E5%85%B1%E8%B5%84%E6%BA%90%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A01" target="_blank" rel="noopener noreferrer">饶平县丁未路老旧街区改造提升建设项目（一期）勘察设计招标公告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">潮州市 · 房屋建筑</p>
+<p class="project-number">项目编号 E4451002744a12834001</p>
+<dl><div><dt>最高限价</dt><dd>2902461.84元</dd></div></dl></article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="广州市" data-search="永安路（上溶街-芙蓉大道）工程、规划纵二路（永安路-东边村西成社）工程建设项目工程监理评标报告 e4401002701507064001 广东省公共资源交易平台 广州市 评标报告 广州市花都区道路交通基础设施建设管理中心 " data-index="31">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=4b482f8d-4deb-4638-806a-9182b54688ea-3C42&amp;projectCode=E4401002701507064001&amp;bizCode=3C42&amp;siteCode=440100&amp;publishDate=20261219000438&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A02" target="_blank" rel="noopener noreferrer">永安路（上溶街-芙蓉大道）工程、规划纵二路（永安路-东边村西成社）工程建设项目工程监理评标报告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 市政</p>
+<p class="project-number">项目编号 E4401002701507064001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="广州市" data-search="广州从化区禾仓村城中村改造项目姓龙围复建安置房及周边相邻地块土壤污染状况调查服务评标报告 e4401002701507143001 广东省公共资源交易平台 广州市 评标报告 广州从投城市更新有限公司 " data-index="32">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=8b64a597-319e-4f3d-87fe-4ae1dda0451b-3C42&amp;projectCode=E4401002701507143001&amp;bizCode=3C42&amp;siteCode=440100&amp;publishDate=20261219000437&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A01" target="_blank" rel="noopener noreferrer">广州从化区禾仓村城中村改造项目姓龙围复建安置房及周边相邻地块土壤污染状况调查服务评标报告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 房屋建筑</p>
+<p class="project-number">项目编号 E4401002701507143001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="广州市" data-search="广州市海珠区东风村城中村改造项目d4地块复建安置项目监理评标报告 e4401002701506774001 广东省公共资源交易平台 广州市 评标报告 广州新中轴海珠片区城市更新有限公司 " data-index="33">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=bd5eab85-7764-4546-ac06-1a0057ec1bef-3C42&amp;projectCode=E4401002701506774001&amp;bizCode=3C42&amp;siteCode=440100&amp;publishDate=20261219000433&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A01" target="_blank" rel="noopener noreferrer">广州市海珠区东风村城中村改造项目D4地块复建安置项目监理评标报告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 房屋建筑</p>
+<p class="project-number">项目编号 E4401002701506774001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="广州市" data-search="中心城区内街管网改造工程（片区一）（泰宁大街等6子项）施工总承包（标段三：海联路片）（第二次招标）评标报告 e4401002701506821001 广东省公共资源交易平台 广州市 评标报告 广州市自来水有限公司 " data-index="34">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=d7f8a572-8c8c-4b73-a72f-dfee3c42aa71-3C42&amp;projectCode=E4401002701506821001&amp;bizCode=3C42&amp;siteCode=440100&amp;publishDate=20261219000432&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A07" target="_blank" rel="noopener noreferrer">中心城区内街管网改造工程（片区一）（泰宁大街等6子项）施工总承包（标段三：海联路片）（第二次招标）评标报告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 水利</p>
+<p class="project-number">项目编号 E4401002701506821001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="广州市" data-search="广州市花都区田美村城中村整治提升项目（一期）工程监理（第二次）评标报告 e4401002701507061001 广东省公共资源交易平台 广州市 评标报告 广州市花都区人民政府新华街道办事处 " data-index="35">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=a9c399e6-50a6-40ff-baab-37eef0657f55-3C42&amp;projectCode=E4401002701507061001&amp;bizCode=3C42&amp;siteCode=440100&amp;publishDate=20261219000432&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A02" target="_blank" rel="noopener noreferrer">广州市花都区田美村城中村整治提升项目（一期）工程监理（第二次）评标报告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 市政</p>
+<p class="project-number">项目编号 E4401002701507061001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="广州市" data-search="广州市白云区萧岗村城中村改造项目第一片区第一阶段管线迁改工程设计施工总承包（epc）-给排水评标报告 e4401002701506951001 广东省公共资源交易平台 广州市 评标报告 广州市建设工程拆迁有限公司 " data-index="36">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=cbd12e05-95a5-4cbe-b2ea-03df47aae98d-3C42&amp;projectCode=E4401002701506951001&amp;bizCode=3C42&amp;siteCode=440100&amp;publishDate=20261219000339&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A02" target="_blank" rel="noopener noreferrer">广州市白云区萧岗村城中村改造项目第一片区第一阶段管线迁改工程设计施工总承包（EPC）-给排水评标报告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 市政</p>
+<p class="project-number">项目编号 E4401002701506951001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="广州市" data-search="南沙区城市治理数据融合应用设施项目-管网建设第一期勘察设计施工总承包（标段一）评标报告 e4401002701507141001 广东省公共资源交易平台 广州市 评标报告 广州南沙智慧城市大数据有限公司 " data-index="37">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=71187adb-4119-43b1-88b8-bf9342443ce2-3C42&amp;projectCode=E4401002701507141001&amp;bizCode=3C42&amp;siteCode=440100&amp;publishDate=20261219000338&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A99" target="_blank" rel="noopener noreferrer">南沙区城市治理数据融合应用设施项目-管网建设第一期勘察设计施工总承包（标段一）评标报告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 其他工程</p>
+<p class="project-number">项目编号 E4401002701507141001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="广州市" data-search="广州市白云区萧岗村城中村改造项目第一片区二期安置地块项目（ab2803044安置地块）检验监测服务评标报告 e4401002701506943001 广东省公共资源交易平台 广州市 评标报告 广州云成投资发展有限公司 " data-index="38">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=252201f1-3c8a-487d-9060-03627d5571d6-3C42&amp;projectCode=E4401002701506943001&amp;bizCode=3C42&amp;siteCode=440100&amp;publishDate=20261219000338&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A01" target="_blank" rel="noopener noreferrer">广州市白云区萧岗村城中村改造项目第一片区二期安置地块项目（AB2803044安置地块）检验监测服务评标报告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 房屋建筑</p>
+<p class="project-number">项目编号 E4401002701506943001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="广州市" data-search="临江大道隧道金融城西区段施工监理评标报告 e4401002701506410001 广东省公共资源交易平台 广州市 评标报告 广州市中心区交通项目管理中心 " data-index="39">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=37655bfa-d5b6-425b-a30b-7ca3e096f150-3C42&amp;projectCode=E4401002701506410001&amp;bizCode=3C42&amp;siteCode=440100&amp;publishDate=20261219000338&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A02" target="_blank" rel="noopener noreferrer">临江大道隧道金融城西区段施工监理评标报告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 市政</p>
+<p class="project-number">项目编号 E4401002701506410001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="广州市" data-search="滨湖路二期（雅瑶桥-新街大道）工程监理评标报告 e4401002701506616001 广东省公共资源交易平台 广州市 评标报告 广州市花都区道路交通基础设施建设管理中心 " data-index="40">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=38d1b07c-ed4b-4888-b7ae-327671bc7757-3C42&amp;projectCode=E4401002701506616001&amp;bizCode=3C42&amp;siteCode=440100&amp;publishDate=20261219000337&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A02" target="_blank" rel="noopener noreferrer">滨湖路二期（雅瑶桥-新街大道）工程监理评标报告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 市政</p>
+<p class="project-number">项目编号 E4401002701506616001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="广州市" data-search="广州南站商务区石北围东晓南放射线辅路施工总承包（标段一）评标报告 e4401002701507037001 广东省公共资源交易平台 广州市 评标报告 广州新中轴建设有限公司 " data-index="41">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=385fd00b-205d-4e1f-96ee-21d242dc380f-3C42&amp;projectCode=E4401002701507037001&amp;bizCode=3C42&amp;siteCode=440100&amp;publishDate=20261219000143&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A02" target="_blank" rel="noopener noreferrer">广州南站商务区石北围东晓南放射线辅路施工总承包（标段一）评标报告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 市政</p>
+<p class="project-number">项目编号 E4401002701507037001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="广州市" data-search="知识城湾区半导体产业园市政道路及配套工程（一期）施工总承包评标报告 e4401002701506606001 广东省公共资源交易平台 广州市 评标报告 广州开发区财政投资建设项目管理中心（中新广州知识城财政投资建设项目管理中心、广州市黄埔区财政投资建设项目管理中心） " data-index="42">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=30d26789-0812-424f-9cc3-44a3d2544a0f-3C42&amp;projectCode=E4401002701506606001&amp;bizCode=3C42&amp;siteCode=440100&amp;publishDate=20261219000143&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A02" target="_blank" rel="noopener noreferrer">知识城湾区半导体产业园市政道路及配套工程（一期）施工总承包评标报告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 市政</p>
+<p class="project-number">项目编号 E4401002701506606001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="广州市" data-search="广州南站商务区石北围东晓南放射线辅路施工监理（标段一）评标报告 e4401002701507039001 广东省公共资源交易平台 广州市 评标报告 广州新中轴建设有限公司 " data-index="43">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=6bd215b1-dd1d-42cd-a321-09eb992e8975-3C42&amp;projectCode=E4401002701507039001&amp;bizCode=3C42&amp;siteCode=440100&amp;publishDate=20261219000143&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A02" target="_blank" rel="noopener noreferrer">广州南站商务区石北围东晓南放射线辅路施工监理（标段一）评标报告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 市政</p>
+<p class="project-number">项目编号 E4401002701507039001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="广州市" data-search="南沙国际会展中心项目主体部分预算、结算审核造价咨询服务评标报告 e4401002701506942001 广东省公共资源交易平台 广州市 评标报告 广州市南沙新区明珠湾开发建设管理局 " data-index="44">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=bf99127c-d6f4-4f32-a2aa-c417eec56172-3C42&amp;projectCode=E4401002701506942001&amp;bizCode=3C42&amp;siteCode=440100&amp;publishDate=20261219000142&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A01" target="_blank" rel="noopener noreferrer">南沙国际会展中心项目主体部分预算、结算审核造价咨询服务评标报告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 房屋建筑</p>
+<p class="project-number">项目编号 E4401002701506942001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="广州市" data-search="石碁镇农科所片区临时排水管网完善、净水厂电力专线迁改及dn2800污水管迁改工程--净水厂电力专线迁改工程评标报告 e4401002701506301001 广东省公共资源交易平台 广州市 评标报告 广州番禺产投建设管理有限公司 " data-index="45">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=ba11b8e6-f888-41a3-a2d5-b7e09a6fdb66-3C42&amp;projectCode=E4401002701506301001&amp;bizCode=3C42&amp;siteCode=440100&amp;publishDate=20261219000142&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A08" target="_blank" rel="noopener noreferrer">石碁镇农科所片区临时排水管网完善、净水厂电力专线迁改及DN2800污水管迁改工程--净水厂电力专线迁改工程评标报告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 能源</p>
+<p class="project-number">项目编号 E4401002701506301001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="广州市" data-search="广州南站商务区石北围东晓南放射线辅路绿化工程施工（标段一）评标报告 e4401002701507038001 广东省公共资源交易平台 广州市 评标报告 广州新中轴建设有限公司 " data-index="46">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=545545dc-5ee3-4372-b3a9-d679062a6991-3C42&amp;projectCode=E4401002701507038001&amp;bizCode=3C42&amp;siteCode=440100&amp;publishDate=20261219000142&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A97" target="_blank" rel="noopener noreferrer">广州南站商务区石北围东晓南放射线辅路绿化工程施工（标段一）评标报告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 园林绿化工程</p>
+<p class="project-number">项目编号 E4401002701507038001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="广州市" data-search="滨湖路二期（雅瑶桥-新街大道）工程第三方检测监测评标报告 e4401002701506676001 广东省公共资源交易平台 广州市 评标报告 广州市花都区道路交通基础设施建设管理中心 " data-index="47">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=91ecda04-40e2-4ad3-a047-aa6b7887bd91-3C42&amp;projectCode=E4401002701506676001&amp;bizCode=3C42&amp;siteCode=440100&amp;publishDate=20261219000142&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A02" target="_blank" rel="noopener noreferrer">滨湖路二期（雅瑶桥-新街大道）工程第三方检测监测评标报告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 市政</p>
+<p class="project-number">项目编号 E4401002701506676001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="广州市" data-search="天河区元岗村城中村改造项目配套道路-元京路、元耀街施工图设计和施工总承包评标报告 e4401002701506490001 广东省公共资源交易平台 广州市 评标报告 广州环五山创新策源区元岗城市更新有限公司 " data-index="48">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=e8670207-4fda-45db-ac84-b2513c8d6502-3C42&amp;projectCode=E4401002701506490001&amp;bizCode=3C42&amp;siteCode=440100&amp;publishDate=20261219000141&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A02" target="_blank" rel="noopener noreferrer">天河区元岗村城中村改造项目配套道路-元京路、元耀街施工图设计和施工总承包评标报告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 市政</p>
+<p class="project-number">项目编号 E4401002701506490001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="广州市" data-search="广东工业大学大学城校区生活西区学生宿舍项目勘察设计评标报告 e4401002701506679001 广东省公共资源交易平台 广州市 评标报告 广东省代建项目管理局 " data-index="49">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=7d4bdd4c-42fe-46c1-9e5f-0ada13d8eaaa-3C42&amp;projectCode=E4401002701506679001&amp;bizCode=3C42&amp;siteCode=440100&amp;publishDate=20261219000140&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A01" target="_blank" rel="noopener noreferrer">广东工业大学大学城校区生活西区学生宿舍项目勘察设计评标报告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 房屋建筑</p>
+<p class="project-number">项目编号 E4401002701506679001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="广州市" data-search="滨湖路二期（雅瑶桥-新街大道）工程施工总承包评标报告 e4401002701507086001 广东省公共资源交易平台 广州市 评标报告 广州市花都区道路交通基础设施建设管理中心 " data-index="50">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=7bebbd4d-a1de-40fc-b993-e77e1dbdbc37-3C42&amp;projectCode=E4401002701507086001&amp;bizCode=3C42&amp;siteCode=440100&amp;publishDate=20261219000140&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A02" target="_blank" rel="noopener noreferrer">滨湖路二期（雅瑶桥-新街大道）工程施工总承包评标报告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 市政</p>
+<p class="project-number">项目编号 E4401002701507086001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="广州市" data-search="新塘镇甘泉片区安全隐患综合治理工程施工总承包评标报告 e4401002701504569001 广东省公共资源交易平台 广州市 评标报告 广州市增城区新塘镇人民政府 " data-index="51">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=185618cf-d689-4a21-88d4-cdb5aeef089e-3C42&amp;projectCode=E4401002701504569001&amp;bizCode=3C42&amp;siteCode=440100&amp;publishDate=20261219000140&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A01" target="_blank" rel="noopener noreferrer">新塘镇甘泉片区安全隐患综合治理工程施工总承包评标报告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 房屋建筑</p>
+<p class="project-number">项目编号 E4401002701504569001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="广州市" data-search="横沥岛尖54班学校新建高中分校区项目勘察及初步设计评标报告 e4401002701507140001 广东省公共资源交易平台 广州市 评标报告 广州市南沙新区明珠湾开发建设管理局 " data-index="52">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=73a8856c-c310-4fe8-b86b-8b7d60ae60ef-3C42&amp;projectCode=E4401002701507140001&amp;bizCode=3C42&amp;siteCode=440100&amp;publishDate=20261219000139&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A01" target="_blank" rel="noopener noreferrer">横沥岛尖54班学校新建高中分校区项目勘察及初步设计评标报告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 房屋建筑</p>
+<p class="project-number">项目编号 E4401002701507140001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="汕尾市" data-search="2026年度汕尾市陆丰市高标准农田建设项目1评标报告 e4401002701506928001 广东省公共资源交易平台 汕尾市 评标报告 陆丰市农业农村局（陆丰市乡村振兴局） " data-index="53">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=21f7a03e-0319-4744-a7ed-4d66922337b2-3C42&amp;projectCode=E4401002701506928001&amp;bizCode=3C42&amp;siteCode=441500&amp;publishDate=20261219000139&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A07" target="_blank" rel="noopener noreferrer">2026年度汕尾市陆丰市高标准农田建设项目1评标报告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">汕尾市 · 水利</p>
+<p class="project-number">项目编号 E4401002701506928001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="广州市" data-search="丹枫街（花卉大道-蓝楹街）工程、罗仙路（芙蓉大道-丹枫街）工程建设项目勘察设计评标报告 e4401002701507025001 广东省公共资源交易平台 广州市 评标报告 广州市花都区道路交通基础设施建设管理中心 " data-index="54">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=684ca3e3-304b-47d3-89f6-4ff65312b66a-3C42&amp;projectCode=E4401002701507025001&amp;bizCode=3C42&amp;siteCode=440100&amp;publishDate=20261219000138&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A02" target="_blank" rel="noopener noreferrer">丹枫街（花卉大道-蓝楹街）工程、罗仙路（芙蓉大道-丹枫街）工程建设项目勘察设计评标报告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 市政</p>
+<p class="project-number">项目编号 E4401002701507025001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="广州市" data-search="南沙区城市治理数据融合应用设施项目-管网建设第一期勘察设计施工总承包（标段二）评标报告 e4401002701507174001 广东省公共资源交易平台 广州市 评标报告 广州南沙智慧城市大数据有限公司 " data-index="55">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=7dd1f7ec-90ed-449b-9bd4-e5c402bd7d88-3C42&amp;projectCode=E4401002701507174001&amp;bizCode=3C42&amp;siteCode=440100&amp;publishDate=20261219000138&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A99" target="_blank" rel="noopener noreferrer">南沙区城市治理数据融合应用设施项目-管网建设第一期勘察设计施工总承包（标段二）评标报告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 其他工程</p>
+<p class="project-number">项目编号 E4401002701507174001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="广州市" data-search="国家林业和草原局穿山甲保护研究中心项目永久用电工程施工评标报告 e4401002701507016001 广东省公共资源交易平台 广州市 评标报告 广东省野生动物监测救护中心 " data-index="56">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=62032125-c597-4dcf-ba0c-3a9b4068f2b3-3C42&amp;projectCode=E4401002701507016001&amp;bizCode=3C42&amp;siteCode=440100&amp;publishDate=20261219000137&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A01" target="_blank" rel="noopener noreferrer">国家林业和草原局穿山甲保护研究中心项目永久用电工程施工评标报告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 房屋建筑</p>
+<p class="project-number">项目编号 E4401002701507016001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="广州市" data-search="云港城项目4#地块t2栋中高区（18层至39层）装修工程（含t4-t5装修）施工专业承包评标报告 e4401002701506715001 广东省公共资源交易平台 广州市 评标报告 广东粤海置地发展有限公司 " data-index="57">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=0fac2bb1-bd98-4e54-8be5-d5c223dfe255-3C42&amp;projectCode=E4401002701506715001&amp;bizCode=3C42&amp;siteCode=440100&amp;publishDate=20261219000137&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A01" target="_blank" rel="noopener noreferrer">云港城项目4#地块T2栋中高区（18层至39层）装修工程（含T4-T5装修）施工专业承包评标报告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 房屋建筑</p>
+<p class="project-number">项目编号 E4401002701506715001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="广州市" data-search="庆盛片区新建学校项目勘察、方案及初步设计评标报告 e4401002701507146001 广东省公共资源交易平台 广州市 评标报告 广州市南沙新区产业园区开发建设管理局 " data-index="58">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=dfc81927-4cfc-4ae5-a5e4-e5c797d8a49f-3C42&amp;projectCode=E4401002701507146001&amp;bizCode=3C42&amp;siteCode=440100&amp;publishDate=20261219000136&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A01" target="_blank" rel="noopener noreferrer">庆盛片区新建学校项目勘察、方案及初步设计评标报告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 房屋建筑</p>
+<p class="project-number">项目编号 E4401002701507146001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="广州市" data-search="杨屋路道路改造工程施工总承包评标报告 e4401002701507032001 广东省公共资源交易平台 广州市 评标报告 广州市花都区道路交通基础设施建设管理中心 " data-index="59">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=5d16512f-d8a4-4c2b-ad04-069fd838ec83-3C42&amp;projectCode=E4401002701507032001&amp;bizCode=3C42&amp;siteCode=440100&amp;publishDate=20261219000136&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A02" target="_blank" rel="noopener noreferrer">杨屋路道路改造工程施工总承包评标报告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 市政</p>
+<p class="project-number">项目编号 E4401002701507032001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="广州市" data-search="百寿路（三东大道-花都大道）工程勘察设计评标报告 e4401002701506978001 广东省公共资源交易平台 广州市 评标报告 广州市花都区道路交通基础设施建设管理中心 " data-index="60">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=de740e34-c420-46c8-894d-5d652dca30bb-3C42&amp;projectCode=E4401002701506978001&amp;bizCode=3C42&amp;siteCode=440100&amp;publishDate=20261219000135&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A02" target="_blank" rel="noopener noreferrer">百寿路（三东大道-花都大道）工程勘察设计评标报告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 市政</p>
+<p class="project-number">项目编号 E4401002701506978001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="广州市" data-search="南沙区东井村城中村改造基础设施项目勘察设计施工总承包工程评标报告 e4401002701506924001 广东省公共资源交易平台 广州市 评标报告 广州南沙交投城市更新有限公司 " data-index="61">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=10709147-a5e5-4ada-ad43-57f6446c9212-3C42&amp;projectCode=E4401002701506924001&amp;bizCode=3C42&amp;siteCode=440100&amp;publishDate=20261219000133&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A02" target="_blank" rel="noopener noreferrer">南沙区东井村城中村改造基础设施项目勘察设计施工总承包工程评标报告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 市政</p>
+<p class="project-number">项目编号 E4401002701506924001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="广州市" data-search="大陵北地块二期周边道路工程施工总承包评标报告 e4401002701507101001 广东省公共资源交易平台 广州市 评标报告 广州市花都区道路交通基础设施建设管理中心 " data-index="62">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=39c9fcb0-7d2b-41af-93ad-b08549057687-3C42&amp;projectCode=E4401002701507101001&amp;bizCode=3C42&amp;siteCode=440100&amp;publishDate=20261219000132&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A02" target="_blank" rel="noopener noreferrer">大陵北地块二期周边道路工程施工总承包评标报告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 市政</p>
+<p class="project-number">项目编号 E4401002701507101001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="广州市" data-search="红棉大道东二地块水渠升级改造工程施工图设计施工总承包评标报告 e4401002701504257001 广东省公共资源交易平台 广州市 评标报告 广州市花都汽车城管理委员会 " data-index="63">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=ec610eb4-af80-4cdb-a1a8-be8f5b8b53a4-3C42&amp;projectCode=E4401002701504257001&amp;bizCode=3C42&amp;siteCode=440100&amp;publishDate=20261219000132&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A02" target="_blank" rel="noopener noreferrer">红棉大道东二地块水渠升级改造工程施工图设计施工总承包评标报告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 市政</p>
+<p class="project-number">项目编号 E4401002701504257001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="广州市" data-search="广州港仓储运输有限公司20台套电动集装箱牵引车及半挂车购置项目评标报告 e4401002701506933001 广东省公共资源交易平台 广州市 评标报告 广州港仓储运输有限公司 " data-index="64">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=d45defdb-827a-415c-b0a2-949fa6cc93a0-3C42&amp;projectCode=E4401002701506933001&amp;bizCode=3C42&amp;siteCode=440100&amp;publishDate=20261219000132&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A03" target="_blank" rel="noopener noreferrer">广州港仓储运输有限公司20台套电动集装箱牵引车及半挂车购置项目评标报告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 公路</p>
+<p class="project-number">项目编号 E4401002701506933001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="广州市" data-search="杜鹃一街(规划纵一路-天贵北路)工程、规划纵一路(永安路-花都大道)工程建设项目勘察设计评标报告 e4401002701507028001 广东省公共资源交易平台 广州市 评标报告 广州市花都区道路交通基础设施建设管理中心 " data-index="65">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=e93e99de-a783-49fb-a59e-18d2b90ad2b8-3C42&amp;projectCode=E4401002701507028001&amp;bizCode=3C42&amp;siteCode=440100&amp;publishDate=20261219000131&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A02" target="_blank" rel="noopener noreferrer">杜鹃一街(规划纵一路-天贵北路)工程、规划纵一路(永安路-花都大道)工程建设项目勘察设计评标报告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 市政</p>
+<p class="project-number">项目编号 E4401002701507028001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="广州市" data-search="华南理工大学五山校区2025-2028年学生宿舍维修项目（第三批次）设计评标报告 e4401002701507005001 广东省公共资源交易平台 广州市 评标报告 华南理工大学 " data-index="66">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=f4daa9f9-3c0d-4e88-9ffb-aec3b2b18d57-3C42&amp;projectCode=E4401002701507005001&amp;bizCode=3C42&amp;siteCode=440100&amp;publishDate=20261219000130&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A01" target="_blank" rel="noopener noreferrer">华南理工大学五山校区2025-2028年学生宿舍维修项目（第三批次）设计评标报告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 房屋建筑</p>
+<p class="project-number">项目编号 E4401002701507005001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="汕尾市" data-search="2026年度汕尾市陆丰市高标准农田建设项目2评标报告 e4401002701506935001 广东省公共资源交易平台 汕尾市 评标报告 陆丰市农业农村局（陆丰市乡村振兴局） " data-index="67">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=4cc404d9-e375-4f68-8294-6d187e9588e9-3C42&amp;projectCode=E4401002701506935001&amp;bizCode=3C42&amp;siteCode=441500&amp;publishDate=20261219000130&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A07" target="_blank" rel="noopener noreferrer">2026年度汕尾市陆丰市高标准农田建设项目2评标报告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">汕尾市 · 水利</p>
+<p class="project-number">项目编号 E4401002701506935001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="广州市" data-search="南沙区城市治理数据融合应用设施项目-管网建设第一期监理评标报告 e4401002701507175001 广东省公共资源交易平台 广州市 评标报告 广州南沙智慧城市大数据有限公司 " data-index="68">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=081c3d5a-1620-46dc-abeb-4aec2a7e4c44-3C42&amp;projectCode=E4401002701507175001&amp;bizCode=3C42&amp;siteCode=440100&amp;publishDate=20261219000130&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A99" target="_blank" rel="noopener noreferrer">南沙区城市治理数据融合应用设施项目-管网建设第一期监理评标报告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 其他工程</p>
+<p class="project-number">项目编号 E4401002701507175001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="广州市" data-search="黄沙水产市场旧址升级改造项目勘察设计评标报告 e4401002701505603001 广东省公共资源交易平台 广州市 评标报告 广州港集团有限公司 " data-index="69">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=64c09691-0f38-4c4f-a653-f24afed43e99-3C42&amp;projectCode=E4401002701505603001&amp;bizCode=3C42&amp;siteCode=440100&amp;publishDate=20261219000130&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A01" target="_blank" rel="noopener noreferrer">黄沙水产市场旧址升级改造项目勘察设计评标报告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 房屋建筑</p>
+<p class="project-number">项目编号 E4401002701505603001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="广州市" data-search="太平镇农村桥梁建设及改造工程评标报告 e4401002701506424001 广东省公共资源交易平台 广州市 评标报告 广州市从化区太平镇人民政府 " data-index="70">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=54c2b608-cbca-4780-944f-041dc40b9fc8-3C42&amp;projectCode=E4401002701506424001&amp;bizCode=3C42&amp;siteCode=440100&amp;publishDate=20261219000130&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A03" target="_blank" rel="noopener noreferrer">太平镇农村桥梁建设及改造工程评标报告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 公路</p>
+<p class="project-number">项目编号 E4401002701506424001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="candidates" data-region="肇庆市" data-search="2026年度肇庆市怀集县高标准农田建设项目（施工）中标候选人公示 e4412010813001727001 广东省公共资源交易平台 肇庆市 中标候选人公示 怀集县农业农村局 " data-index="71">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=d94d8617-94e9-4590-b65c-b0c024e0554e-3C51&amp;projectCode=E4412010813001727001&amp;bizCode=3C51&amp;siteCode=441200&amp;publishDate=20261219000000&amp;source=%E8%82%87%E5%BA%86%E5%B8%82%E5%85%AC%E5%85%B1%E8%B5%84%E6%BA%90%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A07" target="_blank" rel="noopener noreferrer">2026年度肇庆市怀集县高标准农田建设项目（施工）中标候选人公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">肇庆市 · 水利</p>
+<p class="project-number">项目编号 E4412010813001727001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="tender" data-region="广州市" data-search="广州人才公园（一期）建设工程（标段二）施工招标公告-广州人才公园（一期）建设工程 e4401002701507567001 广东省公共资源交易平台 广州市 招标公告与资格预审公告 广州市天河区绿化管理中心 " data-index="72">
+<div class="notice-heading"><span class="badge tender">招标公告</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=7cdc1263-9937-4cba-948d-3e8679603f01-3C14&amp;projectCode=E4401002701507567001&amp;bizCode=3C14&amp;siteCode=440100&amp;publishDate=20261219000000&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A01" target="_blank" rel="noopener noreferrer">广州人才公园（一期）建设工程（标段二）施工招标公告-广州人才公园（一期）建设工程</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 房屋建筑</p>
+<p class="project-number">项目编号 E4401002701507567001</p>
+<dl><div><dt>最高限价</dt><dd>2020.090894</dd></div></dl></article><article class="notice" data-source="广东省公共资源交易平台" data-category="tender" data-region="广州市" data-search="安捷利先进封装载板、多层hdi挠性板和埋功率芯片封装基板制造基地机电工艺施工招标公告-安捷利先进封装载板 e4401002701507581001 广东省公共资源交易平台 广州市 招标公告与资格预审公告 安捷利（番禺）电子实业有限公司 " data-index="73">
+<div class="notice-heading"><span class="badge tender">招标公告</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=06c22dcb-3652-41dc-a716-8702461ba04c-3C14&amp;projectCode=E4401002701507581001&amp;bizCode=3C14&amp;siteCode=440100&amp;publishDate=20261219000000&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A01" target="_blank" rel="noopener noreferrer">安捷利先进封装载板、多层HDI挠性板和埋功率芯片封装基板制造基地机电工艺施工招标公告-安捷利先进封装载板</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 房屋建筑</p>
+<p class="project-number">项目编号 E4401002701507581001</p>
+<dl><div><dt>最高限价</dt><dd>50000.298561</dd></div></dl></article><article class="notice" data-source="广东省公共资源交易平台" data-category="tender" data-region="广州市" data-search="华南农业大学六一北研究生宿舍二期项目勘察、方案设计、初步设计、基坑支护施工图设计等服务项目招标公告-华南农业大学六一北研究生宿舍二期 e4401002701507571001 广东省公共资源交易平台 广州市 招标公告与资格预审公告 华南农业大学 " data-index="74">
+<div class="notice-heading"><span class="badge tender">招标公告</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=1780c704-2d8a-49e0-8925-de898d7add4d-3C14&amp;projectCode=E4401002701507571001&amp;bizCode=3C14&amp;siteCode=440100&amp;publishDate=20261219000000&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A01" target="_blank" rel="noopener noreferrer">华南农业大学六一北研究生宿舍二期项目勘察、方案设计、初步设计、基坑支护施工图设计等服务项目招标公告-华南农业大学六一北研究生宿舍二期</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 房屋建筑</p>
+<p class="project-number">项目编号 E4401002701507571001</p>
+<dl><div><dt>最高限价</dt><dd>132.707000</dd></div></dl></article><article class="notice" data-source="广东省公共资源交易平台" data-category="candidates" data-region="广州市" data-search="新塘镇甘泉片区安全隐患综合治理工程施工总承包中标候选人公示 e4401002701504569001 广东省公共资源交易平台 广州市 中标候选人公示 广州市增城区新塘镇人民政府 " data-index="75">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=e0d2827d-c44c-4983-9c68-c96b1c7877a0-3C51&amp;projectCode=E4401002701504569001&amp;bizCode=3C51&amp;siteCode=440100&amp;publishDate=20261219000000&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A01" target="_blank" rel="noopener noreferrer">新塘镇甘泉片区安全隐患综合治理工程施工总承包中标候选人公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 房屋建筑</p>
+<p class="project-number">项目编号 E4401002701504569001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="candidates" data-region="广州市" data-search="天河区元岗村城中村改造项目配套道路-元京路、元耀街施工图设计和施工总承包中标候选人公示 e4401002701506490001 广东省公共资源交易平台 广州市 中标候选人公示 广州环五山创新策源区元岗城市更新有限公司 " data-index="76">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=1fa88692-8ae4-4340-a664-0334e2b0cb39-3C51&amp;projectCode=E4401002701506490001&amp;bizCode=3C51&amp;siteCode=440100&amp;publishDate=20261219000000&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A02" target="_blank" rel="noopener noreferrer">天河区元岗村城中村改造项目配套道路-元京路、元耀街施工图设计和施工总承包中标候选人公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 市政</p>
+<p class="project-number">项目编号 E4401002701506490001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="candidates" data-region="广州市" data-search="广州南站商务区石北围东晓南放射线辅路绿化工程施工（标段一）中标候选人公示 e4401002701507038001 广东省公共资源交易平台 广州市 中标候选人公示 广州新中轴建设有限公司 " data-index="77">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=5ccf21da-0daa-4948-9c6b-5020ea88eb4d-3C51&amp;projectCode=E4401002701507038001&amp;bizCode=3C51&amp;siteCode=440100&amp;publishDate=20261219000000&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A97" target="_blank" rel="noopener noreferrer">广州南站商务区石北围东晓南放射线辅路绿化工程施工（标段一）中标候选人公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 园林绿化工程</p>
+<p class="project-number">项目编号 E4401002701507038001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="candidates" data-region="广州市" data-search="广州南站商务区石北围东晓南放射线辅路施工监理（标段一）中标候选人公示 e4401002701507039001 广东省公共资源交易平台 广州市 中标候选人公示 广州新中轴建设有限公司 " data-index="78">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=111b0911-abd6-4106-b7f4-6a5a86bf1fc8-3C51&amp;projectCode=E4401002701507039001&amp;bizCode=3C51&amp;siteCode=440100&amp;publishDate=20261219000000&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A02" target="_blank" rel="noopener noreferrer">广州南站商务区石北围东晓南放射线辅路施工监理（标段一）中标候选人公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 市政</p>
+<p class="project-number">项目编号 E4401002701507039001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="candidates" data-region="广州市" data-search="广东省公路建设有限公司所属南环段及博深高速公路重点路段增设照明设施项目施工jd1标中标候选人公示 e4401002701507010001 广东省公共资源交易平台 广州市 中标候选人公示 广东省公路建设有限公司南环段分公司 " data-index="79">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=f63f2987-5780-4080-a6e3-20b5ed82ead5-3C51&amp;projectCode=E4401002701507010001&amp;bizCode=3C51&amp;siteCode=440100&amp;publishDate=20261219000000&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A03" target="_blank" rel="noopener noreferrer">广东省公路建设有限公司所属南环段及博深高速公路重点路段增设照明设施项目施工JD1标中标候选人公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 公路</p>
+<p class="project-number">项目编号 E4401002701507010001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="tender" data-region="肇庆市" data-search="横山镇辖区主要干道s263x445沿线改造工程项目（施工） e4412010813001731001 广东省公共资源交易平台 肇庆市 招标公告与资格预审公告 广宁县横山镇人民政府 " data-index="80">
+<div class="notice-heading"><span class="badge tender">招标公告</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=cda2968d-c961-49b9-84b3-3783895168fe-3C14&amp;projectCode=E4412010813001731001&amp;bizCode=3C14&amp;siteCode=441200&amp;publishDate=20261219000000&amp;source=%E8%82%87%E5%BA%86%E5%B8%82%E5%85%AC%E5%85%B1%E8%B5%84%E6%BA%90%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A02" target="_blank" rel="noopener noreferrer">横山镇辖区主要干道S263X445沿线改造工程项目（施工）</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">肇庆市 · 市政</p>
+<p class="project-number">项目编号 E4412010813001731001</p>
+<dl><div><dt>最高限价</dt><dd>499.519839万元</dd></div></dl></article><article class="notice" data-source="广东省公共资源交易平台" data-category="tender" data-region="广州市" data-search="市教育局广州职业技术大学边坡支护及校舍加固改造项目招标公告-市教育局广州职业技术大学边坡支护及校舍加固改造项目 e4401002701507551001 广东省公共资源交易平台 广州市 招标公告与资格预审公告 广州市教育基建和装备中心 " data-index="81">
+<div class="notice-heading"><span class="badge tender">招标公告</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=fe605d96-f1fe-40b7-b6a3-f1d17f5b0eca-3C14&amp;projectCode=E4401002701507551001&amp;bizCode=3C14&amp;siteCode=440100&amp;publishDate=20261219000000&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A01" target="_blank" rel="noopener noreferrer">市教育局广州职业技术大学边坡支护及校舍加固改造项目招标公告-市教育局广州职业技术大学边坡支护及校舍加固改造项目</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 房屋建筑</p>
+<p class="project-number">项目编号 E4401002701507551001</p>
+<dl><div><dt>最高限价</dt><dd>1650.107744</dd></div></dl></article><article class="notice" data-source="广东省公共资源交易平台" data-category="tender" data-region="广州市" data-search="番禺兴发里（基坑支护和土方开挖工程）施工监理服务招标公告-番禺兴发里（基坑支护和土方开挖工程） e4401002701507537001 广东省公共资源交易平台 广州市 招标公告与资格预审公告 广州番禺产投建设管理有限公司 " data-index="82">
+<div class="notice-heading"><span class="badge tender">招标公告</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=1ef985e7-302f-4915-8e41-38cb9203203f-3C14&amp;projectCode=E4401002701507537001&amp;bizCode=3C14&amp;siteCode=440100&amp;publishDate=20261219000000&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A01" target="_blank" rel="noopener noreferrer">番禺兴发里（基坑支护和土方开挖工程）施工监理服务招标公告-番禺兴发里（基坑支护和土方开挖工程）</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 房屋建筑</p>
+<p class="project-number">项目编号 E4401002701507537001</p>
+<dl><div><dt>最高限价</dt><dd>200.000000</dd></div></dl></article><article class="notice" data-source="广东省公共资源交易平台" data-category="candidates" data-region="广州市" data-search="杜鹃一街(规划纵一路-天贵北路)工程、规划纵一路(永安路-花都大道)工程建设项目勘察设计中标候选人公示 e4401002701507028001 广东省公共资源交易平台 广州市 中标候选人公示 广州市花都区道路交通基础设施建设管理中心 " data-index="83">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=f3f81224-788f-493a-9afa-80fea2b6b0a7-3C51&amp;projectCode=E4401002701507028001&amp;bizCode=3C51&amp;siteCode=440100&amp;publishDate=20261219000000&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A02" target="_blank" rel="noopener noreferrer">杜鹃一街(规划纵一路-天贵北路)工程、规划纵一路(永安路-花都大道)工程建设项目勘察设计中标候选人公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 市政</p>
+<p class="project-number">项目编号 E4401002701507028001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="candidates" data-region="广州市" data-search="知识城湾区半导体产业园市政道路及配套工程（一期）施工总承包中标候选人公示 e4401002701506606001 广东省公共资源交易平台 广州市 中标候选人公示 广州开发区财政投资建设项目管理中心（中新广州知识城财政投资建设项目管理中心、广州市黄埔区财政投资建设项目管理中心） " data-index="84">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=c4552283-1e9e-4626-9f42-3806a207b296-3C51&amp;projectCode=E4401002701506606001&amp;bizCode=3C51&amp;siteCode=440100&amp;publishDate=20261219000000&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A02" target="_blank" rel="noopener noreferrer">知识城湾区半导体产业园市政道路及配套工程（一期）施工总承包中标候选人公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 市政</p>
+<p class="project-number">项目编号 E4401002701506606001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="candidates" data-region="广州市" data-search="云港城项目4#地块t2栋中高区（18层至39层）装修工程（含t4-t5装修）施工专业承包中标候选人及中标结果公示 e4401002701506715001 广东省公共资源交易平台 广州市 中标候选人公示 广东粤海置地发展有限公司 " data-index="85">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=e7867a57-aa34-43d4-9a73-d698e72d623d-3C51&amp;projectCode=E4401002701506715001&amp;bizCode=3C51&amp;siteCode=440100&amp;publishDate=20261219000000&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A01" target="_blank" rel="noopener noreferrer">云港城项目4#地块T2栋中高区（18层至39层）装修工程（含T4-T5装修）施工专业承包中标候选人及中标结果公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 房屋建筑</p>
+<p class="project-number">项目编号 E4401002701506715001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="candidates" data-region="广州市" data-search="临江大道隧道金融城西区段施工监理中标候选人公示 e4401002701506410001 广东省公共资源交易平台 广州市 中标候选人公示 广州市中心区交通项目管理中心 " data-index="86">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=6e809a29-0eff-445f-9c66-5ca2ac2aa9ed-3C51&amp;projectCode=E4401002701506410001&amp;bizCode=3C51&amp;siteCode=440100&amp;publishDate=20261219000000&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A02" target="_blank" rel="noopener noreferrer">临江大道隧道金融城西区段施工监理中标候选人公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 市政</p>
+<p class="project-number">项目编号 E4401002701506410001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="tender" data-region="广州市" data-search="王老吉大健康复合性饮料中试线项目配套安装工程招标公告-复合性饮料中试线项目 e4401002701507566001 广东省公共资源交易平台 广州市 招标公告与资格预审公告 王老吉饮料集团有限公司 " data-index="87">
+<div class="notice-heading"><span class="badge tender">招标公告</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=a9435cf1-24cf-45c1-b8f5-06b6740931bc-3C14&amp;projectCode=E4401002701507566001&amp;bizCode=3C14&amp;siteCode=440100&amp;publishDate=20261219000000&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A01" target="_blank" rel="noopener noreferrer">王老吉大健康复合性饮料中试线项目配套安装工程招标公告-复合性饮料中试线项目</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 房屋建筑</p>
+<p class="project-number">项目编号 E4401002701507566001</p>
+<dl><div><dt>最高限价</dt><dd>695.824425</dd></div></dl></article><article class="notice" data-source="广东省公共资源交易平台" data-category="candidates" data-region="广州市" data-search="广州市花都区田美村城中村整治提升项目（一期）工程监理（第二次）中标候选人公示 e4401002701507061001 广东省公共资源交易平台 广州市 中标候选人公示 广州市花都区人民政府新华街道办事处 " data-index="88">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=3b52f452-5db8-4dd1-9786-966f16547234-3C51&amp;projectCode=E4401002701507061001&amp;bizCode=3C51&amp;siteCode=440100&amp;publishDate=20261219000000&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A02" target="_blank" rel="noopener noreferrer">广州市花都区田美村城中村整治提升项目（一期）工程监理（第二次）中标候选人公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 市政</p>
+<p class="project-number">项目编号 E4401002701507061001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="candidates" data-region="广州市" data-search="华南理工大学五山校区2025-2028年学生宿舍维修项目（第三批次）设计中标候选人公示 e4401002701507005001 广东省公共资源交易平台 广州市 中标候选人公示 华南理工大学 " data-index="89">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=6adc60c1-d718-4212-a0a4-f25eb920ed91-3C51&amp;projectCode=E4401002701507005001&amp;bizCode=3C51&amp;siteCode=440100&amp;publishDate=20261219000000&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A01" target="_blank" rel="noopener noreferrer">华南理工大学五山校区2025-2028年学生宿舍维修项目（第三批次）设计中标候选人公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 房屋建筑</p>
+<p class="project-number">项目编号 E4401002701507005001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="candidates" data-region="广州市" data-search="广州市海珠区东风村城中村改造项目d4地块复建安置项目监理中标候选人公示 e4401002701506774001 广东省公共资源交易平台 广州市 中标候选人公示 广州新中轴海珠片区城市更新有限公司 " data-index="90">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=b51470fb-cd22-42ba-b440-5c0380842468-3C51&amp;projectCode=E4401002701506774001&amp;bizCode=3C51&amp;siteCode=440100&amp;publishDate=20261219000000&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A01" target="_blank" rel="noopener noreferrer">广州市海珠区东风村城中村改造项目D4地块复建安置项目监理中标候选人公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 房屋建筑</p>
+<p class="project-number">项目编号 E4401002701506774001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="candidates" data-region="广州市" data-search="南沙区城市治理数据融合应用设施项目-管网建设第一期勘察设计施工总承包（标段一）中标候选人公示 e4401002701507141001 广东省公共资源交易平台 广州市 中标候选人公示 广州南沙智慧城市大数据有限公司 " data-index="91">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=0c87f3dd-55a7-4344-a401-aa5616e17c91-3C51&amp;projectCode=E4401002701507141001&amp;bizCode=3C51&amp;siteCode=440100&amp;publishDate=20261219000000&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A99" target="_blank" rel="noopener noreferrer">南沙区城市治理数据融合应用设施项目-管网建设第一期勘察设计施工总承包（标段一）中标候选人公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 其他工程</p>
+<p class="project-number">项目编号 E4401002701507141001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="candidates" data-region="广州市" data-search="2026年度汕尾市陆丰市高标准农田建设项目1中标候选人公示 e4401002701506928001 广东省公共资源交易平台 广州市 中标候选人公示 陆丰市农业农村局（陆丰市乡村振兴局） " data-index="92">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=904c0071-4c88-42e9-a923-3afec43a41fb-3C51&amp;projectCode=E4401002701506928001&amp;bizCode=3C51&amp;siteCode=440100&amp;publishDate=20261219000000&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A07" target="_blank" rel="noopener noreferrer">2026年度汕尾市陆丰市高标准农田建设项目1中标候选人公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 水利</p>
+<p class="project-number">项目编号 E4401002701506928001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="candidates" data-region="广州市" data-search="南沙区城市治理数据融合应用设施项目-管网建设第一期勘察设计施工总承包（标段二）中标候选人公示 e4401002701507174001 广东省公共资源交易平台 广州市 中标候选人公示 广州南沙智慧城市大数据有限公司 " data-index="93">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=e21edaf8-fdb7-4ad2-a1dc-e603aff0d4dc-3C51&amp;projectCode=E4401002701507174001&amp;bizCode=3C51&amp;siteCode=440100&amp;publishDate=20261219000000&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A99" target="_blank" rel="noopener noreferrer">南沙区城市治理数据融合应用设施项目-管网建设第一期勘察设计施工总承包（标段二）中标候选人公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 其他工程</p>
+<p class="project-number">项目编号 E4401002701507174001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="candidates" data-region="广州市" data-search="南沙国际会展中心项目主体部分预算、结算审核造价咨询服务中标候选人公示 e4401002701506942001 广东省公共资源交易平台 广州市 中标候选人公示 广州市南沙新区明珠湾开发建设管理局 " data-index="94">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=78f4e177-edcb-4d97-9d5a-ed6ad0bd634d-3C51&amp;projectCode=E4401002701506942001&amp;bizCode=3C51&amp;siteCode=440100&amp;publishDate=20261219000000&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A01" target="_blank" rel="noopener noreferrer">南沙国际会展中心项目主体部分预算、结算审核造价咨询服务中标候选人公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 房屋建筑</p>
+<p class="project-number">项目编号 E4401002701506942001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="candidates" data-region="广州市" data-search="南沙区东井村城中村改造基础设施项目勘察设计施工总承包工程中标候选人公示 e4401002701506924001 广东省公共资源交易平台 广州市 中标候选人公示 广州南沙交投城市更新有限公司 " data-index="95">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=cb891762-fe24-4bd1-af0e-2313f093c61c-3C51&amp;projectCode=E4401002701506924001&amp;bizCode=3C51&amp;siteCode=440100&amp;publishDate=20261219000000&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A02" target="_blank" rel="noopener noreferrer">南沙区东井村城中村改造基础设施项目勘察设计施工总承包工程中标候选人公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 市政</p>
+<p class="project-number">项目编号 E4401002701506924001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="candidates" data-region="广州市" data-search="大陵北地块二期周边道路工程施工总承包中标候选人公示 e4401002701507101001 广东省公共资源交易平台 广州市 中标候选人公示 广州市花都区道路交通基础设施建设管理中心 " data-index="96">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=ccba7d52-bc24-406c-8373-f1ba9f339f59-3C51&amp;projectCode=E4401002701507101001&amp;bizCode=3C51&amp;siteCode=440100&amp;publishDate=20261219000000&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A02" target="_blank" rel="noopener noreferrer">大陵北地块二期周边道路工程施工总承包中标候选人公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 市政</p>
+<p class="project-number">项目编号 E4401002701507101001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="candidates" data-region="广州市" data-search="广台高速公路开平至台山段桩基抽芯与无损检测服务jc-zjcx2中标候选人公示 e4401002701507099001 广东省公共资源交易平台 广州市 中标候选人公示 广东省政府还贷高速公路管理中心 " data-index="97">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=efc020e1-a186-4ea4-aef3-c5033d3ede7e-3C51&amp;projectCode=E4401002701507099001&amp;bizCode=3C51&amp;siteCode=440100&amp;publishDate=20261219000000&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A03" target="_blank" rel="noopener noreferrer">广台高速公路开平至台山段桩基抽芯与无损检测服务JC-ZJCX2中标候选人公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 公路</p>
+<p class="project-number">项目编号 E4401002701507099001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="candidates" data-region="广州市" data-search="广台高速公路开平至台山段桩基抽芯与无损检测服务jc-zjcx1中标候选人公示 e4401002701507099001 广东省公共资源交易平台 广州市 中标候选人公示 广东省政府还贷高速公路管理中心 " data-index="98">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=a574ea7c-30c4-4286-b313-13160a6a687d-3C51&amp;projectCode=E4401002701507099001&amp;bizCode=3C51&amp;siteCode=440100&amp;publishDate=20261219000000&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A03" target="_blank" rel="noopener noreferrer">广台高速公路开平至台山段桩基抽芯与无损检测服务JC-ZJCX1中标候选人公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 公路</p>
+<p class="project-number">项目编号 E4401002701507099001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="汕尾市" data-search="陆河县公立幼儿园补短板建设项目（陆河县中心幼儿园）工程监理评标报告 x44150001420000xv0xv 广东省公共资源交易平台 汕尾市 评标报告 陆河县代建项目事务中心 " data-index="99">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=8e0ea5d805b540ffa08e9ebf33cec71f&amp;projectCode=X44150001420000xv0xv&amp;bizCode=3C42&amp;siteCode=441500&amp;publishDate=20261219000000&amp;source=%E6%B1%95%E5%B0%BE%E5%B8%82%E5%85%AC%E5%85%B1%E8%B5%84%E6%BA%90%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A01" target="_blank" rel="noopener noreferrer">陆河县公立幼儿园补短板建设项目（陆河县中心幼儿园）工程监理评标报告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">汕尾市 · 房屋建筑</p>
+<p class="project-number">项目编号 X44150001420000xv0xv</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="云浮市" data-search="2026年度云浮市罗定市高标准农田建设项目施工评标报告 x44530009090001a01a0 广东省公共资源交易平台 云浮市 评标报告 罗定市农业农村局 " data-index="100">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=8a31350007d641279a3852768c118771&amp;projectCode=X44530009090001a01a0&amp;bizCode=3C42&amp;siteCode=445300&amp;publishDate=20261219000000&amp;source=%E4%BA%91%E6%B5%AE%E5%B8%82%E5%85%AC%E5%85%B1%E8%B5%84%E6%BA%90%E4%BA%A4%E6%98%93%E6%9C%8D%E5%8A%A1%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A99" target="_blank" rel="noopener noreferrer">2026年度云浮市罗定市高标准农田建设项目施工评标报告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">云浮市 · 其他工程</p>
+<p class="project-number">项目编号 X44530009090001a01a0</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="tender" data-region="肇庆市" data-search="肇庆高新区龙王庙水库排洪渠南堤整治工程（施工） e4412010813001745001 广东省公共资源交易平台 肇庆市 招标公告与资格预审公告 肇庆高新技术产业开发区堤围管理处 " data-index="101">
+<div class="notice-heading"><span class="badge tender">招标公告</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=f674f11a-955d-4a56-b589-d2cbfb720023-3C14&amp;projectCode=E4412010813001745001&amp;bizCode=3C14&amp;siteCode=441200&amp;publishDate=20261219000000&amp;source=%E8%82%87%E5%BA%86%E5%B8%82%E5%85%AC%E5%85%B1%E8%B5%84%E6%BA%90%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A07" target="_blank" rel="noopener noreferrer">肇庆高新区龙王庙水库排洪渠南堤整治工程（施工）</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">肇庆市 · 水利</p>
+<p class="project-number">项目编号 E4412010813001745001</p>
+<dl><div><dt>最高限价</dt><dd>437.470767万元</dd></div></dl></article><article class="notice" data-source="广东省公共资源交易平台" data-category="tender" data-region="广州市" data-search="知识城凤湖、凤山、凤美安置小区基础设施及人居环境提升项目监理招标公告-知识城凤湖 e4401002701507265001 广东省公共资源交易平台 广州市 招标公告与资格预审公告 中新广州知识城财政投资建设项目管理中心 " data-index="102">
+<div class="notice-heading"><span class="badge tender">招标公告</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=9b26fcde-c885-481d-b2eb-9030b7781365-3C14&amp;projectCode=E4401002701507265001&amp;bizCode=3C14&amp;siteCode=440100&amp;publishDate=20261219000000&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A01" target="_blank" rel="noopener noreferrer">知识城凤湖、凤山、凤美安置小区基础设施及人居环境提升项目监理招标公告-知识城凤湖</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 房屋建筑</p>
+<p class="project-number">项目编号 E4401002701507265001</p>
+<dl><div><dt>最高限价</dt><dd>94.137971</dd></div></dl></article><article class="notice" data-source="广东省公共资源交易平台" data-category="tender" data-region="广州市" data-search="广州人才公园（一期）建设工程（标段一）施工招标公告-广州人才公园（一期）建设工程 e4401002701507564001 广东省公共资源交易平台 广州市 招标公告与资格预审公告 广州市天河区绿化管理中心 " data-index="103">
+<div class="notice-heading"><span class="badge tender">招标公告</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=207c97c2-f518-4323-b770-ddb2dd1e868b-3C14&amp;projectCode=E4401002701507564001&amp;bizCode=3C14&amp;siteCode=440100&amp;publishDate=20261219000000&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A97" target="_blank" rel="noopener noreferrer">广州人才公园（一期）建设工程（标段一）施工招标公告-广州人才公园（一期）建设工程</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 园林绿化工程</p>
+<p class="project-number">项目编号 E4401002701507564001</p>
+<dl><div><dt>最高限价</dt><dd>10394.738551</dd></div></dl></article><article class="notice" data-source="广东省公共资源交易平台" data-category="tender" data-region="广州市" data-search="番禺区市政给水主干管更新改造工程（第一批、第二批）勘察及初步设计招标公告-番禺区市政给水主干管更新改造工程（第一批） e4401002701507549001 广东省公共资源交易平台 广州市 招标公告与资格预审公告 广州市番禺水务股份有限公司 " data-index="104">
+<div class="notice-heading"><span class="badge tender">招标公告</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=98ac8b4a-9904-4e34-a9a6-c9de0ef26e52-3C14&amp;projectCode=E4401002701507549001&amp;bizCode=3C14&amp;siteCode=440100&amp;publishDate=20261219000000&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A07" target="_blank" rel="noopener noreferrer">番禺区市政给水主干管更新改造工程（第一批、第二批）勘察及初步设计招标公告-番禺区市政给水主干管更新改造工程（第一批）</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 水利</p>
+<p class="project-number">项目编号 E4401002701507549001</p>
+<dl><div><dt>最高限价</dt><dd>1256.210000</dd></div></dl></article><article class="notice" data-source="广东省公共资源交易平台" data-category="candidates" data-region="广州市" data-search="中心城区内街管网改造工程（片区一）（泰宁大街等6子项）施工总承包（标段三：海联路片）（第二次招标）中标候选人公示 e4401002701506821001 广东省公共资源交易平台 广州市 中标候选人公示 广州市自来水有限公司 " data-index="105">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=45540591-024b-4da3-a104-ad3711fc73e1-3C51&amp;projectCode=E4401002701506821001&amp;bizCode=3C51&amp;siteCode=440100&amp;publishDate=20261219000000&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A07" target="_blank" rel="noopener noreferrer">中心城区内街管网改造工程（片区一）（泰宁大街等6子项）施工总承包（标段三：海联路片）（第二次招标）中标候选人公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 水利</p>
+<p class="project-number">项目编号 E4401002701506821001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="candidates" data-region="广州市" data-search="滨湖路二期（雅瑶桥-新街大道）工程第三方检测监测中标候选人公示 e4401002701506676001 广东省公共资源交易平台 广州市 中标候选人公示 广州市花都区道路交通基础设施建设管理中心 " data-index="106">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=239a20fc-263d-41bf-8598-4f9b6dc9dcdb-3C51&amp;projectCode=E4401002701506676001&amp;bizCode=3C51&amp;siteCode=440100&amp;publishDate=20261219000000&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A02" target="_blank" rel="noopener noreferrer">滨湖路二期（雅瑶桥-新街大道）工程第三方检测监测中标候选人公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 市政</p>
+<p class="project-number">项目编号 E4401002701506676001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="candidates" data-region="广州市" data-search="杨屋路道路改造工程施工总承包中标候选人公示 e4401002701507032001 广东省公共资源交易平台 广州市 中标候选人公示 广州市花都区道路交通基础设施建设管理中心 " data-index="107">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=78006d44-01de-4f5a-9883-e98fbfdaadca-3C51&amp;projectCode=E4401002701507032001&amp;bizCode=3C51&amp;siteCode=440100&amp;publishDate=20261219000000&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A02" target="_blank" rel="noopener noreferrer">杨屋路道路改造工程施工总承包中标候选人公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 市政</p>
+<p class="project-number">项目编号 E4401002701507032001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="candidates" data-region="广州市" data-search="广东工业大学大学城校区生活西区学生宿舍项目勘察设计中标候选人公示 e4401002701506679001 广东省公共资源交易平台 广州市 中标候选人公示 广东省代建项目管理局 " data-index="108">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=9cc22717-49fc-440d-981e-54a09c044087-3C51&amp;projectCode=E4401002701506679001&amp;bizCode=3C51&amp;siteCode=440100&amp;publishDate=20261219000000&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A01" target="_blank" rel="noopener noreferrer">广东工业大学大学城校区生活西区学生宿舍项目勘察设计中标候选人公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 房屋建筑</p>
+<p class="project-number">项目编号 E4401002701506679001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="candidates" data-region="广州市" data-search="广州南站商务区石北围东晓南放射线辅路施工总承包（标段一）中标候选人公示 e4401002701507037001 广东省公共资源交易平台 广州市 中标候选人公示 广州新中轴建设有限公司 " data-index="109">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=f52eba3f-c0de-4751-822f-e3a6cb6e8f0f-3C51&amp;projectCode=E4401002701507037001&amp;bizCode=3C51&amp;siteCode=440100&amp;publishDate=20261219000000&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A02" target="_blank" rel="noopener noreferrer">广州南站商务区石北围东晓南放射线辅路施工总承包（标段一）中标候选人公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 市政</p>
+<p class="project-number">项目编号 E4401002701507037001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="candidates" data-region="广州市" data-search="南沙区城市治理数据融合应用设施项目-管网建设第一期监理中标候选人公示 e4401002701507175001 广东省公共资源交易平台 广州市 中标候选人公示 广州南沙智慧城市大数据有限公司 " data-index="110">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=5a8876ea-be83-40f7-823c-41935fe43427-3C51&amp;projectCode=E4401002701507175001&amp;bizCode=3C51&amp;siteCode=440100&amp;publishDate=20261219000000&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A99" target="_blank" rel="noopener noreferrer">南沙区城市治理数据融合应用设施项目-管网建设第一期监理中标候选人公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 其他工程</p>
+<p class="project-number">项目编号 E4401002701507175001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="candidates" data-region="广州市" data-search="广台高速公路开平至台山段桩基抽芯与无损检测服务jc-zjws1中标候选人公示 e4401002701507099001 广东省公共资源交易平台 广州市 中标候选人公示 广东省政府还贷高速公路管理中心 " data-index="111">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=0484abd9-3a1e-4c85-9d36-93db875c396b-3C51&amp;projectCode=E4401002701507099001&amp;bizCode=3C51&amp;siteCode=440100&amp;publishDate=20261219000000&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A03" target="_blank" rel="noopener noreferrer">广台高速公路开平至台山段桩基抽芯与无损检测服务JC-ZJWS1中标候选人公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 公路</p>
+<p class="project-number">项目编号 E4401002701507099001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="candidates" data-region="广州市" data-search="永安路（上溶街-芙蓉大道）工程、规划纵二路（永安路-东边村西成社）工程建设项目工程监理中标候选人公示 e4401002701507064001 广东省公共资源交易平台 广州市 中标候选人公示 广州市花都区道路交通基础设施建设管理中心 " data-index="112">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=1cf005b3-f3e5-4a1d-a66b-9939775f85bb-3C51&amp;projectCode=E4401002701507064001&amp;bizCode=3C51&amp;siteCode=440100&amp;publishDate=20261219000000&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A02" target="_blank" rel="noopener noreferrer">永安路（上溶街-芙蓉大道）工程、规划纵二路（永安路-东边村西成社）工程建设项目工程监理中标候选人公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 市政</p>
+<p class="project-number">项目编号 E4401002701507064001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="candidates" data-region="广州市" data-search="广州从化区禾仓村城中村改造项目姓龙围复建安置房及周边相邻地块土壤污染状况调查服务中标候选人公示 e4401002701507143001 广东省公共资源交易平台 广州市 中标候选人公示 广州从投城市更新有限公司 " data-index="113">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=dc6eeca3-f45c-4023-a444-4d46ff3756d8-3C51&amp;projectCode=E4401002701507143001&amp;bizCode=3C51&amp;siteCode=440100&amp;publishDate=20261219000000&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A01" target="_blank" rel="noopener noreferrer">广州从化区禾仓村城中村改造项目姓龙围复建安置房及周边相邻地块土壤污染状况调查服务中标候选人公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 房屋建筑</p>
+<p class="project-number">项目编号 E4401002701507143001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="candidates" data-region="肇庆市" data-search="四会市养老设施提质扩容项目（设计）定标候选人公示 e4412010813001730001 广东省公共资源交易平台 肇庆市 中标候选人公示 四会市汇康养老产业发展有限公司 " data-index="114">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=a00bb3c9-e996-4cc6-9e55-ecbaf058ff2c-3C51&amp;projectCode=E4412010813001730001&amp;bizCode=3C51&amp;siteCode=441200&amp;publishDate=20261219000000&amp;source=%E8%82%87%E5%BA%86%E5%B8%82%E5%85%AC%E5%85%B1%E8%B5%84%E6%BA%90%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A01" target="_blank" rel="noopener noreferrer">四会市养老设施提质扩容项目（设计）定标候选人公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">肇庆市 · 房屋建筑</p>
+<p class="project-number">项目编号 E4412010813001730001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="tender" data-region="广州市" data-search="番禺兴发里（基坑支护和土方开挖工程）施工招标公告-番禺兴发里（基坑支护和土方开挖工程） e4401002701507538001 广东省公共资源交易平台 广州市 招标公告与资格预审公告 广州番禺产投建设管理有限公司 " data-index="115">
+<div class="notice-heading"><span class="badge tender">招标公告</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=d1c682fc-30d9-467c-90d8-ebecc65caa6f-3C14&amp;projectCode=E4401002701507538001&amp;bizCode=3C14&amp;siteCode=440100&amp;publishDate=20261219000000&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A01" target="_blank" rel="noopener noreferrer">番禺兴发里（基坑支护和土方开挖工程）施工招标公告-番禺兴发里（基坑支护和土方开挖工程）</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 房屋建筑</p>
+<p class="project-number">项目编号 E4401002701507538001</p>
+<dl><div><dt>最高限价</dt><dd>11749.708707</dd></div></dl></article><article class="notice" data-source="广东省公共资源交易平台" data-category="candidates" data-region="广州市" data-search="滨湖路二期（雅瑶桥-新街大道）工程监理中标候选人公示 e4401002701506616001 广东省公共资源交易平台 广州市 中标候选人公示 广州市花都区道路交通基础设施建设管理中心 " data-index="116">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=f18398fb-8a57-4f11-82cf-0b0c822a8ee0-3C51&amp;projectCode=E4401002701506616001&amp;bizCode=3C51&amp;siteCode=440100&amp;publishDate=20261219000000&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A02" target="_blank" rel="noopener noreferrer">滨湖路二期（雅瑶桥-新街大道）工程监理中标候选人公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 市政</p>
+<p class="project-number">项目编号 E4401002701506616001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="candidates" data-region="广州市" data-search="国家林业和草原局穿山甲保护研究中心项目永久用电工程施工中标候选人及中标结果公示 e4401002701507016001 广东省公共资源交易平台 广州市 中标候选人公示 广东省野生动物监测救护中心 " data-index="117">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=84f73623-ba7f-4543-885f-9ef413048496-3C51&amp;projectCode=E4401002701507016001&amp;bizCode=3C51&amp;siteCode=440100&amp;publishDate=20261219000000&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A01" target="_blank" rel="noopener noreferrer">国家林业和草原局穿山甲保护研究中心项目永久用电工程施工中标候选人及中标结果公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 房屋建筑</p>
+<p class="project-number">项目编号 E4401002701507016001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="candidates" data-region="广州市" data-search="横沥岛尖54班学校新建高中分校区项目勘察及初步设计中标候选人公示 e4401002701507140001 广东省公共资源交易平台 广州市 中标候选人公示 广州市南沙新区明珠湾开发建设管理局 " data-index="118">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=883d096b-7235-4e51-99ac-f36af52e69ad-3C51&amp;projectCode=E4401002701507140001&amp;bizCode=3C51&amp;siteCode=440100&amp;publishDate=20261219000000&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A01" target="_blank" rel="noopener noreferrer">横沥岛尖54班学校新建高中分校区项目勘察及初步设计中标候选人公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 房屋建筑</p>
+<p class="project-number">项目编号 E4401002701507140001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="candidates" data-region="广州市" data-search="百寿路（三东大道-花都大道）工程勘察设计中标候选人公示 e4401002701506978001 广东省公共资源交易平台 广州市 中标候选人公示 广州市花都区道路交通基础设施建设管理中心 " data-index="119">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=267c65bf-1dd9-4bb9-bc2c-688da3da06b5-3C51&amp;projectCode=E4401002701506978001&amp;bizCode=3C51&amp;siteCode=440100&amp;publishDate=20261219000000&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A02" target="_blank" rel="noopener noreferrer">百寿路（三东大道-花都大道）工程勘察设计中标候选人公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 市政</p>
+<p class="project-number">项目编号 E4401002701506978001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="candidates" data-region="广州市" data-search="庆盛片区新建学校项目勘察、方案及初步设计中标候选人公示 e4401002701507146001 广东省公共资源交易平台 广州市 中标候选人公示 广州市南沙新区产业园区开发建设管理局 " data-index="120">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=7673c570-e60d-4f35-ba04-f83df28a144d-3C51&amp;projectCode=E4401002701507146001&amp;bizCode=3C51&amp;siteCode=440100&amp;publishDate=20261219000000&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A01" target="_blank" rel="noopener noreferrer">庆盛片区新建学校项目勘察、方案及初步设计中标候选人公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 房屋建筑</p>
+<p class="project-number">项目编号 E4401002701507146001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="candidates" data-region="广州市" data-search="红棉大道东二地块水渠升级改造工程施工图设计施工总承包中标候选人公示 e4401002701504257001 广东省公共资源交易平台 广州市 中标候选人公示 广州市花都汽车城管理委员会 " data-index="121">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=7b35f624-7de5-41fe-8c6b-61f47d270697-3C51&amp;projectCode=E4401002701504257001&amp;bizCode=3C51&amp;siteCode=440100&amp;publishDate=20261219000000&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A02" target="_blank" rel="noopener noreferrer">红棉大道东二地块水渠升级改造工程施工图设计施工总承包中标候选人公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 市政</p>
+<p class="project-number">项目编号 E4401002701504257001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="candidates" data-region="广州市" data-search="广州市白云区萧岗村城中村改造项目第一片区第一阶段管线迁改工程设计施工总承包（epc）-给排水中标候选人公示 e4401002701506951001 广东省公共资源交易平台 广州市 中标候选人公示 广州市建设工程拆迁有限公司 " data-index="122">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=a79b63e6-6f43-4d5e-9675-372dceb243c4-3C51&amp;projectCode=E4401002701506951001&amp;bizCode=3C51&amp;siteCode=440100&amp;publishDate=20261219000000&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A02" target="_blank" rel="noopener noreferrer">广州市白云区萧岗村城中村改造项目第一片区第一阶段管线迁改工程设计施工总承包（EPC）-给排水中标候选人公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 市政</p>
+<p class="project-number">项目编号 E4401002701506951001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="tender" data-region="清远市" data-search="乐广高速公路(南段)英红服务区提质升级工程招标招标公告-乐广高速公路(南段)英红服务区提质升级工程招标 e4401002701507063001 广东省公共资源交易平台 清远市 招标公告与资格预审公告 广东广乐高速公路有限公司 " data-index="123">
+<div class="notice-heading"><span class="badge tender">招标公告</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=9f600377-6b0e-48e2-932d-f6063c25cc11-3C14&amp;projectCode=E4401002701507063001&amp;bizCode=3C14&amp;siteCode=441800&amp;publishDate=20261219000000&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A03" target="_blank" rel="noopener noreferrer">乐广高速公路(南段)英红服务区提质升级工程招标招标公告-乐广高速公路(南段)英红服务区提质升级工程招标</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">清远市 · 公路</p>
+<p class="project-number">项目编号 E4401002701507063001</p>
+<dl><div><dt>最高限价</dt><dd>3219.449900</dd></div></dl></article><article class="notice" data-source="广东省公共资源交易平台" data-category="candidates" data-region="云浮市" data-search="2026年度云浮市罗定市高标准农田建设项目施工中标候选人公示 x44530009090001a01a0 广东省公共资源交易平台 云浮市 中标候选人公示 罗定市农业农村局 " data-index="124">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=3ebb2e98444f428fa672303f2ef1d2ae&amp;projectCode=X44530009090001a01a0&amp;bizCode=3C51&amp;siteCode=445300&amp;publishDate=20261219000000&amp;source=%E4%BA%91%E6%B5%AE%E5%B8%82%E5%85%AC%E5%85%B1%E8%B5%84%E6%BA%90%E4%BA%A4%E6%98%93%E6%9C%8D%E5%8A%A1%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A99" target="_blank" rel="noopener noreferrer">2026年度云浮市罗定市高标准农田建设项目施工中标候选人公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">云浮市 · 其他工程</p>
+<p class="project-number">项目编号 X44530009090001a01a0</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="candidates" data-region="广州市" data-search="2026年度汕尾市陆丰市高标准农田建设项目2中标候选人公示 e4401002701506935001 广东省公共资源交易平台 广州市 中标候选人公示 陆丰市农业农村局（陆丰市乡村振兴局） " data-index="125">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=33c2879e-517a-4a4d-b422-f5e251efd60e-3C51&amp;projectCode=E4401002701506935001&amp;bizCode=3C51&amp;siteCode=440100&amp;publishDate=20261219000000&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A07" target="_blank" rel="noopener noreferrer">2026年度汕尾市陆丰市高标准农田建设项目2中标候选人公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 水利</p>
+<p class="project-number">项目编号 E4401002701506935001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="candidates" data-region="广州市" data-search="新台高速公路大江停车区工程施工中标候选人公示 e4401002701506859001 广东省公共资源交易平台 广州市 中标候选人公示 广东省高速公路有限公司台山分公司 " data-index="126">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=554262b3-17ad-4a6b-a2ae-179b687d4d37-3C51&amp;projectCode=E4401002701506859001&amp;bizCode=3C51&amp;siteCode=440100&amp;publishDate=20261219000000&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A03" target="_blank" rel="noopener noreferrer">新台高速公路大江停车区工程施工中标候选人公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 公路</p>
+<p class="project-number">项目编号 E4401002701506859001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="candidates" data-region="广州市" data-search="滨湖路二期（雅瑶桥-新街大道）工程施工总承包中标候选人公示 e4401002701507086001 广东省公共资源交易平台 广州市 中标候选人公示 广州市花都区道路交通基础设施建设管理中心 " data-index="127">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=d889cc99-1b82-4ea6-93b4-981df8703284-3C51&amp;projectCode=E4401002701507086001&amp;bizCode=3C51&amp;siteCode=440100&amp;publishDate=20261219000000&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A02" target="_blank" rel="noopener noreferrer">滨湖路二期（雅瑶桥-新街大道）工程施工总承包中标候选人公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 市政</p>
+<p class="project-number">项目编号 E4401002701507086001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="candidates" data-region="广州市" data-search="黄沙水产市场旧址升级改造项目勘察设计中标候选人公示 e4401002701505603001 广东省公共资源交易平台 广州市 中标候选人公示 广州港集团有限公司 " data-index="128">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=c97e039a-2e9f-4740-a023-afb471300a58-3C51&amp;projectCode=E4401002701505603001&amp;bizCode=3C51&amp;siteCode=440100&amp;publishDate=20261219000000&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A01" target="_blank" rel="noopener noreferrer">黄沙水产市场旧址升级改造项目勘察设计中标候选人公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 房屋建筑</p>
+<p class="project-number">项目编号 E4401002701505603001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="candidates" data-region="广州市" data-search="广州市白云区萧岗村城中村改造项目第一片区二期安置地块项目（ab2803044安置地块）检验监测服务中标候选人公示 e4401002701506943001 广东省公共资源交易平台 广州市 中标候选人公示 广州云成投资发展有限公司 " data-index="129">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=ba447e69-8219-4307-afb6-cbfa0c37df57-3C51&amp;projectCode=E4401002701506943001&amp;bizCode=3C51&amp;siteCode=440100&amp;publishDate=20261219000000&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A01" target="_blank" rel="noopener noreferrer">广州市白云区萧岗村城中村改造项目第一片区二期安置地块项目（AB2803044安置地块）检验监测服务中标候选人公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 房屋建筑</p>
+<p class="project-number">项目编号 E4401002701506943001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="candidates" data-region="广州市" data-search="太平镇农村桥梁建设及改造工程中标候选人公示 e4401002701506424001 广东省公共资源交易平台 广州市 中标候选人公示 广州市从化区太平镇人民政府 " data-index="130">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=2f0e227e-d776-4f91-8c16-228d80166c79-3C51&amp;projectCode=E4401002701506424001&amp;bizCode=3C51&amp;siteCode=440100&amp;publishDate=20261219000000&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A03" target="_blank" rel="noopener noreferrer">太平镇农村桥梁建设及改造工程中标候选人公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 公路</p>
+<p class="project-number">项目编号 E4401002701506424001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="candidates" data-region="广州市" data-search="广东省公路建设有限公司所属南环段及博深高速公路重点路段增设照明设施项目施工jd2标中标候选人公示 e4401002701507010001 广东省公共资源交易平台 广州市 中标候选人公示 广东省公路建设有限公司南环段分公司 " data-index="131">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=95e0285d-77f5-4658-a9fb-9b51ea2d2b96-3C51&amp;projectCode=E4401002701507010001&amp;bizCode=3C51&amp;siteCode=440100&amp;publishDate=20261219000000&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A03" target="_blank" rel="noopener noreferrer">广东省公路建设有限公司所属南环段及博深高速公路重点路段增设照明设施项目施工JD2标中标候选人公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 公路</p>
+<p class="project-number">项目编号 E4401002701507010001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="candidates" data-region="广州市" data-search="广州港仓储运输有限公司20台套电动集装箱牵引车及半挂车购置项目中标候选人公示 e4401002701506933001 广东省公共资源交易平台 广州市 中标候选人公示 广州港仓储运输有限公司 " data-index="132">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=05b70b74-0db7-4b9e-92cd-b448250e3eea-3C51&amp;projectCode=E4401002701506933001&amp;bizCode=3C51&amp;siteCode=440100&amp;publishDate=20261219000000&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A03" target="_blank" rel="noopener noreferrer">广州港仓储运输有限公司20台套电动集装箱牵引车及半挂车购置项目中标候选人公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 公路</p>
+<p class="project-number">项目编号 E4401002701506933001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="candidates" data-region="广州市" data-search="广台高速公路开平至台山段桩基抽芯与无损检测服务jc-zjws2中标候选人公示 e4401002701507099001 广东省公共资源交易平台 广州市 中标候选人公示 广东省政府还贷高速公路管理中心 " data-index="133">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=66f39ccd-99ca-496b-b09a-0e2026a33bf7-3C51&amp;projectCode=E4401002701507099001&amp;bizCode=3C51&amp;siteCode=440100&amp;publishDate=20261219000000&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A03" target="_blank" rel="noopener noreferrer">广台高速公路开平至台山段桩基抽芯与无损检测服务JC-ZJWS2中标候选人公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 公路</p>
+<p class="project-number">项目编号 E4401002701507099001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="candidates" data-region="广州市" data-search="丹枫街（花卉大道-蓝楹街）工程、罗仙路（芙蓉大道-丹枫街）工程建设项目勘察设计中标候选人公示 e4401002701507025001 广东省公共资源交易平台 广州市 中标候选人公示 广州市花都区道路交通基础设施建设管理中心 " data-index="134">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=15370a68-428e-45f7-8acb-8f997a607c88-3C51&amp;projectCode=E4401002701507025001&amp;bizCode=3C51&amp;siteCode=440100&amp;publishDate=20261219000000&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A02" target="_blank" rel="noopener noreferrer">丹枫街（花卉大道-蓝楹街）工程、罗仙路（芙蓉大道-丹枫街）工程建设项目勘察设计中标候选人公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 市政</p>
+<p class="project-number">项目编号 E4401002701507025001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="consultation" data-region="肇庆市" data-search="2027年度肇庆新区市政设施维修和建设工程 441203-2026-01373 广东省公共资源交易平台 肇庆市 采购计划公告 肇庆市鼎湖区城市管理和综合执法局 " data-index="135">
+<div class="notice-heading"><span class="badge consultation">采购预告 / 意见征集</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/D?noticeId=8a7e9dd1a2871a8e01a28d8941e45458&amp;projectCode=441203-2026-01373&amp;bizCode=3812&amp;siteCode=441200&amp;publishDate=20261219170250&amp;source=%E5%B9%BF%E4%B8%9C%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD%E6%99%BA%E6%85%A7%E4%BA%91%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD&amp;classify=" target="_blank" rel="noopener noreferrer">2027年度肇庆新区市政设施维修和建设工程</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">肇庆市 · 政府采购</p>
+<p class="project-number">项目编号 441203-2026-01373</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="深圳市" data-search="【延续合同】光明区2024年度公办学校幼儿园食堂大宗食材批量集采集配合同公示 gmcg2024000157 广东省公共资源交易平台 深圳市 合同公告 深圳市光明区第十幼教集团容熙幼儿园 " data-index="136">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/D?noticeId=2f367b84-ed5e-4894-b05c-d155d6b303ed&amp;projectCode=GMCG2024000157&amp;bizCode=3881&amp;siteCode=440300&amp;publishDate=20261219163556&amp;source=%E6%B7%B1%E5%9C%B3%E4%BA%A4%E6%98%93%E9%9B%86%E5%9B%A2%E7%BB%9F%E4%B8%80%E8%BA%AB%E4%BB%BD%E8%AE%A4%E8%AF%81%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD&amp;classify=" target="_blank" rel="noopener noreferrer">【延续合同】光明区2024年度公办学校幼儿园食堂大宗食材批量集采集配合同公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">深圳市 · 政府采购</p>
+<p class="project-number">项目编号 GMCG2024000157</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="广州市" data-search="广州市花都区人民政府新华街道办事处2026年新华街箱房式生活垃圾投放点采购项目的合同公告 hdzb-gs2026009 广东省公共资源交易平台 广州市 合同公告 广州市花都区人民政府新华街道办事处 " data-index="137">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/D?noticeId=8a7ea73fa07516d901a28d6cb03b5ab&amp;projectCode=HDZB-GS2026009&amp;bizCode=3881&amp;siteCode=440100&amp;publishDate=20261219163040&amp;source=%E5%B9%BF%E4%B8%9C%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD%E6%99%BA%E6%85%A7%E4%BA%91%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD&amp;classify=" target="_blank" rel="noopener noreferrer">广州市花都区人民政府新华街道办事处2026年新华街箱房式生活垃圾投放点采购项目的合同公告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 政府采购</p>
+<p class="project-number">项目编号 HDZB-GS2026009</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="results" data-region="深圳市" data-search="深圳歌剧院空间一体化运营及内容运营综合咨询中标（成交）结果公告 szdl2026001980 广东省公共资源交易平台 深圳市 中标（成交）结果公告 深圳市文化广电旅游体育局 " data-index="138">
+<div class="notice-heading"><span class="badge results">中标 / 成交结果</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/D?noticeId=59ac2e13-10fa-46b1-9ea2-fadb172636df&amp;projectCode=SZDL2026001980&amp;bizCode=3871&amp;siteCode=440300&amp;publishDate=20261219162109&amp;source=%E6%B7%B1%E5%9C%B3%E4%BA%A4%E6%98%93%E9%9B%86%E5%9B%A2%E7%BB%9F%E4%B8%80%E8%BA%AB%E4%BB%BD%E8%AE%A4%E8%AF%81%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD&amp;classify=" target="_blank" rel="noopener noreferrer">深圳歌剧院空间一体化运营及内容运营综合咨询中标（成交）结果公告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">深圳市 · 政府采购</p>
+<p class="project-number">项目编号 SZDL2026001980</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="updates" data-region="深圳市" data-search="乐群楼外墙修缮工程（二期）（重新采购第1次）采购项目结果更正公告 szdl2026000907 广东省公共资源交易平台 深圳市 更正公告 深圳信息职业技术大学 " data-index="139">
+<div class="notice-heading"><span class="badge updates">变更 / 终止</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/D?noticeId=97676879-980e-4437-9940-5eaca9599b54&amp;projectCode=SZDL2026000907&amp;bizCode=38B1&amp;siteCode=440300&amp;publishDate=20261219151143&amp;source=%E6%B7%B1%E5%9C%B3%E4%BA%A4%E6%98%93%E9%9B%86%E5%9B%A2%E7%BB%9F%E4%B8%80%E8%BA%AB%E4%BB%BD%E8%AE%A4%E8%AF%81%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD&amp;classify=" target="_blank" rel="noopener noreferrer">乐群楼外墙修缮工程（二期）（重新采购第1次）采购项目结果更正公告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">深圳市 · 政府采购</p>
+<p class="project-number">项目编号 SZDL2026000907</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="consultation" data-region="汕尾市" data-search="陆河县自然资源局2026年12月至2027年01月政府采购意向 8a7edaeea287053501a28d11e8d152d7 广东省公共资源交易平台 汕尾市 采购意向公开  " data-index="140">
+<div class="notice-heading"><span class="badge consultation">采购预告 / 意见征集</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/D?noticeId=8a7edaeea287053501a28d11e8d152d7&amp;projectCode=8a7edaeea287053501a28d11e8d152d7&amp;bizCode=3811&amp;siteCode=441500&amp;publishDate=20261219145225&amp;source=%E5%B9%BF%E4%B8%9C%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD%E6%99%BA%E6%85%A7%E4%BA%91%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD&amp;classify=" target="_blank" rel="noopener noreferrer">陆河县自然资源局2026年12月至2027年01月政府采购意向</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">汕尾市 · 政府采购</p>
+<p class="project-number">项目编号 8a7edaeea287053501a28d11e8d152d7</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="深圳市" data-search="【延续合同】光明区2024年度公办学校幼儿园食堂大宗食材批量集采集配合同公示 gmcg2024000157 广东省公共资源交易平台 深圳市 合同公告 深圳市光明区第一幼教集团春熙幼儿园 " data-index="141">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/D?noticeId=1f2232ff-efcf-415c-97f8-3d24a3798e31&amp;projectCode=GMCG2024000157&amp;bizCode=3881&amp;siteCode=440300&amp;publishDate=20261219140007&amp;source=%E6%B7%B1%E5%9C%B3%E4%BA%A4%E6%98%93%E9%9B%86%E5%9B%A2%E7%BB%9F%E4%B8%80%E8%BA%AB%E4%BB%BD%E8%AE%A4%E8%AF%81%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD&amp;classify=" target="_blank" rel="noopener noreferrer">【延续合同】光明区2024年度公办学校幼儿园食堂大宗食材批量集采集配合同公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">深圳市 · 政府采购</p>
+<p class="project-number">项目编号 GMCG2024000157</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="results" data-region="肇庆市" data-search="江屯镇典型镇建设项目二期--综合网络升级优化项目结果公告 gddx-cg2026001 广东省公共资源交易平台 肇庆市 中标（成交）结果公告  " data-index="142">
+<div class="notice-heading"><span class="badge results">中标 / 成交结果</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/D?noticeId=8a7edc65a0750b8801a288f45d715ec1&amp;projectCode=GDDX-CG2026001&amp;bizCode=3871&amp;siteCode=441200&amp;publishDate=20261219132747&amp;source=%E5%B9%BF%E4%B8%9C%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD%E6%99%BA%E6%85%A7%E4%BA%91%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD&amp;classify=" target="_blank" rel="noopener noreferrer">江屯镇典型镇建设项目二期--综合网络升级优化项目结果公告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">肇庆市 · 政府采购</p>
+<p class="project-number">项目编号 GDDX-CG2026001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="updates" data-region="深圳市" data-search="关于深圳市宝安区人民医院整体改造工程（二期）4、6号楼物业管理服务项目的更正公告 bacg2026000411 广东省公共资源交易平台 深圳市 更正公告 深圳市宝安区人民医院 " data-index="143">
+<div class="notice-heading"><span class="badge updates">变更 / 终止</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/D?noticeId=a626a0b0-e142-4fe6-b740-d119bc329f65&amp;projectCode=BACG2026000411&amp;bizCode=38B1&amp;siteCode=440300&amp;publishDate=20261219131751&amp;source=%E6%B7%B1%E5%9C%B3%E4%BA%A4%E6%98%93%E9%9B%86%E5%9B%A2%E7%BB%9F%E4%B8%80%E8%BA%AB%E4%BB%BD%E8%AE%A4%E8%AF%81%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD&amp;classify=" target="_blank" rel="noopener noreferrer">关于深圳市宝安区人民医院整体改造工程（二期）4、6号楼物业管理服务项目的更正公告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">深圳市 · 政府采购</p>
+<p class="project-number">项目编号 BACG2026000411</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="深圳市" data-search="【初始合同】智能装备开发与集成等实验室升级改造（教学一体机）合同公示 szdl2026001860 广东省公共资源交易平台 深圳市 合同公告 深圳信息职业技术大学 " data-index="144">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/D?noticeId=c7b0b1e2-36c5-47ce-aed4-f4477e53173b&amp;projectCode=SZDL2026001860&amp;bizCode=3881&amp;siteCode=440300&amp;publishDate=20261219125317&amp;source=%E6%B7%B1%E5%9C%B3%E4%BA%A4%E6%98%93%E9%9B%86%E5%9B%A2%E7%BB%9F%E4%B8%80%E8%BA%AB%E4%BB%BD%E8%AE%A4%E8%AF%81%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD&amp;classify=" target="_blank" rel="noopener noreferrer">【初始合同】智能装备开发与集成等实验室升级改造（教学一体机）合同公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">深圳市 · 政府采购</p>
+<p class="project-number">项目编号 SZDL2026001860</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="results" data-region="深圳市" data-search="深圳北理莫斯科大学工业数据库与模型控制服务器竞价采购中标（成交）结果公告 szcg2026001747 广东省公共资源交易平台 深圳市 中标（成交）结果公告 深圳北理莫斯科大学 " data-index="145">
+<div class="notice-heading"><span class="badge results">中标 / 成交结果</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/D?noticeId=6a329259-31d1-4e20-a9a4-99270777f6f5&amp;projectCode=SZCG2026001747&amp;bizCode=3871&amp;siteCode=440300&amp;publishDate=20261219124942&amp;source=%E6%B7%B1%E5%9C%B3%E4%BA%A4%E6%98%93%E9%9B%86%E5%9B%A2%E7%BB%9F%E4%B8%80%E8%BA%AB%E4%BB%BD%E8%AE%A4%E8%AF%81%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD&amp;classify=" target="_blank" rel="noopener noreferrer">深圳北理莫斯科大学工业数据库与模型控制服务器竞价采购中标（成交）结果公告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">深圳市 · 政府采购</p>
+<p class="project-number">项目编号 SZCG2026001747</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="深圳市" data-search="基层监管所档案管理服务项目 szdl2026002094 广东省公共资源交易平台 深圳市 采购项目  " data-index="146">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/D?noticeId=3f988c33-0fb8-4ced-ab1a-c20f85312f61&amp;projectCode=SZDL2026002094&amp;bizCode=3831&amp;siteCode=440300&amp;publishDate=20261219123205&amp;source=%E6%B7%B1%E5%9C%B3%E4%BA%A4%E6%98%93%E9%9B%86%E5%9B%A2%E7%BB%9F%E4%B8%80%E8%BA%AB%E4%BB%BD%E8%AE%A4%E8%AF%81%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD&amp;classify=D03" target="_blank" rel="noopener noreferrer">基层监管所档案管理服务项目</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">深圳市 · 集中采购工程类</p>
+<p class="project-number">项目编号 SZDL2026002094</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="东莞市" data-search="东莞市东城街道公共服务办公室东莞市东城街道社区康园中心服务项目的合同公告 dccg2025141 广东省公共资源交易平台 东莞市 合同公告 东莞市东城街道公共服务办公室 " data-index="147">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/D?noticeId=8a7ea73fa07516d901a28c8dc1bd597&amp;projectCode=DCCG2025141&amp;bizCode=3881&amp;siteCode=441900&amp;publishDate=20261219122710&amp;source=%E5%B9%BF%E4%B8%9C%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD%E6%99%BA%E6%85%A7%E4%BA%91%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD&amp;classify=" target="_blank" rel="noopener noreferrer">东莞市东城街道公共服务办公室东莞市东城街道社区康园中心服务项目的合同公告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">东莞市 · 政府采购</p>
+<p class="project-number">项目编号 DCCG2025141</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="consultation" data-region="韶关市" data-search="粤北人民医院2026年12月至2027年01月政府采购意向 8a7ebe06a286d7a401a28c8562e45e6e 广东省公共资源交易平台 韶关市 采购意向公开  " data-index="148">
+<div class="notice-heading"><span class="badge consultation">采购预告 / 意见征集</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/D?noticeId=8a7ebe06a286d7a401a28c8562e45e6e&amp;projectCode=8a7ebe06a286d7a401a28c8562e45e6e&amp;bizCode=3811&amp;siteCode=440200&amp;publishDate=20261219122500&amp;source=%E5%B9%BF%E4%B8%9C%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD%E6%99%BA%E6%85%A7%E4%BA%91%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD&amp;classify=" target="_blank" rel="noopener noreferrer">粤北人民医院2026年12月至2027年01月政府采购意向</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">韶关市 · 政府采购</p>
+<p class="project-number">项目编号 8a7ebe06a286d7a401a28c8562e45e6e</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="tender" data-region="深圳市" data-search="基层监管所档案管理服务项目招标公告 szdl2026002094 广东省公共资源交易平台 深圳市 资格预审公告 深圳市市场监督管理局龙岗监管局 " data-index="149">
+<div class="notice-heading"><span class="badge tender">招标公告</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/D?noticeId=9d21e134-a0b8-421f-bf36-b2adc3524a37&amp;projectCode=SZDL2026002094&amp;bizCode=3822&amp;siteCode=440300&amp;publishDate=20261219122446&amp;source=%E6%B7%B1%E5%9C%B3%E4%BA%A4%E6%98%93%E9%9B%86%E5%9B%A2%E7%BB%9F%E4%B8%80%E8%BA%AB%E4%BB%BD%E8%AE%A4%E8%AF%81%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD&amp;classify=D03" target="_blank" rel="noopener noreferrer">基层监管所档案管理服务项目招标公告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">深圳市 · 集中采购工程类</p>
+<p class="project-number">项目编号 SZDL2026002094</p>
+<dl><div><dt>申请截止</dt><dd>2026-12-30 10:00</dd></div><div><dt>预算金额</dt><dd>2370000.000000；人民币2,370,000.00元</dd></div><div><dt>最高限价</dt><dd>人民币2,370,000.00元</dd></div></dl></article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="东莞市" data-search="东莞市厚街医院（东莞市应急医院）东莞市厚街医院（东莞市应急医院） 认知中心数字化技术服务项目的合同公告 441900029-2026-00872 广东省公共资源交易平台 东莞市 合同公告 东莞市厚街医院（东莞市应急医院） " data-index="150">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/D?noticeId=8a7ea73fa07516d901a28c704ed9593&amp;projectCode=441900029-2026-00872&amp;bizCode=3881&amp;siteCode=441900&amp;publishDate=20261219115500&amp;source=%E5%B9%BF%E4%B8%9C%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD%E6%99%BA%E6%85%A7%E4%BA%91%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD&amp;classify=" target="_blank" rel="noopener noreferrer">东莞市厚街医院（东莞市应急医院）东莞市厚街医院（东莞市应急医院） 认知中心数字化技术服务项目的合同公告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">东莞市 · 政府采购</p>
+<p class="project-number">项目编号 441900029-2026-00872</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="深圳市" data-search="现场检查辅助服务项目 szdl2026002112 广东省公共资源交易平台 深圳市 采购项目  " data-index="151">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/D?noticeId=d512b39e-dbc4-4c85-ab9c-70c41988b51c&amp;projectCode=SZDL2026002112&amp;bizCode=3831&amp;siteCode=440300&amp;publishDate=20261219114805&amp;source=%E6%B7%B1%E5%9C%B3%E4%BA%A4%E6%98%93%E9%9B%86%E5%9B%A2%E7%BB%9F%E4%B8%80%E8%BA%AB%E4%BB%BD%E8%AE%A4%E8%AF%81%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD&amp;classify=D03" target="_blank" rel="noopener noreferrer">现场检查辅助服务项目</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">深圳市 · 集中采购工程类</p>
+<p class="project-number">项目编号 SZDL2026002112</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="深圳市" data-search="食品领域业务辅助服务项目 szdl2026002111 广东省公共资源交易平台 深圳市 采购项目  " data-index="152">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/D?noticeId=d7b462da-8a3d-4f86-94fc-0a63b582ff6a&amp;projectCode=SZDL2026002111&amp;bizCode=3831&amp;siteCode=440300&amp;publishDate=20261219114805&amp;source=%E6%B7%B1%E5%9C%B3%E4%BA%A4%E6%98%93%E9%9B%86%E5%9B%A2%E7%BB%9F%E4%B8%80%E8%BA%AB%E4%BB%BD%E8%AE%A4%E8%AF%81%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD&amp;classify=D03" target="_blank" rel="noopener noreferrer">食品领域业务辅助服务项目</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">深圳市 · 集中采购工程类</p>
+<p class="project-number">项目编号 SZDL2026002111</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="tender" data-region="深圳市" data-search="现场检查辅助服务项目招标公告 szdl2026002112 广东省公共资源交易平台 深圳市 资格预审公告 深圳市市场监督管理局龙岗监管局 " data-index="153">
+<div class="notice-heading"><span class="badge tender">招标公告</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/D?noticeId=cf523638-a4e9-4916-94a5-b06c11599446&amp;projectCode=SZDL2026002112&amp;bizCode=3822&amp;siteCode=440300&amp;publishDate=20261219114632&amp;source=%E6%B7%B1%E5%9C%B3%E4%BA%A4%E6%98%93%E9%9B%86%E5%9B%A2%E7%BB%9F%E4%B8%80%E8%BA%AB%E4%BB%BD%E8%AE%A4%E8%AF%81%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD&amp;classify=D03" target="_blank" rel="noopener noreferrer">现场检查辅助服务项目招标公告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">深圳市 · 集中采购工程类</p>
+<p class="project-number">项目编号 SZDL2026002112</p>
+<dl><div><dt>申请截止</dt><dd>2026-12-30 08:30</dd></div><div><dt>预算金额</dt><dd>3213560.000000；3213560.00元</dd></div><div><dt>最高限价</dt><dd>3213560.00元</dd></div></dl></article><article class="notice" data-source="广东省公共资源交易平台" data-category="tender" data-region="深圳市" data-search="食品领域业务辅助服务项目招标公告 szdl2026002111 广东省公共资源交易平台 深圳市 资格预审公告 深圳市市场监督管理局龙岗监管局 " data-index="154">
+<div class="notice-heading"><span class="badge tender">招标公告</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/D?noticeId=0a2fb6aa-79ae-4d6d-b9de-6fbf6e6419ab&amp;projectCode=SZDL2026002111&amp;bizCode=3822&amp;siteCode=440300&amp;publishDate=20261219114615&amp;source=%E6%B7%B1%E5%9C%B3%E4%BA%A4%E6%98%93%E9%9B%86%E5%9B%A2%E7%BB%9F%E4%B8%80%E8%BA%AB%E4%BB%BD%E8%AE%A4%E8%AF%81%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD&amp;classify=D03" target="_blank" rel="noopener noreferrer">食品领域业务辅助服务项目招标公告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">深圳市 · 集中采购工程类</p>
+<p class="project-number">项目编号 SZDL2026002111</p>
+<dl><div><dt>申请截止</dt><dd>2026-12-30 13:30</dd></div><div><dt>预算金额</dt><dd>2183940.000000；2183940.00元</dd></div><div><dt>最高限价</dt><dd>2183940.00元</dd></div></dl></article><article class="notice" data-source="广东省公共资源交易平台" data-category="results" data-region="东莞市" data-search="寮步医院2027年电力市场化交易服务项目(三次)结果公告 441900019-2026-01052j 广东省公共资源交易平台 东莞市 中标（成交）结果公告 东莞市寮步医院 " data-index="155">
+<div class="notice-heading"><span class="badge results">中标 / 成交结果</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/D?noticeId=8a7e9deca13de6df01a28c444492557c&amp;projectCode=441900019-2026-01052J&amp;bizCode=3871&amp;siteCode=441900&amp;publishDate=20261219112550&amp;source=%E5%B9%BF%E4%B8%9C%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD%E6%99%BA%E6%85%A7%E4%BA%91%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD&amp;classify=" target="_blank" rel="noopener noreferrer">寮步医院2027年电力市场化交易服务项目(三次)结果公告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">东莞市 · 政府采购</p>
+<p class="project-number">项目编号 441900019-2026-01052J</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="深圳市" data-search="年报公示辅助督报宣传服务项目 szdl2026002096 广东省公共资源交易平台 深圳市 采购项目  " data-index="156">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/D?noticeId=e0bfb938-3498-4163-b9a5-18082d586c38&amp;projectCode=SZDL2026002096&amp;bizCode=3831&amp;siteCode=440300&amp;publishDate=20261219110005&amp;source=%E6%B7%B1%E5%9C%B3%E4%BA%A4%E6%98%93%E9%9B%86%E5%9B%A2%E7%BB%9F%E4%B8%80%E8%BA%AB%E4%BB%BD%E8%AE%A4%E8%AF%81%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD&amp;classify=D03" target="_blank" rel="noopener noreferrer">年报公示辅助督报宣传服务项目</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">深圳市 · 集中采购工程类</p>
+<p class="project-number">项目编号 SZDL2026002096</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="深圳市" data-search="年报公示辅助督报宣传服务项目招标公告 szdl2026002096 广东省公共资源交易平台 深圳市 资格预审公告 深圳市市场监督管理局龙岗监管局 " data-index="157">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/D?noticeId=142a5e1a-b5d8-464c-abaf-dd54f5502350&amp;projectCode=SZDL2026002096&amp;bizCode=3822&amp;siteCode=440300&amp;publishDate=20261219105855&amp;source=%E6%B7%B1%E5%9C%B3%E4%BA%A4%E6%98%93%E9%9B%86%E5%9B%A2%E7%BB%9F%E4%B8%80%E8%BA%AB%E4%BB%BD%E8%AE%A4%E8%AF%81%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD&amp;classify=D03" target="_blank" rel="noopener noreferrer">年报公示辅助督报宣传服务项目招标公告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">深圳市 · 集中采购工程类</p>
+<p class="project-number">项目编号 SZDL2026002096</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="深圳市" data-search="光明区2024年度公办学校幼儿园食堂大宗食材批量集采集配合同公示 gmcg2024000157 广东省公共资源交易平台 深圳市 合同公告 深圳市光明区玉律学校 " data-index="158">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/D?noticeId=a7d003ed-ec78-4d79-941f-96810b35c4af&amp;projectCode=GMCG2024000157&amp;bizCode=3881&amp;siteCode=440300&amp;publishDate=20261219101731&amp;source=%E6%B7%B1%E5%9C%B3%E4%BA%A4%E6%98%93%E9%9B%86%E5%9B%A2%E7%BB%9F%E4%B8%80%E8%BA%AB%E4%BB%BD%E8%AE%A4%E8%AF%81%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD&amp;classify=" target="_blank" rel="noopener noreferrer">光明区2024年度公办学校幼儿园食堂大宗食材批量集采集配合同公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">深圳市 · 政府采购</p>
+<p class="project-number">项目编号 GMCG2024000157</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="深圳市" data-search="【初始合同】光明区2024年度公办学校幼儿园食堂大宗食材批量集采集配合同公示 gmcg2024000157 广东省公共资源交易平台 深圳市 合同公告 深圳市光明区玉律学校 " data-index="159">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/D?noticeId=a9562877-f1c2-48eb-930f-94d7ba788ccd&amp;projectCode=GMCG2024000157&amp;bizCode=3881&amp;siteCode=440300&amp;publishDate=20261219092940&amp;source=%E6%B7%B1%E5%9C%B3%E4%BA%A4%E6%98%93%E9%9B%86%E5%9B%A2%E7%BB%9F%E4%B8%80%E8%BA%AB%E4%BB%BD%E8%AE%A4%E8%AF%81%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD&amp;classify=" target="_blank" rel="noopener noreferrer">【初始合同】光明区2024年度公办学校幼儿园食堂大宗食材批量集采集配合同公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">深圳市 · 政府采购</p>
+<p class="project-number">项目编号 GMCG2024000157</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="consultation" data-region="佛山市" data-search="广州中医药大学顺德医院附属勒流医院（佛山市顺德区勒流医院）2026年12月至2027年01月政府采购意向 8a7e9dd1a2871a8e01a28bbb56d24dd5 广东省公共资源交易平台 佛山市 采购意向公开  " data-index="160">
+<div class="notice-heading"><span class="badge consultation">采购预告 / 意见征集</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/D?noticeId=8a7e9dd1a2871a8e01a28bbb56d24dd5&amp;projectCode=8a7e9dd1a2871a8e01a28bbb56d24dd5&amp;bizCode=3811&amp;siteCode=440600&amp;publishDate=20261219084035&amp;source=%E5%B9%BF%E4%B8%9C%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD%E6%99%BA%E6%85%A7%E4%BA%91%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD&amp;classify=" target="_blank" rel="noopener noreferrer">广州中医药大学顺德医院附属勒流医院（佛山市顺德区勒流医院）2026年12月至2027年01月政府采购意向</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">佛山市 · 政府采购</p>
+<p class="project-number">项目编号 8a7e9dd1a2871a8e01a28bbb56d24dd5</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="consultation" data-region="东莞市" data-search="东莞市厚街医院（东莞市应急医院）安保服务项目 441900029-2026-01058 广东省公共资源交易平台 东莞市 采购计划公告 东莞市厚街医院（东莞市应急医院） " data-index="161">
+<div class="notice-heading"><span class="badge consultation">采购预告 / 意见征集</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/D?noticeId=8a7edaeea287053501a28ba7d8ee4ecc&amp;projectCode=441900029-2026-01058&amp;bizCode=3812&amp;siteCode=441900&amp;publishDate=20261219082715&amp;source=%E5%B9%BF%E4%B8%9C%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD%E6%99%BA%E6%85%A7%E4%BA%91%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD&amp;classify=" target="_blank" rel="noopener noreferrer">东莞市厚街医院（东莞市应急医院）安保服务项目</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">东莞市 · 政府采购</p>
+<p class="project-number">项目编号 441900029-2026-01058</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="深圳市" data-search="深圳市第二高级中学2027学年购买教育服务及宿舍管理服务项目 szcg2026001817 广东省公共资源交易平台 深圳市 采购项目  " data-index="162">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/D?noticeId=c971db65-6b3c-4ce8-975c-45053940d3d8&amp;projectCode=SZCG2026001817&amp;bizCode=3831&amp;siteCode=440300&amp;publishDate=20261219000005&amp;source=%E6%B7%B1%E5%9C%B3%E4%BA%A4%E6%98%93%E9%9B%86%E5%9B%A2%E7%BB%9F%E4%B8%80%E8%BA%AB%E4%BB%BD%E8%AE%A4%E8%AF%81%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD&amp;classify=D03" target="_blank" rel="noopener noreferrer">深圳市第二高级中学2027学年购买教育服务及宿舍管理服务项目</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">深圳市 · 集中采购工程类</p>
+<p class="project-number">项目编号 SZCG2026001817</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="深圳市" data-search="深圳市第二高级中学2027年宝安校区物业管理服务（1-6月） szcg2026001816 广东省公共资源交易平台 深圳市 采购项目  " data-index="163">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/D?noticeId=82f7b6e2-1c95-4ca3-b54c-febd62a0f2cf&amp;projectCode=SZCG2026001816&amp;bizCode=3831&amp;siteCode=440300&amp;publishDate=20261219000005&amp;source=%E6%B7%B1%E5%9C%B3%E4%BA%A4%E6%98%93%E9%9B%86%E5%9B%A2%E7%BB%9F%E4%B8%80%E8%BA%AB%E4%BB%BD%E8%AE%A4%E8%AF%81%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD&amp;classify=D03" target="_blank" rel="noopener noreferrer">深圳市第二高级中学2027年宝安校区物业管理服务（1-6月）</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">深圳市 · 集中采购工程类</p>
+<p class="project-number">项目编号 SZCG2026001816</p>
+</article><article class="notice" data-source="上海市公共资源交易平台" data-category="candidates" data-region="上海市" data-search="浦东新区周浦医院二期新建工程空调工程 e3100000151036746007 上海市公共资源交易平台 上海市 中标候选人公示  " data-index="164">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-12-19</time></div>
+<h2><a href="https://www.shggzy.com/jyxxgchx/9228472?cExt=eyJhbGciOiJIUzI1NiJ9.eyJwYXRoIjoiL3NlYXJjaC9xdWVyeUNvbnRlbnRzLmpodG1sIiwicGFnZU5vIjoxLCJleHAiOjE3OTk0Nzg1NzM4MDR9.v3WfRSveunjF5zx33JDnUS4tJX4bI6XuQhJfyn1Ma2A&amp;isIndex=" target="_blank" rel="noopener noreferrer">浦东新区周浦医院二期新建工程空调工程</a></h2><p class="source">上海市公共资源交易平台</p>
+<p class="metadata">上海市 · 工程建设</p>
+<p class="project-number">项目编号 e3100000151036746007</p>
+</article><article class="notice" data-source="上海市公共资源交易平台" data-category="purchase" data-region="上海市" data-search="2027年开填河（城市建设填堵水域）现场基础数据测量及跟踪评估的公开招标公告 310000000261020142629-00407664 上海市公共资源交易平台 上海市 采购公告  " data-index="165">
+<div class="notice-heading"><span class="badge purchase">采购公告</span><time>2026-12-19</time></div>
+<h2><a href="https://www.shggzy.com/jyxxzcgg/9228502?cExt=eyJhbGciOiJIUzI1NiJ9.eyJwYXRoIjoiL3NlYXJjaC9xdWVyeUNvbnRlbnRzLmpodG1sIiwicGFnZU5vIjoxLCJleHAiOjE3OTk0Nzg1NzQwODV9.Vr0nSR7cPYxbaxJdipX2LWiUm7SoXDH9hc4Holms9YQ&amp;isIndex=" target="_blank" rel="noopener noreferrer">2027年开填河（城市建设填堵水域）现场基础数据测量及跟踪评估的公开招标公告</a></h2><p class="source">上海市公共资源交易平台</p>
+<p class="metadata">上海市 · 政府采购</p>
+<p class="project-number">项目编号 310000000261020142629-00407664</p>
+</article><article class="notice" data-source="上海市公共资源交易平台" data-category="purchase" data-region="上海市" data-search="2027年热线工单回访测评和数据挖掘 的公开招标公告 310000000261020142632-00407649 上海市公共资源交易平台 上海市 采购公告  " data-index="166">
+<div class="notice-heading"><span class="badge purchase">采购公告</span><time>2026-12-19</time></div>
+<h2><a href="https://www.shggzy.com/jyxxzcgg/9228500?cExt=eyJhbGciOiJIUzI1NiJ9.eyJwYXRoIjoiL3NlYXJjaC9xdWVyeUNvbnRlbnRzLmpodG1sIiwicGFnZU5vIjoxLCJleHAiOjE3OTk0Nzg1NzQwODV9.Vr0nSR7cPYxbaxJdipX2LWiUm7SoXDH9hc4Holms9YQ&amp;isIndex=" target="_blank" rel="noopener noreferrer">2027年热线工单回访测评和数据挖掘 的公开招标公告</a></h2><p class="source">上海市公共资源交易平台</p>
+<p class="metadata">上海市 · 政府采购</p>
+<p class="project-number">项目编号 310000000261020142632-00407649</p>
+</article><article class="notice" data-source="上海市公共资源交易平台" data-category="purchase" data-region="上海市" data-search="居家养老服务补贴的竞争性磋商公告 310115000261215159567-15408010 上海市公共资源交易平台 上海市 采购公告  " data-index="167">
+<div class="notice-heading"><span class="badge purchase">采购公告</span><time>2026-12-19</time></div>
+<h2><a href="https://www.shggzy.com/jyxxzcgg/9228483?cExt=eyJhbGciOiJIUzI1NiJ9.eyJwYXRoIjoiL3NlYXJjaC9xdWVyeUNvbnRlbnRzLmpodG1sIiwicGFnZU5vIjoxLCJleHAiOjE3OTk0Nzg1NzQwODV9.Vr0nSR7cPYxbaxJdipX2LWiUm7SoXDH9hc4Holms9YQ&amp;isIndex=" target="_blank" rel="noopener noreferrer">居家养老服务补贴的竞争性磋商公告</a></h2><p class="source">上海市公共资源交易平台</p>
+<p class="metadata">上海市 · 政府采购</p>
+<p class="project-number">项目编号 310115000261215159567-15408010</p>
+</article><article class="notice" data-source="上海市公共资源交易平台" data-category="purchase" data-region="上海市" data-search="大港集镇一体化综合管理项目的竞争性磋商公告 310117121261217160032-17408330 上海市公共资源交易平台 上海市 采购公告  " data-index="168">
+<div class="notice-heading"><span class="badge purchase">采购公告</span><time>2026-12-19</time></div>
+<h2><a href="https://www.shggzy.com/jyxxzcgg/9228168?cExt=eyJhbGciOiJIUzI1NiJ9.eyJwYXRoIjoiL3NlYXJjaC9xdWVyeUNvbnRlbnRzLmpodG1sIiwicGFnZU5vIjoxLCJleHAiOjE3OTk0Nzg1NzQwODV9.Vr0nSR7cPYxbaxJdipX2LWiUm7SoXDH9hc4Holms9YQ&amp;isIndex=" target="_blank" rel="noopener noreferrer">大港集镇一体化综合管理项目的竞争性磋商公告</a></h2><p class="source">上海市公共资源交易平台</p>
+<p class="metadata">上海市 · 政府采购</p>
+<p class="project-number">项目编号 310117121261217160032-17408330</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="consultation" data-region="深圳市" data-search="深圳市宝安区清平实验学校购买服务（物业后勤类）-物业管理费意向公开 0519b607cb42b34f127102c3a5cbf32d 广东省公共资源交易平台 深圳市 采购意向公开  " data-index="169">
+<div class="notice-heading"><span class="badge consultation">采购预告 / 意见征集</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/D?noticeId=a7df0274-6a1b-4b1d-b15b-baa843c57cbf&amp;projectCode=0519b607cb42b34f127102c3a5cbf32d&amp;bizCode=3811&amp;siteCode=440300&amp;publishDate=20261219182831&amp;source=%E6%B7%B1%E5%9C%B3%E4%BA%A4%E6%98%93%E9%9B%86%E5%9B%A2%E7%BB%9F%E4%B8%80%E8%BA%AB%E4%BB%BD%E8%AE%A4%E8%AF%81%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD&amp;classify=" target="_blank" rel="noopener noreferrer">深圳市宝安区清平实验学校购买服务（物业后勤类）-物业管理费意向公开</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">深圳市 · 政府采购</p>
+<p class="project-number">项目编号 0519b607cb42b34f127102c3a5cbf32d</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="深圳市" data-search="乐群楼外墙修缮工程（二期） szdl2026000907 广东省公共资源交易平台 深圳市 采购项目  " data-index="170">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/D?noticeId=42b2a05a-7e9f-48b3-b403-ba48c4d2adec&amp;projectCode=SZDL2026000907&amp;bizCode=3831&amp;siteCode=440300&amp;publishDate=20261219180806&amp;source=%E6%B7%B1%E5%9C%B3%E4%BA%A4%E6%98%93%E9%9B%86%E5%9B%A2%E7%BB%9F%E4%B8%80%E8%BA%AB%E4%BB%BD%E8%AE%A4%E8%AF%81%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD&amp;classify=D02" target="_blank" rel="noopener noreferrer">乐群楼外墙修缮工程（二期）</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">深圳市 · 分散采购货物类</p>
+<p class="project-number">项目编号 SZDL2026000907</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="tender" data-region="深圳市" data-search="乐群楼外墙修缮工程（二期）（重新采购第2次）采购项目招标公告 szdl2026000907 广东省公共资源交易平台 深圳市 资格预审公告 深圳信息职业技术大学 " data-index="171">
+<div class="notice-heading"><span class="badge tender">招标公告</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/D?noticeId=b8602935-99e9-4365-b2c6-fbf7995097b3&amp;projectCode=SZDL2026000907&amp;bizCode=3822&amp;siteCode=440300&amp;publishDate=20261219180135&amp;source=%E6%B7%B1%E5%9C%B3%E4%BA%A4%E6%98%93%E9%9B%86%E5%9B%A2%E7%BB%9F%E4%B8%80%E8%BA%AB%E4%BB%BD%E8%AE%A4%E8%AF%81%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD&amp;classify=D02" target="_blank" rel="noopener noreferrer">乐群楼外墙修缮工程（二期）（重新采购第2次）采购项目招标公告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">深圳市 · 分散采购货物类</p>
+<p class="project-number">项目编号 SZDL2026000907</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="updates" data-region="深圳市" data-search="深圳职业技术大学先进封装基板线洁净间废水废气处理设备更正公告 szdl2026001815 广东省公共资源交易平台 深圳市 更正公告 深圳职业技术大学 " data-index="172">
+<div class="notice-heading"><span class="badge updates">变更 / 终止</span><time>2026-12-19</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/D?noticeId=d30b6da8-db51-4d72-ba16-46c38707de7f&amp;projectCode=SZDL2026001815&amp;bizCode=38B1&amp;siteCode=440300&amp;publishDate=20261219175405&amp;source=%E6%B7%B1%E5%9C%B3%E4%BA%A4%E6%98%93%E9%9B%86%E5%9B%A2%E7%BB%9F%E4%B8%80%E8%BA%AB%E4%BB%BD%E8%AE%A4%E8%AF%81%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD&amp;classify=" target="_blank" rel="noopener noreferrer">深圳职业技术大学先进封装基板线洁净间废水废气处理设备更正公告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">深圳市 · 政府采购</p>
+<p class="project-number">项目编号 SZDL2026001815</p>
+</article></section>
+<section id="empty" class="empty" hidden><h2>没有符合条件的公告</h2><p>换个关键词，或清空筛选再看看。</p></section>
+<nav class="pagination" aria-label="翻页"><button type="button" id="previous">上一页</button><span id="page-status"></span><button type="button" id="next">下一页</button></nav>
+</main><script>
+(() => {
+  'use strict';
+  const cards = [...document.querySelectorAll('.notice')];
+  const chips = [...document.querySelectorAll('.chip')];
+  const selected = { source: new Set(), category: new Set() };
+  const keyword = document.getElementById('keyword');
+  const region = document.getElementById('region');
+  const pageSize = document.getElementById('page-size');
+  const previous = document.getElementById('previous');
+  const next = document.getElementById('next');
+  let page = 1;
+  function matches(card, except) {
+    for (const group of ['source', 'category']) {
+      if (group !== except && selected[group].size && !selected[group].has(card.dataset[group])) return false;
+    }
+    if (region.value === '__unknown__') {
+      if (card.dataset.region) return false;
+    } else if (region.value && card.dataset.region !== region.value) {
+      return false;
+    }
+    return keyword.value.trim().toLowerCase().split(/\s+/).filter(Boolean).every(word => card.dataset.search.includes(word));
+  }
+  function render() {
+    const matching = cards.filter(card => matches(card));
+    const size = Number(pageSize.value);
+    const pages = Math.max(1, Math.ceil(matching.length / size));
+    page = Math.max(1, Math.min(page, pages));
+    const visible = new Set(matching.slice((page - 1) * size, page * size));
+    cards.forEach(card => { card.hidden = !visible.has(card); });
+    const active = selected.source.size || selected.category.size || region.value || keyword.value.trim();
+    const start = matching.length ? (page - 1) * size + 1 : 0;
+    const end = Math.min(page * size, matching.length);
+    document.getElementById('result-count').textContent = (active ? '筛选到 ' : '共 ') + matching.length + ' 条公告' + (matching.length ? ' · 显示 ' + start + '–' + end + ' 条' : '');
+    document.getElementById('page-status').textContent = page + ' / ' + pages;
+    document.getElementById('empty').hidden = matching.length !== 0;
+    document.querySelector('.pagination').hidden = matching.length <= size;
+    previous.disabled = page === 1;
+    next.disabled = page === pages;
+    for (const chip of chips) {
+      const { group, value } = chip.dataset;
+      chip.setAttribute('aria-pressed', String(value ? selected[group].has(value) : !selected[group].size));
+      chip.querySelector('.count').textContent = cards.filter(card => matches(card, group) && (!value || card.dataset[group] === value)).length;
+    }
+  }
+  for (const chip of chips) chip.addEventListener('click', () => {
+    const { group, value } = chip.dataset;
+    if (!value) selected[group].clear();
+    else if (selected[group].has(value)) selected[group].delete(value);
+    else selected[group].add(value);
+    page = 1; render();
+  });
+  keyword.addEventListener('input', () => { page = 1; render(); });
+  region.addEventListener('change', () => { page = 1; render(); });
+  pageSize.addEventListener('change', () => { page = 1; render(); });
+  document.getElementById('reset').addEventListener('click', () => {
+    selected.source.clear(); selected.category.clear(); keyword.value = ''; region.value = ''; page = 1; render();
+  });
+  previous.addEventListener('click', () => { page -= 1; render(); document.getElementById('result-count').scrollIntoView({block:'start'}); });
+  next.addEventListener('click', () => { page += 1; render(); document.getElementById('result-count').scrollIntoView({block:'start'}); });
+  render();
+})();
+</script></body></html>
