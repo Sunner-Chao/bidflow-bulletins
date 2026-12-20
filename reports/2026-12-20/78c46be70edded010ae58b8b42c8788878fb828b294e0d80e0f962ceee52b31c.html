@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><title>2026-12-20 标讯筛选页</title><style>
+:root{color-scheme:light;--ink:#243343;--muted:#687889;--line:#e3e9ef;--blue:#225bc7;--pale:#edf3ff}
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:var(--ink);font:14px/1.6 "Microsoft YaHei","PingFang SC",Arial,sans-serif}main{max-width:1120px;margin:auto;padding:32px 28px 48px}button,input,select{font:inherit}button,a,input,select{-webkit-tap-highlight-color:transparent}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #80adff;outline-offset:3px}[hidden]{display:none!important}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700}.brand-mark{display:grid;place-items:center;background:var(--blue);color:white;border-radius:9px;width:32px;height:32px}.brand-en{font-size:11px;letter-spacing:2px;color:var(--muted);font-weight:500}.hero{display:flex;justify-content:space-between;align-items:center;gap:20px;margin:26px 0 24px}.eyebrow{margin:0 0 5px;color:var(--muted)}h1{font-size:28px;letter-spacing:.3px;margin:0;line-height:1.5}.total{display:flex;align-items:baseline;gap:8px;white-space:nowrap}.total strong{font-size:32px;font-weight:600}.total span{color:var(--muted)}
+.filters{padding:24px;background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 20px #26385305}fieldset{border:0;padding:0;margin:0 0 20px;min-width:0}legend{font-size:13px;font-weight:600;margin:0 0 10px;padding:0}.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1px solid var(--line);background:white;border-radius:8px;padding:7px 12px;color:#516172;max-width:100%;white-space:normal;text-align:left}.chip:hover{border-color:#a6bce3}.chip[aria-pressed="true"]{background:var(--pale);border-color:#a4bfee;color:var(--blue);font-weight:600}.chip .count{margin-left:6px;font-size:12px;opacity:.8}
+.search-row{display:flex;align-items:end;gap:14px;border-top:1px solid var(--line);padding-top:20px}.search-row label{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--muted);min-width:0}.search-label{flex:1}.search-row input,.search-row select{height:42px;border:1px solid #d4dee8;border-radius:8px;background:#fff;color:var(--ink);padding:8px 12px;min-width:0;width:100%}.search-row select{min-width:160px}.reset{height:42px;background:white;color:var(--blue);border:0;padding:8px 4px;white-space:nowrap}.results-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:24px 0 12px;color:var(--muted);font-size:13px}.results-bar p{margin:0}.results-bar label{display:flex;align-items:center;gap:8px;white-space:nowrap}.results-bar select{border:1px solid var(--line);background:white;border-radius:6px;padding:5px;color:var(--ink)}
+.notices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.notice{min-width:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px;overflow-wrap:anywhere}.notice-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.badge{padding:3px 8px;background:#f0f3f7;color:#516172;border-radius:5px;font-size:11px}.badge.tender,.badge.purchase{background:#edf3ff;color:#225bc7}.badge.results,.badge.candidates{background:#ebf6f0;color:#28704d}.badge.updates{background:#fff2e9;color:#9d5626}.notice time{font-size:12px;color:var(--muted);white-space:nowrap}.notice h2{font-size:16px;line-height:1.7;margin:0 0 9px;font-weight:600}.notice a{color:var(--ink);text-decoration:none}.notice a:hover{color:var(--blue);text-decoration:underline}.source,.metadata,.project-number{font-size:12px;color:var(--muted);margin:4px 0}.source{color:#48617b}.notice dl{border-top:1px solid #edf0f4;margin:16px 0 0;padding-top:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.notice dt{font-size:11px;color:var(--muted)}.notice dd{font-size:13px;margin:2px 0 0;color:var(--ink)}.pagination{display:flex;align-items:center;justify-content:center;gap:20px;margin:28px 0 0;font-size:13px}.pagination button{padding:8px 14px;border:1px solid #d4dee8;border-radius:7px;background:white;color:var(--ink)}.pagination button:disabled{opacity:.4;cursor:default}.empty{text-align:center;padding:60px 16px;background:white;border:1px solid var(--line);border-radius:12px}.empty h2{font-size:18px;margin:0 0 8px}.empty p{color:var(--muted);margin:0}.warning{background:#fff7e7;border-radius:8px;padding:12px 16px;margin-top:20px;color:#80511c;overflow-wrap:anywhere}
+@media(max-width:680px){main{padding:20px 16px 32px}.hero{gap:12px;margin:22px 0}h1{font-size:22px}.total strong{font-size:25px}.total{flex-direction:column;gap:0;align-items:center}.filters{padding:18px 14px}.chips{gap:7px}.chip{font-size:12px;padding:7px 9px}.search-row{flex-wrap:wrap;gap:12px}.search-label{flex-basis:100%}.search-row label:not(.search-label){flex:1}.search-row select{min-width:0}.search-row .reset{padding:8px 10px}.notices{grid-template-columns:minmax(0,1fr)}.notice{padding:18px}.notice h2{font-size:15px}.results-bar{font-size:12px;align-items:start}.results-bar label{gap:4px}.pagination{gap:14px}}
+@media print{body{background:white}main{padding:0;max-width:none}.filters,.pagination,.results-bar label{display:none}.notice{break-inside:avoid;box-shadow:none}.notices{display:block}.notice{margin-bottom:12px}}
+</style></head>
+<body><main><header><div class="brand"><span class="brand-mark">标</span>标讯邮差 <span class="brand-en">BIDFLOW</span></div>
+<div class="hero"><div><p class="eyebrow">2026-12-20</p><h1>找到您关心的标讯</h1></div><div class="total"><strong>18</strong><span>条公告</span></div></div></header>
+<section class="filters" aria-label="公告筛选">
+<fieldset><legend>平台来源</legend><div class="chips"><button type="button" class="chip" data-group="source" data-value="" aria-pressed="true">全部 <span class="count">18</span></button><button type="button" class="chip" data-group="source" data-value="禾采联 HCL" aria-pressed="false">禾采联 HCL <span class="count">1</span></button><button type="button" class="chip" data-group="source" data-value="广东省公共资源交易平台" aria-pressed="false">广东省公共资源交易平台 <span class="count">17</span></button></div></fieldset>
+<fieldset><legend>公告类型</legend><div class="chips"><button type="button" class="chip" data-group="category" data-value="" aria-pressed="true">全部 <span class="count">18</span></button><button type="button" class="chip" data-group="category" data-value="candidates" aria-pressed="false">候选人公示 <span class="count">3</span></button><button type="button" class="chip" data-group="category" data-value="updates" aria-pressed="false">变更 / 终止 <span class="count">4</span></button><button type="button" class="chip" data-group="category" data-value="consultation" aria-pressed="false">采购预告 / 意见征集 <span class="count">1</span></button><button type="button" class="chip" data-group="category" data-value="disclosure" aria-pressed="false">其他公示 <span class="count">10</span></button></div></fieldset>
+<div class="search-row"><label class="search-label" for="keyword">关键词<input type="search" id="keyword" placeholder="搜索标题、项目编号或单位" autocomplete="off"></label>
+<label for="region">地区<select id="region"><option value="">全部地区</option><option value="广州市">广州市</option><option value="汕头市">汕头市</option><option value="汕尾市">汕尾市</option><option value="海宁市">海宁市</option><option value="深圳市">深圳市</option><option value="茂名市">茂名市</option></select></label>
+<button type="button" id="reset" class="reset">清空筛选</button></div></section>
+<div class="results-bar"><p id="result-count" role="status" aria-live="polite">共 18 条公告</p><label for="page-size">每页<select id="page-size"><option value="20">20 条</option><option value="50">50 条</option><option value="100">100 条</option></select></label></div>
+<noscript><p class="warning">当前浏览器未启用 JavaScript，筛选暂不可用。</p></noscript>
+<section id="notices" class="notices" aria-label="公告列表"><article class="notice" data-source="禾采联 HCL" data-category="updates" data-region="海宁市" data-search="2027年海宁市盐官镇零星生态综合整治工程  禾采联 hcl 海宁市 变更公告  " data-index="0">
+<div class="notice-heading"><span class="badge updates">变更 / 终止</span><time>2026-12-20</time></div>
+<h2><a href="https://hcl.jxcqgs.cn/jyxx/001001/001001001/001001001002/20261220/dcc7f640-48bd-49d3-a226-3435e0673ba7.html" target="_blank" rel="noopener noreferrer">2027年海宁市盐官镇零星生态综合整治工程</a></h2><p class="source">禾采联 HCL</p>
+<p class="metadata">海宁市 · 工程类 · 公开招标</p>
+
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="candidates" data-region="广州市" data-search="莞佛高速虎门大桥段和太平立交2027～2029年桥梁、隧道经常检查中标候选人公示 e4401002701506968001 广东省公共资源交易平台 广州市 中标候选人公示 广东虎门大桥有限公司 " data-index="1">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-12-20</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=050e2183-3198-407b-a511-af8d561e1d73-3C51&amp;projectCode=E4401002701506968001&amp;bizCode=3C51&amp;siteCode=440100&amp;publishDate=20261220170000&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A03" target="_blank" rel="noopener noreferrer">莞佛高速虎门大桥段和太平立交2027～2029年桥梁、隧道经常检查中标候选人公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 公路</p>
+<p class="project-number">项目编号 E4401002701506968001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="candidates" data-region="广州市" data-search="莞佛高速虎门大桥段2027～2029年全线结构物定期检查中标候选人公示 e4401002701506968001 广东省公共资源交易平台 广州市 中标候选人公示 广东虎门大桥有限公司 " data-index="2">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-12-20</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=4d0512fc-ec91-44fd-a468-f11b9c0de744-3C51&amp;projectCode=E4401002701506968001&amp;bizCode=3C51&amp;siteCode=440100&amp;publishDate=20261220170000&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A03" target="_blank" rel="noopener noreferrer">莞佛高速虎门大桥段2027～2029年全线结构物定期检查中标候选人公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 公路</p>
+<p class="project-number">项目编号 E4401002701506968001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="updates" data-region="汕头市" data-search="沈阳至海口国家高速公路潮州饶平（粤闽界）至汕头龙湖段改扩建工程建筑工程一切险及第三者责任险招投标活动恢复公告 e4401002701506847001 广东省公共资源交易平台 汕头市 招标异常情况报告 广东汕汾高速公路有限公司 " data-index="3">
+<div class="notice-heading"><span class="badge updates">变更 / 终止</span><time>2026-12-20</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=8c37eb06-9e70-4471-a94d-e0e995784e4f-3C81&amp;projectCode=E4401002701506847001&amp;bizCode=3C81&amp;siteCode=440500&amp;publishDate=20261220164814&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A03" target="_blank" rel="noopener noreferrer">沈阳至海口国家高速公路潮州饶平（粤闽界）至汕头龙湖段改扩建工程建筑工程一切险及第三者责任险招投标活动恢复公告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">汕头市 · 公路</p>
+<p class="project-number">项目编号 E4401002701506847001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="updates" data-region="汕头市" data-search="沈阳至海口国家高速公路潮州饶平（粤闽界）至汕头龙湖段改扩建工程建筑工程一切险及第三者责任险招投标活动恢复公告 e4401002701506847001 广东省公共资源交易平台 汕头市 招标异常情况报告 广东汕汾高速公路有限公司 " data-index="4">
+<div class="notice-heading"><span class="badge updates">变更 / 终止</span><time>2026-12-20</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=109d86a8-5686-4c1c-bcc9-d0945572a85c-3C81&amp;projectCode=E4401002701506847001&amp;bizCode=3C81&amp;siteCode=440500&amp;publishDate=20261220163803&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A03" target="_blank" rel="noopener noreferrer">沈阳至海口国家高速公路潮州饶平（粤闽界）至汕头龙湖段改扩建工程建筑工程一切险及第三者责任险招投标活动恢复公告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">汕头市 · 公路</p>
+<p class="project-number">项目编号 E4401002701506847001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="广州市" data-search="广州（国际）科技成果转化天河基地b1栋、b2栋中央空调改造项目工程总承包（epc）评标报告 e4401002701506443001 广东省公共资源交易平台 广州市 评标报告 广州高新技术产业集团有限公司 " data-index="5">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-20</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=26befc1d-943a-4f52-a330-62c211db7a3c-3C42&amp;projectCode=E4401002701506443001&amp;bizCode=3C42&amp;siteCode=440100&amp;publishDate=20261220000130&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A01" target="_blank" rel="noopener noreferrer">广州（国际）科技成果转化天河基地B1栋、B2栋中央空调改造项目工程总承包（EPC）评标报告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 房屋建筑</p>
+<p class="project-number">项目编号 E4401002701506443001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="candidates" data-region="广州市" data-search="广州（国际）科技成果转化天河基地b1栋、b2栋中央空调改造项目工程总承包（epc）中标候选人公示 e4401002701506443001 广东省公共资源交易平台 广州市 中标候选人公示 广州高新技术产业集团有限公司 " data-index="6">
+<div class="notice-heading"><span class="badge candidates">候选人公示</span><time>2026-12-20</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=ce03f3f2-7d83-4a7a-b216-e42d5ccd72ca-3C51&amp;projectCode=E4401002701506443001&amp;bizCode=3C51&amp;siteCode=440100&amp;publishDate=20261220000000&amp;source=%E5%B9%BF%E4%BA%A4%E6%98%93%E6%95%B0%E5%AD%97%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A01" target="_blank" rel="noopener noreferrer">广州（国际）科技成果转化天河基地B1栋、B2栋中央空调改造项目工程总承包（EPC）中标候选人公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 房屋建筑</p>
+<p class="project-number">项目编号 E4401002701506443001</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="汕尾市" data-search="陆河县2026年公路灾后应急恢复建设项目评标报告 x44150001420000xy0xy 广东省公共资源交易平台 汕尾市 评标报告 陆河县公路事务中心（陆河县道路事务中心） " data-index="7">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-20</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/A?noticeId=7a0de00ad2b44852b51296698cded1cb&amp;projectCode=X44150001420000xy0xy&amp;bizCode=3C42&amp;siteCode=441500&amp;publishDate=20261220000000&amp;source=%E6%B1%95%E5%B0%BE%E5%B8%82%E5%85%AC%E5%85%B1%E8%B5%84%E6%BA%90%E4%BA%A4%E6%98%93%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E5%B7%A5%E7%A8%8B%E5%BB%BA%E8%AE%BE&amp;classify=A03" target="_blank" rel="noopener noreferrer">陆河县2026年公路灾后应急恢复建设项目评标报告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">汕尾市 · 公路</p>
+<p class="project-number">项目编号 X44150001420000xy0xy</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="广州市" data-search="广州南沙经济技术开发区工业和信息化局南沙区机关桶装水带量采购项目的合同公告 cz2026-1618 广东省公共资源交易平台 广州市 合同公告 广州南沙经济技术开发区工业和信息化局 " data-index="8">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-20</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/D?noticeId=8a7ea73fa07516d901a292e0de0f5de&amp;projectCode=CZ2026-1618&amp;bizCode=3881&amp;siteCode=440100&amp;publishDate=20261220175540&amp;source=%E5%B9%BF%E4%B8%9C%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD%E6%99%BA%E6%85%A7%E4%BA%91%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD&amp;classify=" target="_blank" rel="noopener noreferrer">广州南沙经济技术开发区工业和信息化局南沙区机关桶装水带量采购项目的合同公告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">广州市 · 政府采购</p>
+<p class="project-number">项目编号 CZ2026-1618</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="深圳市" data-search="【初始合同】深圳市公安局宝安分局2026年机动应急装备及物资采购合同公示 bacg2026000410 广东省公共资源交易平台 深圳市 合同公告 深圳市公安局宝安分局 " data-index="9">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-20</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/D?noticeId=bf08d1ea-8cbe-41c2-9dc1-6b834abd1d41&amp;projectCode=BACG2026000410&amp;bizCode=3881&amp;siteCode=440300&amp;publishDate=20261220164520&amp;source=%E6%B7%B1%E5%9C%B3%E4%BA%A4%E6%98%93%E9%9B%86%E5%9B%A2%E7%BB%9F%E4%B8%80%E8%BA%AB%E4%BB%BD%E8%AE%A4%E8%AF%81%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD&amp;classify=" target="_blank" rel="noopener noreferrer">【初始合同】深圳市公安局宝安分局2026年机动应急装备及物资采购合同公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">深圳市 · 政府采购</p>
+<p class="project-number">项目编号 BACG2026000410</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="consultation" data-region="茂名市" data-search="高州市第四中学2026年12月政府采购意向 8a7edaeea2825a0801a2841a9a823fc3 广东省公共资源交易平台 茂名市 采购意向公开  " data-index="10">
+<div class="notice-heading"><span class="badge consultation">采购预告 / 意见征集</span><time>2026-12-20</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/D?noticeId=8a7edaeea2825a0801a2841a9a823fc3&amp;projectCode=8a7edaeea2825a0801a2841a9a823fc3&amp;bizCode=3811&amp;siteCode=440900&amp;publishDate=20261220154825&amp;source=%E5%B9%BF%E4%B8%9C%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD%E6%99%BA%E6%85%A7%E4%BA%91%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD&amp;classify=" target="_blank" rel="noopener noreferrer">高州市第四中学2026年12月政府采购意向</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">茂名市 · 政府采购</p>
+<p class="project-number">项目编号 8a7edaeea2825a0801a2841a9a823fc3</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="深圳市" data-search="【延续合同】2025-2027年光明区流动人员及国企退休人员人事档案管理服务项目合同公示 gmcg2025000030 广东省公共资源交易平台 深圳市 合同公告 深圳市光明区人力资源服务中心 " data-index="11">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-20</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/D?noticeId=2dc96270-6a85-46e6-a1ab-fe286c70eb87&amp;projectCode=GMCG2025000030&amp;bizCode=3881&amp;siteCode=440300&amp;publishDate=20261220145253&amp;source=%E6%B7%B1%E5%9C%B3%E4%BA%A4%E6%98%93%E9%9B%86%E5%9B%A2%E7%BB%9F%E4%B8%80%E8%BA%AB%E4%BB%BD%E8%AE%A4%E8%AF%81%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD&amp;classify=" target="_blank" rel="noopener noreferrer">【延续合同】2025-2027年光明区流动人员及国企退休人员人事档案管理服务项目合同公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">深圳市 · 政府采购</p>
+<p class="project-number">项目编号 GMCG2025000030</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="updates" data-region="深圳市" data-search="深圳职业技术大学电脑机房高性能工作站更新的采购失败公告 szdl2026002003 广东省公共资源交易平台 深圳市 更正公告 深圳职业技术大学 " data-index="12">
+<div class="notice-heading"><span class="badge updates">变更 / 终止</span><time>2026-12-20</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/D?noticeId=fdec23b5-892b-4b59-ae5f-bd847e4bc195&amp;projectCode=SZDL2026002003&amp;bizCode=38B1&amp;siteCode=440300&amp;publishDate=20261220143922&amp;source=%E6%B7%B1%E5%9C%B3%E4%BA%A4%E6%98%93%E9%9B%86%E5%9B%A2%E7%BB%9F%E4%B8%80%E8%BA%AB%E4%BB%BD%E8%AE%A4%E8%AF%81%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD&amp;classify=" target="_blank" rel="noopener noreferrer">深圳职业技术大学电脑机房高性能工作站更新的采购失败公告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">深圳市 · 政府采购</p>
+<p class="project-number">项目编号 SZDL2026002003</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="深圳市" data-search="【初始合同】深圳市公安局龙华分局公务用车维修保养服务项目e包合同公示 lhadl2026000068 广东省公共资源交易平台 深圳市 合同公告 深圳市公安局龙华分局 " data-index="13">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-20</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/D?noticeId=c8b89987-2c4a-4dd0-b3bd-3c912615c5bd&amp;projectCode=LHADL2026000068&amp;bizCode=3881&amp;siteCode=440300&amp;publishDate=20261220124632&amp;source=%E6%B7%B1%E5%9C%B3%E4%BA%A4%E6%98%93%E9%9B%86%E5%9B%A2%E7%BB%9F%E4%B8%80%E8%BA%AB%E4%BB%BD%E8%AE%A4%E8%AF%81%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD&amp;classify=" target="_blank" rel="noopener noreferrer">【初始合同】深圳市公安局龙华分局公务用车维修保养服务项目E包合同公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">深圳市 · 政府采购</p>
+<p class="project-number">项目编号 LHADL2026000068</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="深圳市" data-search="【初始合同】深圳市公安局龙华分局公务用车维修保养服务项目c包合同公示 lhadl2026000068 广东省公共资源交易平台 深圳市 合同公告 深圳市公安局龙华分局 " data-index="14">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-20</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/D?noticeId=8e846dbe-0d52-4683-ba08-5f395eda56b1&amp;projectCode=LHADL2026000068&amp;bizCode=3881&amp;siteCode=440300&amp;publishDate=20261220123854&amp;source=%E6%B7%B1%E5%9C%B3%E4%BA%A4%E6%98%93%E9%9B%86%E5%9B%A2%E7%BB%9F%E4%B8%80%E8%BA%AB%E4%BB%BD%E8%AE%A4%E8%AF%81%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD&amp;classify=" target="_blank" rel="noopener noreferrer">【初始合同】深圳市公安局龙华分局公务用车维修保养服务项目C包合同公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">深圳市 · 政府采购</p>
+<p class="project-number">项目编号 LHADL2026000068</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="深圳市" data-search="【初始合同】深圳市公安局龙华分局公务用车维修保养服务项目b包合同公示 lhadl2026000068 广东省公共资源交易平台 深圳市 合同公告 深圳市公安局龙华分局 " data-index="15">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-20</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/D?noticeId=3cd5f078-c5fc-40e1-a292-05cc991c19cc&amp;projectCode=LHADL2026000068&amp;bizCode=3881&amp;siteCode=440300&amp;publishDate=20261220120924&amp;source=%E6%B7%B1%E5%9C%B3%E4%BA%A4%E6%98%93%E9%9B%86%E5%9B%A2%E7%BB%9F%E4%B8%80%E8%BA%AB%E4%BB%BD%E8%AE%A4%E8%AF%81%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD&amp;classify=" target="_blank" rel="noopener noreferrer">【初始合同】深圳市公安局龙华分局公务用车维修保养服务项目B包合同公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">深圳市 · 政府采购</p>
+<p class="project-number">项目编号 LHADL2026000068</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="汕头市" data-search="汕头市革命历史博物馆2026-2027年度汕头市革命历史博物馆劳务外包项目(二次)的合同公告 04-17-04a-2026-d-f-e20397 广东省公共资源交易平台 汕头市 合同公告 汕头市革命历史博物馆 " data-index="16">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-20</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/D?noticeId=8a7ea73fa07516d901a2919e38575d1&amp;projectCode=04-17-04A-2026-D-F-E20397&amp;bizCode=3881&amp;siteCode=440500&amp;publishDate=20261220120315&amp;source=%E5%B9%BF%E4%B8%9C%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD%E6%99%BA%E6%85%A7%E4%BA%91%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD&amp;classify=" target="_blank" rel="noopener noreferrer">汕头市革命历史博物馆2026-2027年度汕头市革命历史博物馆劳务外包项目(二次)的合同公告</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">汕头市 · 政府采购</p>
+<p class="project-number">项目编号 04-17-04A-2026-D-F-E20397</p>
+</article><article class="notice" data-source="广东省公共资源交易平台" data-category="disclosure" data-region="深圳市" data-search="【初始合同】深圳市公安局龙华分局公务用车维修保养服务项目a包合同公示 lhadl2026000068 广东省公共资源交易平台 深圳市 合同公告 深圳市公安局龙华分局 " data-index="17">
+<div class="notice-heading"><span class="badge disclosure">其他公示</span><time>2026-12-20</time></div>
+<h2><a href="https://ygp.gdzwfw.gov.cn/ggzy-portal/index.html#/44/new/jygg/v3/D?noticeId=22855d62-b0bc-407e-b4ba-f43b9218e2c8&amp;projectCode=LHADL2026000068&amp;bizCode=3881&amp;siteCode=440300&amp;publishDate=20261220115242&amp;source=%E6%B7%B1%E5%9C%B3%E4%BA%A4%E6%98%93%E9%9B%86%E5%9B%A2%E7%BB%9F%E4%B8%80%E8%BA%AB%E4%BB%BD%E8%AE%A4%E8%AF%81%E5%B9%B3%E5%8F%B0&amp;titleDetails=%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD&amp;classify=" target="_blank" rel="noopener noreferrer">【初始合同】深圳市公安局龙华分局公务用车维修保养服务项目A包合同公示</a></h2><p class="source">广东省公共资源交易平台</p>
+<p class="metadata">深圳市 · 政府采购</p>
+<p class="project-number">项目编号 LHADL2026000068</p>
+</article></section>
+<section id="empty" class="empty" hidden><h2>没有符合条件的公告</h2><p>换个关键词，或清空筛选再看看。</p></section>
+<nav class="pagination" aria-label="翻页"><button type="button" id="previous">上一页</button><span id="page-status"></span><button type="button" id="next">下一页</button></nav>
+</main><script>
+(() => {
+  'use strict';
+  const cards = [...document.querySelectorAll('.notice')];
+  const chips = [...document.querySelectorAll('.chip')];
+  const selected = { source: new Set(), category: new Set() };
+  const keyword = document.getElementById('keyword');
+  const region = document.getElementById('region');
+  const pageSize = document.getElementById('page-size');
+  const previous = document.getElementById('previous');
+  const next = document.getElementById('next');
+  let page = 1;
+  function matches(card, except) {
+    for (const group of ['source', 'category']) {
+      if (group !== except && selected[group].size && !selected[group].has(card.dataset[group])) return false;
+    }
+    if (region.value === '__unknown__') {
+      if (card.dataset.region) return false;
+    } else if (region.value && card.dataset.region !== region.value) {
+      return false;
+    }
+    return keyword.value.trim().toLowerCase().split(/\s+/).filter(Boolean).every(word => card.dataset.search.includes(word));
+  }
+  function render() {
+    const matching = cards.filter(card => matches(card));
+    const size = Number(pageSize.value);
+    const pages = Math.max(1, Math.ceil(matching.length / size));
+    page = Math.max(1, Math.min(page, pages));
+    const visible = new Set(matching.slice((page - 1) * size, page * size));
+    cards.forEach(card => { card.hidden = !visible.has(card); });
+    const active = selected.source.size || selected.category.size || region.value || keyword.value.trim();
+    const start = matching.length ? (page - 1) * size + 1 : 0;
+    const end = Math.min(page * size, matching.length);
+    document.getElementById('result-count').textContent = (active ? '筛选到 ' : '共 ') + matching.length + ' 条公告' + (matching.length ? ' · 显示 ' + start + '–' + end + ' 条' : '');
+    document.getElementById('page-status').textContent = page + ' / ' + pages;
+    document.getElementById('empty').hidden = matching.length !== 0;
+    document.querySelector('.pagination').hidden = matching.length <= size;
+    previous.disabled = page === 1;
+    next.disabled = page === pages;
+    for (const chip of chips) {
+      const { group, value } = chip.dataset;
+      chip.setAttribute('aria-pressed', String(value ? selected[group].has(value) : !selected[group].size));
+      chip.querySelector('.count').textContent = cards.filter(card => matches(card, group) && (!value || card.dataset[group] === value)).length;
+    }
+  }
+  for (const chip of chips) chip.addEventListener('click', () => {
+    const { group, value } = chip.dataset;
+    if (!value) selected[group].clear();
+    else if (selected[group].has(value)) selected[group].delete(value);
+    else selected[group].add(value);
+    page = 1; render();
+  });
+  keyword.addEventListener('input', () => { page = 1; render(); });
+  region.addEventListener('change', () => { page = 1; render(); });
+  pageSize.addEventListener('change', () => { page = 1; render(); });
+  document.getElementById('reset').addEventListener('click', () => {
+    selected.source.clear(); selected.category.clear(); keyword.value = ''; region.value = ''; page = 1; render();
+  });
+  previous.addEventListener('click', () => { page -= 1; render(); document.getElementById('result-count').scrollIntoView({block:'start'}); });
+  next.addEventListener('click', () => { page += 1; render(); document.getElementById('result-count').scrollIntoView({block:'start'}); });
+  render();
+})();
+</script></body></html>
